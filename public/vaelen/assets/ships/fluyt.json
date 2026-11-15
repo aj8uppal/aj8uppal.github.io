@@ -1,0 +1,68 @@
+{
+ "id": "fluyt",
+ "name": "Fluyt",
+ "length": 30.0,
+ "beam": 8.5,
+ "draft": 3.4,
+ "freeboard": 2.306,
+ "deckY": 2.408,
+ "railY": 3.407,
+ "bounds": {"min": [-7.25, -3.85, -21.629], "max": [7.25, 31.291, 20.346]},
+ "masts": [
+  {"n": 1, "pos": [0.0, 3.892, -10.8], "height": 24.51},
+  {"n": 2, "pos": [0.0, 2.408, -0.0], "height": 27.58},
+  {"n": 3, "pos": [0.0, 4.35, 8.55], "height": 15.42}
+ ],
+ "guns": [
+  {"name": "gun_a_0", "side": "a", "pos": [1.02, 7.647, 15.177], "dir": [0.0, 0.0, 1.0], "deck": 0, "tier": 3},
+  {"name": "gun_a_1", "side": "a", "pos": [-1.02, 7.647, 15.177], "dir": [0.0, 0.0, 1.0], "deck": 0, "tier": 3},
+  {"name": "gun_p_0", "side": "p", "pos": [-3.649, 3.136, -7.2], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_p_1", "side": "p", "pos": [-3.788, 3.028, -4.8], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_p_2", "side": "p", "pos": [-3.844, 2.955, -2.4], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_p_3", "side": "p", "pos": [-3.853, 2.917, -0.0], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_p_4", "side": "p", "pos": [-3.839, 2.915, 2.4], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_s_0", "side": "s", "pos": [3.649, 3.136, -7.2], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_s_1", "side": "s", "pos": [3.788, 3.028, -4.8], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_2", "side": "s", "pos": [3.844, 2.955, -2.4], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_s_3", "side": "s", "pos": [3.853, 2.917, -0.0], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_4", "side": "s", "pos": [3.839, 2.915, 2.4], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 2}
+ ],
+ "sails": [
+  {"name": "sail_0_0", "mast": 0, "kind": "course", "set": 2, "tier": 1, "area": 32.6},
+  {"name": "sail_0_1", "mast": 0, "kind": "staysail", "set": 1, "tier": 0, "area": 10.5},
+  {"name": "sail_1_0", "mast": 1, "kind": "course", "set": 2, "tier": 0, "area": 87.8},
+  {"name": "sail_1_1", "mast": 1, "kind": "topsail", "set": 1, "tier": 0, "area": 76.3},
+  {"name": "sail_1_2", "mast": 1, "kind": "topgallant", "set": 2, "tier": 2, "area": 34.0},
+  {"name": "sail_2_0", "mast": 2, "kind": "course", "set": 2, "tier": 0, "area": 121.8},
+  {"name": "sail_2_1", "mast": 2, "kind": "topsail", "set": 1, "tier": 0, "area": 99.3},
+  {"name": "sail_2_2", "mast": 2, "kind": "topgallant", "set": 2, "tier": 2, "area": 43.5},
+  {"name": "sail_2_3", "mast": 2, "kind": "staysail", "set": 3, "tier": 3, "area": 35.3},
+  {"name": "sail_3_1", "mast": 3, "kind": "topsail", "set": 3, "tier": 3, "area": 30.8},
+  {"name": "sail_3_2", "mast": 3, "kind": "lateen", "set": 1, "tier": 0, "area": 61.5}
+ ],
+ "lanterns": [
+  {"name": "lantern_0", "pos": [0.0, 9.026, 15.767], "tier": 0},
+  {"name": "lantern_1", "pos": [0.0, 4.708, 0.55], "tier": 1},
+  {"name": "lantern_2", "pos": [0.0, 6.192, -10.28], "tier": 2}
+ ],
+ "stations": {"helm": [0.0, 4.254, 7.5], "door": [0.0, 2.417, 3.27]},
+ "crew": [
+  {"pos": [0.0, 4.254, 7.5], "yaw": -0.0, "role": "helm"},
+  {"pos": [0.765, 15.192, -10.762], "yaw": -1.571, "role": "lookout"},
+  {"pos": [0.765, 15.42, 0.466], "yaw": -1.571, "role": "lookout"},
+  {"pos": [0.57, 13.907, 9.226], "yaw": -1.571, "role": "lookout"},
+  {"pos": [1.111, 2.581, -7.2], "yaw": -1.571, "role": "gun"},
+  {"pos": [-1.111, 2.581, -7.2], "yaw": 1.571, "role": "gun"},
+  {"pos": [1.25, 2.486, -4.8], "yaw": -1.571, "role": "gun"},
+  {"pos": [1.306, 2.422, -2.4], "yaw": -1.571, "role": "gun"},
+  {"pos": [-1.306, 2.422, -2.4], "yaw": 1.571, "role": "gun"},
+  {"pos": [-1.315, 2.389, -0.0], "yaw": 1.571, "role": "gun"},
+  {"pos": [1.301, 2.387, 2.4], "yaw": -1.571, "role": "gun"},
+  {"pos": [1.906, 6.097, 10.8], "yaw": -1.571, "role": "deck"},
+  {"pos": [-3.09, 2.352, 3.861], "yaw": 1.571, "role": "deck"},
+  {"pos": [2.31, 3.761, -10.017], "yaw": -1.571, "role": "deck"}
+ ],
+ "fx": {"bow": [0.0, 0.0, -14.786], "stern": [0.0, 0.0, 13.63]},
+ "paint": {"a": [0.3, 0.17, 0.09], "b": [0.1, 0.16, 0.13]},
+ "tris": {"lod0": 72988, "lod1": 30150, "lod2": 5420}
+}

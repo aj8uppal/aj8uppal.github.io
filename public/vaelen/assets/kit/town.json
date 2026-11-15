@@ -1,0 +1,3070 @@
+{
+ "version": 1,
+ "units": "metres; glTF space, +Y up, asset FRONT faces -Z, origin at ground level in the middle of the footprint",
+ "uv": "world scaled, 1 UV unit = 2 m (K_Window: 0..1 across each opening)",
+ "vertex_colour": "COLOR_0.rgb = baked AO (x band tint on com_lighthouse_a); COLOR_0.a = per-window random on K_Window/K_Lamp",
+ "files": [
+  "town.glb"
+ ],
+ "materials": {
+  "K_Stucco": {
+   "tex": "stucco",
+   "repeat": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 0.8,
+   "emissive": null
+  },
+  "K_RoofTile": {
+   "tex": "rooftile",
+   "repeat": 0.62,
+   "color": [
+    1.0,
+    0.94,
+    0.9
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.3,
+   "emissive": null
+  },
+  "K_RoofSlate": {
+   "tex": "roofslate",
+   "repeat": 1.0,
+   "color": [
+    0.82,
+    0.86,
+    0.92
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.2,
+   "emissive": null
+  },
+  "K_RoofThatch": {
+   "tex": "roofthatch",
+   "repeat": 1.5,
+   "color": [
+    1.25,
+    1.12,
+    0.88
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.4,
+   "emissive": null
+  },
+  "K_WoodPlank": {
+   "tex": "woodplank",
+   "repeat": 1.0,
+   "color": [
+    1.15,
+    1.08,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": null
+  },
+  "K_WoodDark": {
+   "tex": "wooddark",
+   "repeat": 1.0,
+   "color": [
+    0.62,
+    0.55,
+    0.5
+   ],
+   "roughness": 0.9,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": null
+  },
+  "K_StoneWall": {
+   "tex": "stonewall",
+   "repeat": 0.8,
+   "color": [
+    1.0,
+    0.98,
+    0.95
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.2,
+   "emissive": null
+  },
+  "K_StoneDark": {
+   "tex": "stonedark",
+   "repeat": 1.0,
+   "color": [
+    0.95,
+    0.95,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.2,
+   "emissive": null
+  },
+  "K_Window": {
+   "tex": null,
+   "repeat": 1.0,
+   "color": [
+    0.035,
+    0.05,
+    0.065
+   ],
+   "roughness": 0.1,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": [
+    1.0,
+    0.62,
+    0.26
+   ]
+  },
+  "K_Door": {
+   "tex": "door",
+   "repeat": 1.25,
+   "color": [
+    0.62,
+    0.8,
+    0.74
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": null
+  },
+  "K_Metal": {
+   "tex": "metal",
+   "repeat": 2.0,
+   "color": [
+    0.32,
+    0.31,
+    0.3
+   ],
+   "roughness": 0.85,
+   "metalness": 0.9,
+   "normal_scale": 1.0,
+   "emissive": null
+  },
+  "K_Canvas": {
+   "tex": "canvas",
+   "repeat": 4.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 0.6,
+   "emissive": null
+  },
+  "K_Rope": {
+   "tex": "rope",
+   "repeat": 4.0,
+   "color": [
+    0.9,
+    0.82,
+    0.68
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": null
+  },
+  "K_Snow": {
+   "tex": "snow",
+   "repeat": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "roughness": 1.0,
+   "metalness": 0.0,
+   "normal_scale": 0.7,
+   "emissive": null
+  },
+  "K_Lamp": {
+   "tex": null,
+   "repeat": 1.0,
+   "color": [
+    0.62,
+    0.55,
+    0.4
+   ],
+   "roughness": 0.25,
+   "metalness": 0.0,
+   "normal_scale": 1.0,
+   "emissive": [
+    1.0,
+    0.7,
+    0.34
+   ]
+  }
+ },
+ "assets": [
+  {
+   "id": "col_house_a",
+   "style": "col",
+   "size": [
+    6.73,
+    6.06,
+    7.88
+   ],
+   "tris": 638,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Window",
+    "K_Door",
+    "K_WoodDark",
+    "K_RoofTile",
+    "K_WoodPlank"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 6.73,
+   "tags": [
+    "house",
+    "small",
+    "residential"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -3.314,
+     -2.504,
+     -4.006
+    ],
+    "max": [
+     3.417,
+     6.062,
+     3.871
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_house_b",
+   "style": "col",
+   "size": [
+    7.74,
+    9.13,
+    9.63
+   ],
+   "tris": 1438,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Door",
+    "K_Window",
+    "K_WoodDark",
+    "K_RoofTile",
+    "K_WoodPlank"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 7.74,
+   "tags": [
+    "house",
+    "medium",
+    "residential",
+    "balcony"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -3.842,
+     -2.508,
+     -4.67
+    ],
+    "max": [
+     3.895,
+     9.134,
+     4.959
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_house_c",
+   "style": "col",
+   "size": [
+    5.87,
+    8.72,
+    8.83
+   ],
+   "tris": 704,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Door",
+    "K_Window",
+    "K_WoodDark",
+    "K_RoofTile",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 5.87,
+   "tags": [
+    "house",
+    "small",
+    "residential",
+    "narrow"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -2.93,
+     -2.507,
+     -4.496
+    ],
+    "max": [
+     2.944,
+     8.721,
+     4.332
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_house_d",
+   "style": "col",
+   "size": [
+    10.77,
+    8.72,
+    11.02
+   ],
+   "tris": 1329,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Window",
+    "K_Door",
+    "K_WoodDark",
+    "K_RoofTile",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 10.77,
+   "tags": [
+    "house",
+    "large",
+    "residential",
+    "courtyard"
+   ],
+   "budget": 2400,
+   "bbox": {
+    "min": [
+     -5.435,
+     -2.512,
+     -5.547
+    ],
+    "max": [
+     5.334,
+     8.717,
+     5.472
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_tavern",
+   "style": "col",
+   "size": [
+    13.32,
+    10.13,
+    11.76
+   ],
+   "tris": 2636,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Window",
+    "K_Door",
+    "K_WoodDark",
+    "K_Metal",
+    "K_RoofTile",
+    "K_WoodPlank",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 13.0,
+   "tags": [
+    "tavern",
+    "landmark",
+    "commercial",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -6.939,
+     -2.516,
+     -6.245
+    ],
+    "max": [
+     6.383,
+     10.127,
+     5.52
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_warehouse",
+   "style": "col",
+   "size": [
+    15.42,
+    8.33,
+    10.96
+   ],
+   "tris": 1368,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_WoodDark",
+    "K_Door",
+    "K_Window",
+    "K_Metal",
+    "K_WoodPlank",
+    "K_RoofTile",
+    "K_Rope",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 15.42,
+   "tags": [
+    "warehouse",
+    "commercial",
+    "waterfront",
+    "large"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -7.717,
+     -2.503,
+     -5.941
+    ],
+    "max": [
+     7.706,
+     8.327,
+     5.021
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_church",
+   "style": "col",
+   "size": [
+    11.05,
+    20.62,
+    19.33
+   ],
+   "tris": 1858,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Door",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Window",
+    "K_RoofTile",
+    "K_WoodPlank"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 12.0,
+   "tags": [
+    "church",
+    "landmark"
+   ],
+   "budget": 9000,
+   "bbox": {
+    "min": [
+     -5.621,
+     -2.51,
+     -10.027
+    ],
+    "max": [
+     5.425,
+     20.622,
+     9.307
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_manor",
+   "style": "col",
+   "size": [
+    19.42,
+    11.17,
+    13.41
+   ],
+   "tris": 3512,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Window",
+    "K_Door",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_RoofTile",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 20.0,
+   "tags": [
+    "manor",
+    "landmark",
+    "governor",
+    "large"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -9.706,
+     -2.503,
+     -6.714
+    ],
+    "max": [
+     9.714,
+     11.168,
+     6.694
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "col_market",
+   "style": "col",
+   "size": [
+    13.54,
+    7.69,
+    9.54
+   ],
+   "tris": 1405,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_RoofTile",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Door",
+    "K_Rope",
+    "K_Lamp",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 13.54,
+   "tags": [
+    "market",
+    "commercial",
+    "landmark",
+    "open"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -6.768,
+     -2.512,
+     -4.767
+    ],
+    "max": [
+     6.775,
+     7.689,
+     4.773
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_pier_20",
+   "style": "com",
+   "size": [
+    4.4,
+    9.15,
+    20.21
+   ],
+   "tris": 1399,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Lamp",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.4,
+   "tags": [
+    "pier",
+    "harbour",
+    "water",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -2.184,
+     -6.01,
+     -10.207
+    ],
+    "max": [
+     2.221,
+     3.138,
+     10.0
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_pier_10",
+   "style": "com",
+   "size": [
+    4.4,
+    6.91,
+    10.0
+   ],
+   "tris": 793,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.4,
+   "tags": [
+    "pier",
+    "harbour",
+    "water",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -2.21,
+     -6.009,
+     -4.994
+    ],
+    "max": [
+     2.195,
+     0.902,
+     5.004
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_pier_t",
+   "style": "com",
+   "size": [
+    12.03,
+    9.18,
+    14.23
+   ],
+   "tris": 1860,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Lamp",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 12.03,
+   "tags": [
+    "pier",
+    "harbour",
+    "water",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -6.027,
+     -6.014,
+     -7.225
+    ],
+    "max": [
+     5.999,
+     3.162,
+     7.006
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_quay_20",
+   "style": "com",
+   "size": [
+    20.0,
+    6.7,
+    3.47
+   ],
+   "tris": 242,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodDark",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 20.0,
+   "tags": [
+    "quay",
+    "harbour",
+    "water",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -10.0,
+     -6.0,
+     -1.97
+    ],
+    "max": [
+     10.0,
+     0.7,
+     1.5
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_lighthouse_a",
+   "style": "com",
+   "size": [
+    8.72,
+    32.0,
+    14.2
+   ],
+   "tris": 2784,
+   "materials": [
+    "K_StoneWall",
+    "K_Stucco",
+    "K_Metal",
+    "K_Lamp",
+    "K_Door",
+    "K_Window",
+    "K_RoofSlate",
+    "K_WoodPlank",
+    "K_RoofTile"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [
+    {
+     "name": "com_lighthouse_a__lamp",
+     "position": [
+      0.0,
+      28.295,
+      -2.6
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "frontage": 14.0,
+   "tags": [
+    "lighthouse",
+    "landmark",
+    "light"
+   ],
+   "budget": 7000,
+   "bbox": {
+    "min": [
+     -4.375,
+     -2.5,
+     -6.95
+    ],
+    "max": [
+     4.35,
+     32.0,
+     7.25
+    ]
+   },
+   "lamp_height": 28.3,
+   "file": "town.glb"
+  },
+  {
+   "id": "com_lighthouse_b",
+   "style": "com",
+   "size": [
+    7.58,
+    18.0,
+    10.19
+   ],
+   "tris": 1268,
+   "materials": [
+    "K_StoneDark",
+    "K_Metal",
+    "K_Lamp",
+    "K_StoneWall",
+    "K_Door",
+    "K_Window",
+    "K_WoodPlank",
+    "K_RoofSlate",
+    "K_WoodDark"
+   ],
+   "children": [
+    "com_lighthouse_b__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "com_lighthouse_b__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 78,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [
+    {
+     "name": "com_lighthouse_b__lamp",
+     "position": [
+      0.0,
+      13.625,
+      -1.2
+     ],
+     "direction": [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    }
+   ],
+   "frontage": 10.0,
+   "tags": [
+    "lighthouse",
+    "landmark",
+    "light",
+    "north"
+   ],
+   "budget": 7000,
+   "bbox": {
+    "min": [
+     -3.788,
+     -2.5,
+     -4.988
+    ],
+    "max": [
+     3.788,
+     18.0,
+     5.22
+    ]
+   },
+   "lamp_height": 13.62,
+   "file": "town.glb"
+  },
+  {
+   "id": "com_windmill",
+   "style": "com",
+   "size": [
+    7.34,
+    11.52,
+    10.25
+   ],
+   "tris": 808,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_Door",
+    "K_Window"
+   ],
+   "children": [
+    "com_windmill__blades"
+   ],
+   "child_nodes": [
+    {
+     "name": "com_windmill__blades",
+     "position": [
+      0.0,
+      9.9,
+      -3.22
+     ],
+     "tris": 422,
+     "materials": [
+      "K_WoodDark",
+      "K_WoodPlank",
+      "K_Canvas"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 7.34,
+   "tags": [
+    "windmill",
+    "landmark"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -5.949,
+     -2.5,
+     -3.6
+    ],
+    "max": [
+     5.949,
+     15.849,
+     6.65
+    ]
+   },
+   "blade_axis": "local Z of the child node (the windshaft); blade tip radius 6 m",
+   "file": "town.glb"
+  },
+  {
+   "id": "com_shipyard",
+   "style": "com",
+   "size": [
+    17.35,
+    5.44,
+    25.1
+   ],
+   "tris": 2506,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 14.0,
+   "tags": [
+    "shipyard",
+    "harbour",
+    "waterfront",
+    "landmark",
+    "large"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -8.226,
+     -6.207,
+     -12.036
+    ],
+    "max": [
+     9.123,
+     5.439,
+     13.064
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_fort_battery",
+   "style": "com",
+   "size": [
+    16.86,
+    4.18,
+    11.79
+   ],
+   "tris": 3129,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodDark",
+    "K_Metal",
+    "K_RoofSlate",
+    "K_WoodPlank",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [
+    {
+     "name": "com_fort_battery__gun_0",
+     "position": [
+      4.9791,
+      2.1131,
+      -0.7394
+     ],
+     "direction": [
+      0.6803,
+      0.0698,
+      -0.7296
+     ]
+    },
+    {
+     "name": "com_fort_battery__gun_1",
+     "position": [
+      1.7662,
+      2.1131,
+      -2.4839
+     ],
+     "direction": [
+      0.2413,
+      0.0698,
+      -0.9679
+     ]
+    },
+    {
+     "name": "com_fort_battery__gun_2",
+     "position": [
+      -1.7662,
+      2.1131,
+      -2.4839
+     ],
+     "direction": [
+      -0.2413,
+      0.0698,
+      -0.9679
+     ]
+    },
+    {
+     "name": "com_fort_battery__gun_3",
+     "position": [
+      -4.9791,
+      2.1131,
+      -0.7394
+     ],
+     "direction": [
+      -0.6803,
+      0.0698,
+      -0.7296
+     ]
+    }
+   ],
+   "frontage": 17.0,
+   "tags": [
+    "fort",
+    "defence",
+    "battery",
+    "gun",
+    "waterfront"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -8.432,
+     -2.5,
+     -4.95
+    ],
+    "max": [
+     8.432,
+     4.18,
+     6.84
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_tower_round",
+   "style": "com",
+   "size": [
+    9.42,
+    15.05,
+    9.22
+   ],
+   "tris": 1372,
+   "materials": [
+    "K_StoneWall",
+    "K_RoofSlate",
+    "K_WoodPlank",
+    "K_Door",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Lamp",
+    "K_Window"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [
+    {
+     "name": "com_tower_round__gun_0",
+     "position": [
+      0.0,
+      11.7131,
+      -2.2008
+     ],
+     "direction": [
+      0.0,
+      0.0698,
+      -0.9976
+     ]
+    }
+   ],
+   "frontage": 9.42,
+   "tags": [
+    "fort",
+    "defence",
+    "tower",
+    "landmark",
+    "gun"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -5.271,
+     -2.5,
+     -4.15
+    ],
+    "max": [
+     4.15,
+     15.05,
+     5.067
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_fort_keep",
+   "style": "com",
+   "size": [
+    43.75,
+    21.17,
+    43.75
+   ],
+   "tris": 15378,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Window",
+    "K_Door",
+    "K_Lamp",
+    "K_RoofSlate"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [
+    {
+     "name": "com_fort_keep__gun_0",
+     "position": [
+      15.0,
+      6.3666,
+      -8.2468
+     ],
+     "direction": [
+      -0.0,
+      0.0349,
+      0.9994
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_1",
+     "position": [
+      16.8308,
+      6.3666,
+      -11.4514
+     ],
+     "direction": [
+      0.9624,
+      0.0349,
+      0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_2",
+     "position": [
+      18.1608,
+      6.3666,
+      -16.2014
+     ],
+     "direction": [
+      0.9624,
+      0.0349,
+      0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_3",
+     "position": [
+      16.4514,
+      6.3666,
+      -18.2308
+     ],
+     "direction": [
+      -0.2695,
+      0.0349,
+      -0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_4",
+     "position": [
+      11.7014,
+      6.3666,
+      -16.9008
+     ],
+     "direction": [
+      -0.2695,
+      0.0349,
+      -0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_5",
+     "position": [
+      8.2468,
+      6.3666,
+      -15.0
+     ],
+     "direction": [
+      -0.9994,
+      0.0349,
+      -0.0
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_6",
+     "position": [
+      -8.2468,
+      6.3666,
+      -15.0
+     ],
+     "direction": [
+      0.9994,
+      0.0349,
+      0.0
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_7",
+     "position": [
+      -11.4514,
+      6.3666,
+      -16.8308
+     ],
+     "direction": [
+      0.2695,
+      0.0349,
+      -0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_8",
+     "position": [
+      -16.2014,
+      6.3666,
+      -18.1608
+     ],
+     "direction": [
+      0.2695,
+      0.0349,
+      -0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_9",
+     "position": [
+      -18.2308,
+      6.3666,
+      -16.4514
+     ],
+     "direction": [
+      -0.9624,
+      0.0349,
+      0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_10",
+     "position": [
+      -16.9008,
+      6.3666,
+      -11.7014
+     ],
+     "direction": [
+      -0.9624,
+      0.0349,
+      0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_11",
+     "position": [
+      -15.0,
+      6.3666,
+      -8.2468
+     ],
+     "direction": [
+      -0.0,
+      0.0349,
+      0.9994
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_12",
+     "position": [
+      -15.0,
+      6.3666,
+      8.2468
+     ],
+     "direction": [
+      0.0,
+      0.0349,
+      -0.9994
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_13",
+     "position": [
+      -16.8308,
+      6.3666,
+      11.4514
+     ],
+     "direction": [
+      -0.9624,
+      0.0349,
+      -0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_14",
+     "position": [
+      -18.1608,
+      6.3666,
+      16.2014
+     ],
+     "direction": [
+      -0.9624,
+      0.0349,
+      -0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_15",
+     "position": [
+      -16.4514,
+      6.3666,
+      18.2308
+     ],
+     "direction": [
+      0.2695,
+      0.0349,
+      0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_16",
+     "position": [
+      -11.7014,
+      6.3666,
+      16.9008
+     ],
+     "direction": [
+      0.2695,
+      0.0349,
+      0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_17",
+     "position": [
+      -8.2468,
+      6.3666,
+      15.0
+     ],
+     "direction": [
+      0.9994,
+      0.0349,
+      0.0
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_18",
+     "position": [
+      8.2468,
+      6.3666,
+      15.0
+     ],
+     "direction": [
+      -0.9994,
+      0.0349,
+      -0.0
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_19",
+     "position": [
+      11.4514,
+      6.3666,
+      16.8308
+     ],
+     "direction": [
+      -0.2695,
+      0.0349,
+      0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_20",
+     "position": [
+      16.2014,
+      6.3666,
+      18.1608
+     ],
+     "direction": [
+      -0.2695,
+      0.0349,
+      0.9624
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_21",
+     "position": [
+      18.2308,
+      6.3666,
+      16.4514
+     ],
+     "direction": [
+      0.9624,
+      0.0349,
+      -0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_22",
+     "position": [
+      16.9008,
+      6.3666,
+      11.7014
+     ],
+     "direction": [
+      0.9624,
+      0.0349,
+      -0.2695
+     ]
+    },
+    {
+     "name": "com_fort_keep__gun_23",
+     "position": [
+      15.0,
+      6.3666,
+      8.2468
+     ],
+     "direction": [
+      0.0,
+      0.0349,
+      -0.9994
+     ]
+    },
+    {
+     "name": "com_fort_keep__flag",
+     "position": [
+      0.0,
+      20.8,
+      -0.0
+     ],
+     "direction": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    }
+   ],
+   "frontage": 40.0,
+   "tags": [
+    "fort",
+    "defence",
+    "landmark",
+    "gun",
+    "large"
+   ],
+   "budget": 25000,
+   "bbox": {
+    "min": [
+     -21.875,
+     -2.5,
+     -21.875
+    ],
+    "max": [
+     21.875,
+     21.17,
+     21.875
+    ]
+   },
+   "guns": 24,
+   "file": "town.glb"
+  },
+  {
+   "id": "com_well",
+   "style": "com",
+   "size": [
+    3.12,
+    3.1,
+    2.03
+   ],
+   "tris": 381,
+   "materials": [
+    "K_StoneWall",
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_Rope",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 3.12,
+   "tags": [
+    "prop",
+    "street",
+    "market"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -1.457,
+     -2.5,
+     -1.022
+    ],
+    "max": [
+     1.661,
+     3.1,
+     1.008
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_lamp_post",
+   "style": "com",
+   "size": [
+    0.6,
+    3.56,
+    0.4
+   ],
+   "tris": 148,
+   "materials": [
+    "K_StoneWall",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 0.6,
+   "tags": [
+    "prop",
+    "street",
+    "lamp"
+   ],
+   "budget": 300,
+   "bbox": {
+    "min": [
+     -0.3,
+     -0.4,
+     -0.2
+    ],
+    "max": [
+     0.3,
+     3.56,
+     0.2
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_flagpole",
+   "style": "com",
+   "size": [
+    1.15,
+    9.1,
+    1.15
+   ],
+   "tris": 360,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_Rope"
+   ],
+   "children": [
+    "com_flagpole__flag"
+   ],
+   "child_nodes": [
+    {
+     "name": "com_flagpole__flag",
+     "position": [
+      0.08,
+      8.82,
+      -0.0
+     ],
+     "tris": 192,
+     "materials": [
+      "K_Canvas"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 1.15,
+   "tags": [
+    "prop",
+    "street",
+    "flag",
+    "landmark"
+   ],
+   "budget": 500,
+   "bbox": {
+    "min": [
+     -0.573,
+     -0.6,
+     -0.573
+    ],
+    "max": [
+     2.48,
+     9.1,
+     0.573
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_fence",
+   "style": "com",
+   "size": [
+    4.0,
+    1.32,
+    0.24
+   ],
+   "tris": 214,
+   "materials": [
+    "K_WoodDark",
+    "K_WoodPlank"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.0,
+   "tags": [
+    "prop",
+    "street",
+    "fence"
+   ],
+   "budget": 300,
+   "bbox": {
+    "min": [
+     -2.0,
+     -0.802,
+     -0.134
+    ],
+    "max": [
+     2.0,
+     1.315,
+     0.103
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_wall_low",
+   "style": "com",
+   "size": [
+    6.03,
+    1.17,
+    0.64
+   ],
+   "tris": 206,
+   "materials": [
+    "K_StoneDark"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 6.03,
+   "tags": [
+    "prop",
+    "street",
+    "wall"
+   ],
+   "budget": 400,
+   "bbox": {
+    "min": [
+     -3.016,
+     -1.509,
+     -0.324
+    ],
+    "max": [
+     3.018,
+     1.173,
+     0.319
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_crates",
+   "style": "com",
+   "size": [
+    3.52,
+    1.74,
+    2.03
+   ],
+   "tris": 622,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 3.52,
+   "tags": [
+    "prop",
+    "harbour",
+    "cargo"
+   ],
+   "budget": 1200,
+   "bbox": {
+    "min": [
+     -1.796,
+     0.0,
+     -1.265
+    ],
+    "max": [
+     1.721,
+     1.738,
+     0.77
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_barrels",
+   "style": "com",
+   "size": [
+    2.78,
+    1.54,
+    1.88
+   ],
+   "tris": 1148,
+   "materials": [
+    "K_WoodPlank",
+    "K_Metal",
+    "K_WoodDark"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 2.78,
+   "tags": [
+    "prop",
+    "harbour",
+    "cargo"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -1.711,
+     0.0,
+     -0.981
+    ],
+    "max": [
+     1.07,
+     1.54,
+     0.9
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_cargo_pile",
+   "style": "com",
+   "size": [
+    3.89,
+    1.38,
+    3.07
+   ],
+   "tris": 1633,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Metal",
+    "K_Canvas"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 3.89,
+   "tags": [
+    "prop",
+    "harbour",
+    "cargo"
+   ],
+   "budget": 2000,
+   "bbox": {
+    "min": [
+     -2.064,
+     -0.0,
+     -1.658
+    ],
+    "max": [
+     1.828,
+     1.38,
+     1.412
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_stall_a",
+   "style": "com",
+   "size": [
+    3.48,
+    2.86,
+    2.7
+   ],
+   "tris": 710,
+   "materials": [
+    "K_WoodPlank",
+    "K_Canvas",
+    "K_WoodDark",
+    "K_RoofTile",
+    "K_Rope",
+    "K_RoofThatch",
+    "K_Lamp",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 3.48,
+   "tags": [
+    "prop",
+    "market",
+    "stall"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -1.74,
+     -0.011,
+     -1.584
+    ],
+    "max": [
+     1.74,
+     2.863,
+     1.12
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_stall_b",
+   "style": "com",
+   "size": [
+    4.56,
+    3.0,
+    2.68
+   ],
+   "tris": 704,
+   "materials": [
+    "K_WoodPlank",
+    "K_Canvas",
+    "K_Rope",
+    "K_RoofThatch",
+    "K_RoofTile",
+    "K_Lamp",
+    "K_Metal",
+    "K_WoodDark"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.56,
+   "tags": [
+    "prop",
+    "market",
+    "stall"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -2.325,
+     0.0,
+     -1.392
+    ],
+    "max": [
+     2.232,
+     3.0,
+     1.286
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_cannon_shore",
+   "style": "com",
+   "size": [
+    3.6,
+    1.04,
+    4.5
+   ],
+   "tris": 1103,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Rope"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [
+    {
+     "name": "com_cannon_shore__gun_0",
+     "position": [
+      0.0,
+      0.9131,
+      -1.7008
+     ],
+     "direction": [
+      0.0,
+      0.0698,
+      -0.9976
+     ]
+    }
+   ],
+   "frontage": 3.6,
+   "tags": [
+    "defence",
+    "gun",
+    "prop"
+   ],
+   "budget": 1200,
+   "bbox": {
+    "min": [
+     -1.8,
+     -0.6,
+     -1.95
+    ],
+    "max": [
+     1.8,
+     1.036,
+     2.55
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_boat_row",
+   "style": "com",
+   "size": [
+    1.49,
+    0.94,
+    4.14
+   ],
+   "tris": 534,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 1.49,
+   "tags": [
+    "boat",
+    "water",
+    "prop",
+    "harbour"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -0.743,
+     -0.265,
+     -2.165
+    ],
+    "max": [
+     0.743,
+     0.671,
+     1.976
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_boat_fish",
+   "style": "com",
+   "size": [
+    2.34,
+    6.53,
+    7.09
+   ],
+   "tris": 1163,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Canvas",
+    "K_Rope",
+    "K_RoofSlate",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 2.34,
+   "tags": [
+    "boat",
+    "water",
+    "harbour"
+   ],
+   "budget": 2000,
+   "bbox": {
+    "min": [
+     -1.17,
+     -0.485,
+     -3.465
+    ],
+    "max": [
+     1.17,
+     6.05,
+     3.63
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_net_rack",
+   "style": "com",
+   "size": [
+    5.55,
+    2.38,
+    1.99
+   ],
+   "tris": 605,
+   "materials": [
+    "K_WoodPlank",
+    "K_Rope"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 5.55,
+   "tags": [
+    "prop",
+    "harbour",
+    "fishing"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -2.75,
+     -0.308,
+     -1.283
+    ],
+    "max": [
+     2.8,
+     2.376,
+     0.712
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_cart",
+   "style": "com",
+   "size": [
+    1.77,
+    1.55,
+    3.72
+   ],
+   "tris": 818,
+   "materials": [
+    "K_WoodPlank",
+    "K_Metal",
+    "K_WoodDark",
+    "K_Rope",
+    "K_RoofThatch"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 1.77,
+   "tags": [
+    "prop",
+    "street",
+    "market",
+    "cart"
+   ],
+   "budget": 1200,
+   "bbox": {
+    "min": [
+     -0.887,
+     0.005,
+     -2.678
+    ],
+    "max": [
+     0.887,
+     1.556,
+     1.037
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "com_stairs_stone",
+   "style": "com",
+   "size": [
+    6.3,
+    4.42,
+    6.34
+   ],
+   "tris": 254,
+   "materials": [
+    "K_StoneWall"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 6.3,
+   "tags": [
+    "works",
+    "street",
+    "stairs",
+    "terrace"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -3.147,
+     -2.502,
+     -3.361
+    ],
+    "max": [
+     3.154,
+     4.423,
+     2.977
+    ]
+   },
+   "rise": 3.0,
+   "run": 4.76,
+   "top_landing": [
+    0.0,
+    3.0,
+    2.38
+   ],
+   "file": "town.glb"
+  },
+  {
+   "id": "com_bridge_stone",
+   "style": "com",
+   "size": [
+    12.03,
+    7.25,
+    4.35
+   ],
+   "tris": 596,
+   "materials": [
+    "K_StoneWall"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 12.03,
+   "tags": [
+    "works",
+    "bridge",
+    "street"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -6.019,
+     -6.305,
+     -2.178
+    ],
+    "max": [
+     6.015,
+     0.95,
+     2.17
+    ]
+   },
+   "span": 12,
+   "end_drop": 0.45,
+   "width": 4.0,
+   "clearance": 1.1,
+   "file": "town.glb"
+  },
+  {
+   "id": "com_crane",
+   "style": "com",
+   "size": [
+    5.7,
+    9.6,
+    9.46
+   ],
+   "tris": 1100,
+   "materials": [
+    "K_StoneWall",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Rope",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 5.7,
+   "tags": [
+    "harbour",
+    "waterfront",
+    "landmark"
+   ],
+   "budget": 2500,
+   "bbox": {
+    "min": [
+     -2.85,
+     -2.5,
+     -7.153
+    ],
+    "max": [
+     2.852,
+     9.601,
+     2.312
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_house_a",
+   "style": "nor",
+   "size": [
+    7.44,
+    7.79,
+    9.14
+   ],
+   "tris": 1086,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Window",
+    "K_Stucco",
+    "K_Door",
+    "K_RoofSlate",
+    "K_Metal",
+    "K_Lamp",
+    "K_WoodPlank"
+   ],
+   "children": [
+    "nor_house_a__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_house_a__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 92,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 7.44,
+   "tags": [
+    "house",
+    "small",
+    "residential"
+   ],
+   "budget": 1800,
+   "bbox": {
+    "min": [
+     -3.722,
+     -2.514,
+     -4.852
+    ],
+    "max": [
+     3.721,
+     7.79,
+     4.311
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_house_b",
+   "style": "nor",
+   "size": [
+    8.46,
+    11.18,
+    11.19
+   ],
+   "tris": 1443,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Window",
+    "K_Stucco",
+    "K_Door",
+    "K_RoofSlate",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [
+    "nor_house_b__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_house_b__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 70,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 8.46,
+   "tags": [
+    "house",
+    "medium",
+    "residential",
+    "two-storey"
+   ],
+   "budget": 1800,
+   "bbox": {
+    "min": [
+     -4.215,
+     -2.513,
+     -5.573
+    ],
+    "max": [
+     4.244,
+     11.185,
+     5.613
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_house_c",
+   "style": "nor",
+   "size": [
+    6.05,
+    6.55,
+    8.37
+   ],
+   "tris": 1029,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Window",
+    "K_Stucco",
+    "K_Door",
+    "K_RoofSlate",
+    "K_Metal",
+    "K_Lamp",
+    "K_WoodPlank"
+   ],
+   "children": [
+    "nor_house_c__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_house_c__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 84,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 6.05,
+   "tags": [
+    "house",
+    "small",
+    "residential",
+    "cottage"
+   ],
+   "budget": 1800,
+   "bbox": {
+    "min": [
+     -3.072,
+     -2.517,
+     -4.272
+    ],
+    "max": [
+     2.976,
+     6.545,
+     4.098
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_smokehouse",
+   "style": "nor",
+   "size": [
+    4.6,
+    4.81,
+    5.29
+   ],
+   "tris": 836,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_RoofSlate",
+    "K_Rope"
+   ],
+   "children": [
+    "nor_smokehouse__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_smokehouse__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 92,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 4.6,
+   "tags": [
+    "works",
+    "small",
+    "waterfront",
+    "fish"
+   ],
+   "budget": 1800,
+   "bbox": {
+    "min": [
+     -2.532,
+     -2.511,
+     -2.475
+    ],
+    "max": [
+     2.066,
+     4.9,
+     2.819
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_warehouse",
+   "style": "nor",
+   "size": [
+    12.68,
+    9.29,
+    10.67
+   ],
+   "tris": 3108,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_Stucco",
+    "K_Window",
+    "K_Door",
+    "K_RoofSlate",
+    "K_Rope",
+    "K_Lamp"
+   ],
+   "children": [
+    "nor_warehouse__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_warehouse__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 128,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 12.68,
+   "tags": [
+    "warehouse",
+    "waterfront",
+    "large"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -6.642,
+     -2.499,
+     -5.684
+    ],
+    "max": [
+     6.034,
+     9.394,
+     4.986
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_hall",
+   "style": "nor",
+   "size": [
+    9.21,
+    9.46,
+    19.38
+   ],
+   "tris": 2520,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Window",
+    "K_Stucco",
+    "K_WoodPlank",
+    "K_Metal",
+    "K_Door",
+    "K_RoofSlate",
+    "K_Lamp"
+   ],
+   "children": [
+    "nor_hall__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_hall__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 192,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 9.21,
+   "tags": [
+    "hall",
+    "landmark",
+    "large"
+   ],
+   "budget": 9000,
+   "bbox": {
+    "min": [
+     -4.595,
+     -2.495,
+     -9.442
+    ],
+    "max": [
+     4.612,
+     9.459,
+     9.935
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "nor_chapel",
+   "style": "nor",
+   "size": [
+    9.11,
+    18.49,
+    15.11
+   ],
+   "tris": 1908,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Window",
+    "K_Stucco",
+    "K_RoofSlate",
+    "K_Door",
+    "K_Lamp",
+    "K_Metal",
+    "K_WoodPlank"
+   ],
+   "children": [
+    "nor_chapel__snow"
+   ],
+   "child_nodes": [
+    {
+     "name": "nor_chapel__snow",
+     "position": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "tris": 186,
+     "materials": [
+      "K_Snow"
+     ]
+    }
+   ],
+   "empties": [],
+   "frontage": 9.11,
+   "tags": [
+    "landmark",
+    "church",
+    "chapel"
+   ],
+   "budget": 9000,
+   "bbox": {
+    "min": [
+     -4.561,
+     -2.507,
+     -7.723
+    ],
+    "max": [
+     4.549,
+     18.488,
+     7.405
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_palisade",
+   "style": "cor",
+   "size": [
+    8.02,
+    3.63,
+    2.02
+   ],
+   "tris": 554,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 8.0,
+   "tags": [
+    "defence",
+    "wall",
+    "palisade"
+   ],
+   "budget": 900,
+   "bbox": {
+    "min": [
+     -4.017,
+     -2.501,
+     -0.211
+    ],
+    "max": [
+     4.001,
+     3.627,
+     1.809
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_gibbet",
+   "style": "cor",
+   "size": [
+    2.77,
+    5.24,
+    1.4
+   ],
+   "tris": 368,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 2.77,
+   "tags": [
+    "prop",
+    "landmark"
+   ],
+   "budget": 700,
+   "bbox": {
+    "min": [
+     -0.75,
+     -2.5,
+     -0.7
+    ],
+    "max": [
+     2.015,
+     5.241,
+     0.7
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_dock",
+   "style": "cor",
+   "size": [
+    3.85,
+    8.8,
+    14.23
+   ],
+   "tris": 1513,
+   "materials": [
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Lamp",
+    "K_Metal",
+    "K_Canvas"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 3.0,
+   "tags": [
+    "waterfront",
+    "water",
+    "pier",
+    "shanty"
+   ],
+   "budget": 2500,
+   "bbox": {
+    "min": [
+     -1.928,
+     -6.025,
+     -7.203
+    ],
+    "max": [
+     1.923,
+     2.776,
+     7.022
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_shack_a",
+   "style": "cor",
+   "size": [
+    5.21,
+    5.67,
+    6.16
+   ],
+   "tris": 1110,
+   "materials": [
+    "K_WoodPlank",
+    "K_Rope",
+    "K_WoodDark",
+    "K_Window",
+    "K_RoofThatch",
+    "K_Canvas",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 5.21,
+   "tags": [
+    "house",
+    "small",
+    "shanty",
+    "stilts"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -2.46,
+     -2.52,
+     -3.448
+    ],
+    "max": [
+     2.751,
+     5.669,
+     2.714
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_shack_b",
+   "style": "cor",
+   "size": [
+    4.95,
+    4.91,
+    6.05
+   ],
+   "tris": 1058,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Rope",
+    "K_Canvas",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.95,
+   "tags": [
+    "house",
+    "small",
+    "shanty",
+    "boat"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -2.565,
+     -2.523,
+     -3.384
+    ],
+    "max": [
+     2.382,
+     4.909,
+     2.661
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_shack_c",
+   "style": "cor",
+   "size": [
+    7.03,
+    9.91,
+    5.43
+   ],
+   "tris": 1485,
+   "materials": [
+    "K_StoneDark",
+    "K_WoodPlank",
+    "K_WoodDark",
+    "K_Window",
+    "K_Canvas",
+    "K_Metal",
+    "K_Rope",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 7.03,
+   "tags": [
+    "house",
+    "small",
+    "shanty",
+    "lookout"
+   ],
+   "budget": 1500,
+   "bbox": {
+    "min": [
+     -3.358,
+     -2.515,
+     -2.797
+    ],
+    "max": [
+     3.674,
+     9.912,
+     2.638
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_watchtower",
+   "style": "cor",
+   "size": [
+    4.89,
+    13.42,
+    4.8
+   ],
+   "tris": 1319,
+   "materials": [
+    "K_WoodPlank",
+    "K_Rope",
+    "K_WoodDark",
+    "K_Canvas",
+    "K_RoofThatch",
+    "K_Lamp",
+    "K_Metal"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 4.89,
+   "tags": [
+    "defence",
+    "tower",
+    "landmark",
+    "lookout"
+   ],
+   "budget": 3000,
+   "bbox": {
+    "min": [
+     -2.249,
+     -2.516,
+     -2.249
+    ],
+    "max": [
+     2.642,
+     13.416,
+     2.555
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_gate",
+   "style": "cor",
+   "size": [
+    8.03,
+    6.53,
+    4.77
+   ],
+   "tris": 1351,
+   "materials": [
+    "K_WoodPlank",
+    "K_Rope",
+    "K_WoodDark",
+    "K_Metal",
+    "K_Lamp",
+    "K_Stucco",
+    "K_RoofThatch"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 8.0,
+   "tags": [
+    "defence",
+    "gate",
+    "palisade",
+    "landmark"
+   ],
+   "budget": 3000,
+   "bbox": {
+    "min": [
+     -4.027,
+     -2.522,
+     -1.641
+    ],
+    "max": [
+     3.999,
+     6.525,
+     3.125
+    ]
+   },
+   "file": "town.glb"
+  },
+  {
+   "id": "cor_tavern",
+   "style": "cor",
+   "size": [
+    14.27,
+    6.3,
+    7.4
+   ],
+   "tris": 2850,
+   "materials": [
+    "K_WoodPlank",
+    "K_Canvas",
+    "K_WoodDark",
+    "K_StoneDark",
+    "K_Window",
+    "K_RoofThatch",
+    "K_Door",
+    "K_Metal",
+    "K_Lamp"
+   ],
+   "children": [],
+   "child_nodes": [],
+   "empties": [],
+   "frontage": 14.0,
+   "tags": [
+    "tavern",
+    "landmark",
+    "shanty"
+   ],
+   "budget": 5000,
+   "bbox": {
+    "min": [
+     -7.305,
+     -2.522,
+     -3.456
+    ],
+    "max": [
+     6.964,
+     6.296,
+     3.942
+    ]
+   },
+   "file": "town.glb"
+  }
+ ]
+}

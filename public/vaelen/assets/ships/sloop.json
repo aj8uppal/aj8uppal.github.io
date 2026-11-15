@@ -1,0 +1,50 @@
+{
+ "id": "sloop",
+ "name": "Sloop",
+ "length": 17.0,
+ "beam": 5.2,
+ "draft": 1.9,
+ "freeboard": 1.16,
+ "deckY": 1.223,
+ "railY": 2.115,
+ "bounds": {"min": [-4.5, -2.253, -18.1], "max": [4.5, 21.682, 11.922]},
+ "masts": [
+  {"n": 1, "pos": [0.0, 1.265, -1.7], "height": 19.44}
+ ],
+ "guns": [
+  {"name": "gun_p_0", "side": "p", "pos": [-2.458, 1.817, -3.4], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_p_1", "side": "p", "pos": [-2.663, 1.705, -1.19], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_p_2", "side": "p", "pos": [-2.686, 1.665, 0.51], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_p_3", "side": "p", "pos": [-2.646, 1.666, 2.21], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_0", "side": "s", "pos": [2.458, 1.817, -3.4], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_s_1", "side": "s", "pos": [2.663, 1.705, -1.19], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_2", "side": "s", "pos": [2.686, 1.665, 0.51], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_s_3", "side": "s", "pos": [2.646, 1.666, 2.21], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0}
+ ],
+ "sails": [
+  {"name": "sail_0_0", "mast": 0, "kind": "staysail", "set": 1, "tier": 0, "area": 17.3},
+  {"name": "sail_0_1", "mast": 0, "kind": "jib", "set": 2, "tier": 0, "area": 42.6},
+  {"name": "sail_0_2", "mast": 0, "kind": "jib", "set": 3, "tier": 2, "area": 29.1},
+  {"name": "sail_1_0", "mast": 1, "kind": "course", "set": 3, "tier": 3, "area": 66.0},
+  {"name": "sail_1_1", "mast": 1, "kind": "topsail", "set": 2, "tier": 1, "area": 51.5},
+  {"name": "sail_1_2", "mast": 1, "kind": "gaff", "set": 1, "tier": 0, "area": 86.7}
+ ],
+ "lanterns": [
+  {"name": "lantern_0", "pos": [0.0, 3.492, 9.025], "tier": 0},
+  {"name": "lantern_1", "pos": [0.0, 3.565, -1.28], "tier": 2}
+ ],
+ "stations": {"helm": [0.45, 1.809, 6.417], "door": null},
+ "crew": [
+  {"pos": [0.45, 1.809, 6.417], "yaw": -0.0, "role": "helm"},
+  {"pos": [0.21, 1.338, -3.4], "yaw": -1.571, "role": "gun"},
+  {"pos": [0.415, 1.244, -1.19], "yaw": -1.571, "role": "gun"},
+  {"pos": [0.438, 1.211, 0.51], "yaw": -1.571, "role": "gun"},
+  {"pos": [0.398, 1.212, 2.21], "yaw": -1.571, "role": "gun"},
+  {"pos": [1.448, 1.753, 6.12], "yaw": -1.571, "role": "deck"},
+  {"pos": [-1.225, 1.459, -5.677], "yaw": 1.571, "role": "deck"},
+  {"pos": [1.753, 1.622, 3.873], "yaw": -1.571, "role": "deck"}
+ ],
+ "fx": {"bow": [0.0, 0.0, -8.191], "stern": [0.0, 0.0, 7.732]},
+ "paint": {"a": [0.62, 0.42, 0.13], "b": [0.04, 0.04, 0.045]},
+ "tris": {"lod0": 44622, "lod1": 20098, "lod2": 3690}
+}

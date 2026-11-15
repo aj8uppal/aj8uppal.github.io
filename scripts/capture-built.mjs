@@ -42,6 +42,17 @@ const W = 1440,
   ASSET_W = 1500;
 
 const shots = {
+  async vaelen(page) {
+    await page.goto(`${L}/vaelen/?hour=17.5`, { waitUntil: 'load' });
+    await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
+    await page.getByRole('button', { name: 'New Voyage', exact: true }).click();
+    await page.getByRole('button', { name: 'Set Sail', exact: true }).click();
+    await page.waitForFunction(() => window.__app.controller.mode === 'sail');
+    await page.keyboard.press('KeyW');
+    await page.keyboard.press('KeyW');
+    await page.keyboard.press('KeyW');
+    await page.waitForTimeout(7000);
+  },
   afterhours: captureAfterhours,
   'bring-something-home': captureBringHome,
   ...createStaticShots({ base: L }),

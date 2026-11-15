@@ -1,0 +1,2680 @@
+{
+ "cannon_fire": {
+  "files": [
+   "cannon_fire_1.m4a",
+   "cannon_fire_2.m4a",
+   "cannon_fire_3.m4a",
+   "cannon_fire_4.m4a"
+  ],
+  "category": "sfx",
+  "gain": 1,
+  "loop": false,
+  "duration": 4.011,
+  "durations": [
+   4.011,
+   2.56,
+   2.283,
+   3.179
+  ],
+  "preload": true,
+  "refDistance": 45,
+  "rolloff": 0.3,
+  "maxVoices": 7,
+  "pitchVar": 0.05
+ },
+ "cannon_fire_far": {
+  "files": [
+   "cannon_fire_far_1.m4a",
+   "cannon_fire_far_2.m4a",
+   "cannon_fire_far_3.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 4.821,
+  "durations": [
+   4.139,
+   3.413,
+   4.821
+  ],
+  "preload": true,
+  "refDistance": 400,
+  "rolloff": 0.5,
+  "maxVoices": 6,
+  "pitchVar": 0.06
+ },
+ "cannon_small": {
+  "files": [
+   "cannon_small_1.m4a",
+   "cannon_small_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 2.496,
+  "durations": [
+   2.155,
+   2.496
+  ],
+  "refDistance": 30,
+  "rolloff": 0.4,
+  "maxVoices": 5,
+  "pitchVar": 0.06
+ },
+ "mortar_fire": {
+  "files": [
+   "mortar_fire.m4a"
+  ],
+  "category": "sfx",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.347,
+  "durations": [
+   2.347
+  ],
+  "refDistance": 45,
+  "rolloff": 0.3,
+  "maxVoices": 3
+ },
+ "impact_wood": {
+  "files": [
+   "impact_wood_1.m4a",
+   "impact_wood_2.m4a",
+   "impact_wood_3.m4a",
+   "impact_wood_4.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.95,
+  "loop": false,
+  "duration": 2.496,
+  "durations": [
+   2.048,
+   1.067,
+   2.069,
+   2.496
+  ],
+  "preload": true,
+  "refDistance": 30,
+  "rolloff": 0.4,
+  "maxVoices": 6,
+  "pitchVar": 0.07
+ },
+ "impact_water": {
+  "files": [
+   "impact_water_1.m4a",
+   "impact_water_2.m4a",
+   "impact_water_3.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 2.709,
+  "durations": [
+   2.325,
+   2.645,
+   2.709
+  ],
+  "preload": true,
+  "refDistance": 30,
+  "rolloff": 0.4,
+  "maxVoices": 6,
+  "pitchVar": 0.08
+ },
+ "impact_sail": {
+  "files": [
+   "impact_sail_1.m4a",
+   "impact_sail_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 1.493,
+  "durations": [
+   1.493,
+   1.493
+  ],
+  "refDistance": 25,
+  "rolloff": 0.45,
+  "maxVoices": 4,
+  "pitchVar": 0.08
+ },
+ "impact_stone": {
+  "files": [
+   "impact_stone_1.m4a",
+   "impact_stone_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 2.496,
+  "durations": [
+   2.496,
+   1.813
+  ],
+  "refDistance": 30,
+  "rolloff": 0.4,
+  "maxVoices": 4,
+  "pitchVar": 0.07
+ },
+ "explosion": {
+  "files": [
+   "explosion_1.m4a",
+   "explosion_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 1,
+  "loop": false,
+  "duration": 6.016,
+  "durations": [
+   6.016,
+   6.016
+  ],
+  "refDistance": 80,
+  "rolloff": 0.25,
+  "maxVoices": 3
+ },
+ "ship_sink": {
+  "files": [
+   "ship_sink_1.m4a",
+   "ship_sink_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 7.595,
+  "durations": [
+   7.595,
+   7.403
+  ],
+  "refDistance": 50,
+  "rolloff": 0.35,
+  "maxVoices": 2
+ },
+ "mast_fall": {
+  "files": [
+   "mast_fall.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.95,
+  "loop": false,
+  "duration": 4.288,
+  "durations": [
+   4.288
+  ],
+  "refDistance": 40,
+  "rolloff": 0.35,
+  "maxVoices": 2
+ },
+ "sword_clash": {
+  "files": [
+   "sword_clash_1.m4a",
+   "sword_clash_2.m4a",
+   "sword_clash_3.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.7,
+  "loop": false,
+  "duration": 1.216,
+  "durations": [
+   1.216,
+   1.216,
+   0.576
+  ],
+  "refDistance": 8,
+  "rolloff": 0.8,
+  "maxVoices": 4,
+  "pitchVar": 0.08
+ },
+ "musket_volley": {
+  "files": [
+   "musket_volley_1.m4a",
+   "musket_volley_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 3.008,
+  "durations": [
+   2.496,
+   3.008
+  ],
+  "refDistance": 30,
+  "rolloff": 0.4,
+  "maxVoices": 3,
+  "pitchVar": 0.05
+ },
+ "boarding_shout": {
+  "files": [
+   "boarding_shout_1.m4a",
+   "boarding_shout_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 4.011,
+  "durations": [
+   4.011,
+   3.648
+  ],
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 2
+ },
+ "crew_cheer": {
+  "files": [
+   "crew_cheer_1.m4a",
+   "crew_cheer_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.75,
+  "loop": false,
+  "duration": 3.883,
+  "durations": [
+   3.883,
+   3.456
+  ],
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 2
+ },
+ "grapple": {
+  "files": [
+   "grapple.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 2.709,
+  "durations": [
+   2.709
+  ],
+  "refDistance": 20,
+  "rolloff": 0.5,
+  "maxVoices": 2
+ },
+ "sail_unfurl": {
+  "files": [
+   "sail_unfurl_1.m4a",
+   "sail_unfurl_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.75,
+  "loop": false,
+  "duration": 3.307,
+  "durations": [
+   3.264,
+   3.307
+  ],
+  "refDistance": 20,
+  "rolloff": 0.5,
+  "maxVoices": 2
+ },
+ "sail_flap": {
+  "files": [
+   "sail_flap_1.m4a",
+   "sail_flap_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 2.24,
+  "durations": [
+   2.24,
+   2.027
+  ],
+  "refDistance": 20,
+  "rolloff": 0.5,
+  "maxVoices": 2,
+  "pitchVar": 0.08
+ },
+ "rope_creak": {
+  "files": [
+   "rope_creak_1.m4a",
+   "rope_creak_2.m4a",
+   "rope_creak_3.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.5,
+  "loop": false,
+  "duration": 2.496,
+  "durations": [
+   2.496,
+   2.411,
+   2.453
+  ],
+  "refDistance": 8,
+  "rolloff": 0.8,
+  "maxVoices": 2,
+  "pitchVar": 0.1
+ },
+ "hull_creak": {
+  "files": [
+   "hull_creak_1.m4a",
+   "hull_creak_2.m4a",
+   "hull_creak_3.m4a",
+   "hull_creak_4.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.55,
+  "loop": false,
+  "duration": 3.904,
+  "durations": [
+   3.691,
+   3.797,
+   3.435,
+   3.904
+  ],
+  "preload": true,
+  "refDistance": 8,
+  "rolloff": 0.8,
+  "maxVoices": 2,
+  "pitchVar": 0.1
+ },
+ "anchor_drop": {
+  "files": [
+   "anchor_drop.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 6.016,
+  "durations": [
+   6.016
+  ],
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 1
+ },
+ "anchor_raise": {
+  "files": [
+   "anchor_raise.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 5.781,
+  "durations": [
+   5.781
+  ],
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 1
+ },
+ "bell": {
+  "files": [
+   "bell.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 3.584,
+  "durations": [
+   3.584
+  ],
+  "preload": true,
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 2
+ },
+ "wheel_creak": {
+  "files": [
+   "wheel_creak_1.m4a",
+   "wheel_creak_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.45,
+  "loop": false,
+  "duration": 1.835,
+  "durations": [
+   1.728,
+   1.835
+  ],
+  "refDistance": 6,
+  "rolloff": 1,
+  "maxVoices": 1,
+  "pitchVar": 0.1
+ },
+ "splash_small": {
+  "files": [
+   "splash_small_1.m4a",
+   "splash_small_2.m4a",
+   "splash_small_3.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.493,
+  "durations": [
+   0.661,
+   1.493,
+   1.408
+  ],
+  "refDistance": 12,
+  "rolloff": 0.7,
+  "maxVoices": 4,
+  "pitchVar": 0.12
+ },
+ "wave_slam": {
+  "files": [
+   "wave_slam_1.m4a",
+   "wave_slam_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 3.499,
+  "durations": [
+   2.709,
+   3.499
+  ],
+  "refDistance": 25,
+  "rolloff": 0.5,
+  "maxVoices": 2,
+  "pitchVar": 0.06
+ },
+ "thunder": {
+  "files": [
+   "thunder_1.m4a",
+   "thunder_2.m4a",
+   "thunder_3.m4a",
+   "thunder_4.m4a"
+  ],
+  "category": "sfx",
+  "gain": 1,
+  "loop": false,
+  "duration": 8.427,
+  "durations": [
+   4.907,
+   4.885,
+   8.128,
+   8.427
+  ],
+  "refDistance": 600,
+  "rolloff": 0.3,
+  "maxVoices": 3
+ },
+ "gull": {
+  "files": [
+   "gull_1.m4a",
+   "gull_2.m4a",
+   "gull_3.m4a",
+   "gull_4.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.4,
+  "loop": false,
+  "duration": 2.496,
+  "durations": [
+   2.005,
+   1.813,
+   2.496,
+   2.411
+  ],
+  "refDistance": 60,
+  "rolloff": 0.5,
+  "maxVoices": 2,
+  "pitchVar": 0.06
+ },
+ "whale": {
+  "files": [
+   "whale.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 6.805,
+  "durations": [
+   6.805
+  ],
+  "refDistance": 120,
+  "rolloff": 0.3,
+  "maxVoices": 1
+ },
+ "dolphin": {
+  "files": [
+   "dolphin.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 3.008,
+  "durations": [
+   3.008
+  ],
+  "refDistance": 40,
+  "rolloff": 0.5,
+  "maxVoices": 1
+ },
+ "kraken_roar": {
+  "files": [
+   "kraken_roar_1.m4a",
+   "kraken_roar_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 1,
+  "loop": false,
+  "duration": 5.611,
+  "durations": [
+   3.819,
+   5.611
+  ],
+  "refDistance": 200,
+  "rolloff": 0.25,
+  "maxVoices": 2
+ },
+ "tentacle_slam": {
+  "files": [
+   "tentacle_slam_1.m4a",
+   "tentacle_slam_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.95,
+  "loop": false,
+  "duration": 2.688,
+  "durations": [
+   2.176,
+   2.688
+  ],
+  "refDistance": 40,
+  "rolloff": 0.35,
+  "maxVoices": 3,
+  "pitchVar": 0.06
+ },
+ "serpent_hiss": {
+  "files": [
+   "serpent_hiss.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 3.84,
+  "durations": [
+   3.84
+  ],
+  "refDistance": 60,
+  "rolloff": 0.4,
+  "maxVoices": 1
+ },
+ "ghost_wail": {
+  "files": [
+   "ghost_wail_1.m4a",
+   "ghost_wail_2.m4a"
+  ],
+  "category": "sfx",
+  "gain": 0.7,
+  "loop": false,
+  "duration": 5.12,
+  "durations": [
+   4.843,
+   5.12
+  ],
+  "refDistance": 150,
+  "rolloff": 0.3,
+  "maxVoices": 2
+ },
+ "footstep_wood": {
+  "files": [
+   "footstep_wood_1.m4a",
+   "footstep_wood_2.m4a",
+   "footstep_wood_3.m4a",
+   "footstep_wood_4.m4a",
+   "footstep_wood_5.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.4,
+  "loop": false,
+  "duration": 0.256,
+  "durations": [
+   0.235,
+   0.171,
+   0.171,
+   0.256,
+   0.171
+  ],
+  "preload": true,
+  "refDistance": 4,
+  "rolloff": 1,
+  "maxVoices": 3,
+  "pitchVar": 0.08
+ },
+ "door_open": {
+  "files": [
+   "door_open.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.856,
+  "durations": [
+   1.856
+  ],
+  "preload": true,
+  "refDistance": 5,
+  "rolloff": 1,
+  "maxVoices": 1
+ },
+ "door_close": {
+  "files": [
+   "door_close.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.493,
+  "durations": [
+   1.493
+  ],
+  "preload": true,
+  "refDistance": 5,
+  "rolloff": 1,
+  "maxVoices": 1
+ },
+ "chest_open": {
+  "files": [
+   "chest_open.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 2.453,
+  "durations": [
+   2.453
+  ],
+  "refDistance": 5,
+  "rolloff": 1,
+  "maxVoices": 1
+ },
+ "page_turn": {
+  "files": [
+   "page_turn_1.m4a",
+   "page_turn_2.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.5,
+  "loop": false,
+  "duration": 1.003,
+  "durations": [
+   1.003,
+   0.725
+  ],
+  "preload": true,
+  "maxVoices": 2,
+  "pitchVar": 0.06
+ },
+ "map_unroll": {
+  "files": [
+   "map_unroll.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.55,
+  "loop": false,
+  "duration": 1.728,
+  "durations": [
+   1.728
+  ],
+  "preload": true,
+  "maxVoices": 1
+ },
+ "ui_click": {
+  "files": [
+   "ui_click_1.m4a",
+   "ui_click_2.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.32,
+  "loop": false,
+  "duration": 0.107,
+  "durations": [
+   0.107,
+   0.107
+  ],
+  "preload": true,
+  "maxVoices": 3,
+  "pitchVar": 0.04
+ },
+ "ui_hover": {
+  "files": [
+   "ui_hover.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.18,
+  "loop": false,
+  "duration": 0.107,
+  "durations": [
+   0.107
+  ],
+  "preload": true,
+  "maxVoices": 2,
+  "pitchVar": 0.05
+ },
+ "ui_open": {
+  "files": [
+   "ui_open.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.45,
+  "loop": false,
+  "duration": 0.811,
+  "durations": [
+   0.811
+  ],
+  "preload": true,
+  "maxVoices": 1
+ },
+ "ui_close": {
+  "files": [
+   "ui_close.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.45,
+  "loop": false,
+  "duration": 0.768,
+  "durations": [
+   0.768
+  ],
+  "preload": true,
+  "maxVoices": 1
+ },
+ "coins": {
+  "files": [
+   "coins_1.m4a",
+   "coins_2.m4a",
+   "coins_3.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.5,
+  "loop": false,
+  "duration": 1.28,
+  "durations": [
+   1.28,
+   1.216,
+   1.045
+  ],
+  "preload": true,
+  "maxVoices": 3,
+  "pitchVar": 0.06
+ },
+ "purchase": {
+  "files": [
+   "purchase.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.55,
+  "loop": false,
+  "duration": 0.661,
+  "durations": [
+   0.661
+  ],
+  "preload": true,
+  "maxVoices": 1
+ },
+ "upgrade": {
+  "files": [
+   "upgrade.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 2.901,
+  "durations": [
+   2.901
+  ],
+  "maxVoices": 1
+ },
+ "fish_cast": {
+  "files": [
+   "fish_cast.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.55,
+  "loop": false,
+  "duration": 0.747,
+  "durations": [
+   0.747
+  ],
+  "maxVoices": 1
+ },
+ "fish_reel": {
+  "files": [
+   "fish_reel.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.45,
+  "loop": false,
+  "duration": 2.965,
+  "durations": [
+   2.965
+  ],
+  "maxVoices": 1
+ },
+ "fish_splash": {
+  "files": [
+   "fish_splash_1.m4a",
+   "fish_splash_2.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.792,
+  "durations": [
+   1.643,
+   1.792
+  ],
+  "refDistance": 10,
+  "rolloff": 0.8,
+  "maxVoices": 2,
+  "pitchVar": 0.08
+ },
+ "fish_caught": {
+  "files": [
+   "fish_caught.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.941,
+  "durations": [
+   1.941
+  ],
+  "maxVoices": 1
+ },
+ "crate_pickup": {
+  "files": [
+   "crate_pickup_1.m4a",
+   "crate_pickup_2.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.6,
+  "loop": false,
+  "duration": 1.493,
+  "durations": [
+   1.493,
+   1.045
+  ],
+  "maxVoices": 2,
+  "pitchVar": 0.06
+ },
+ "treasure": {
+  "files": [
+   "treasure.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.7,
+  "loop": false,
+  "duration": 3.051,
+  "durations": [
+   3.051
+  ],
+  "maxVoices": 1
+ },
+ "dig": {
+  "files": [
+   "dig_1.m4a",
+   "dig_2.m4a"
+  ],
+  "category": "ui",
+  "gain": 0.55,
+  "loop": false,
+  "duration": 1.493,
+  "durations": [
+   1.493,
+   1.493
+  ],
+  "maxVoices": 2,
+  "pitchVar": 0.08
+ },
+ "sea_calm": {
+  "files": [
+   "sea_calm.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.8,
+  "loop": true,
+  "duration": 26,
+  "loopStart": 0.25,
+  "loopEnd": 26.25,
+  "preload": true
+ },
+ "sea_moderate": {
+  "files": [
+   "sea_moderate.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.9,
+  "loop": true,
+  "duration": 26,
+  "loopStart": 0.25,
+  "loopEnd": 26.25,
+  "preload": true
+ },
+ "sea_rough": {
+  "files": [
+   "sea_rough.m4a"
+  ],
+  "category": "ambience",
+  "gain": 1,
+  "loop": true,
+  "duration": 26,
+  "loopStart": 0.25,
+  "loopEnd": 26.25
+ },
+ "wind_light": {
+  "files": [
+   "wind_light.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.6,
+  "loop": true,
+  "duration": 24,
+  "loopStart": 0.25,
+  "loopEnd": 24.25,
+  "preload": true
+ },
+ "wind_strong": {
+  "files": [
+   "wind_strong.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.8,
+  "loop": true,
+  "duration": 24,
+  "loopStart": 0.25,
+  "loopEnd": 24.25
+ },
+ "storm_wind": {
+  "files": [
+   "storm_wind.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.95,
+  "loop": true,
+  "duration": 28,
+  "loopStart": 0.25,
+  "loopEnd": 28.25
+ },
+ "rain_light": {
+  "files": [
+   "rain_light.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.6,
+  "loop": true,
+  "duration": 24,
+  "loopStart": 0.25,
+  "loopEnd": 24.25
+ },
+ "rain_heavy": {
+  "files": [
+   "rain_heavy.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.8,
+  "loop": true,
+  "duration": 24,
+  "loopStart": 0.25,
+  "loopEnd": 24.25
+ },
+ "bow_wash": {
+  "files": [
+   "bow_wash.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.7,
+  "loop": true,
+  "duration": 20,
+  "loopStart": 0.25,
+  "loopEnd": 20.25,
+  "preload": true
+ },
+ "port_day": {
+  "files": [
+   "port_day.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.75,
+  "loop": true,
+  "duration": 30,
+  "loopStart": 0.25,
+  "loopEnd": 30.25
+ },
+ "port_night": {
+  "files": [
+   "port_night.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.65,
+  "loop": true,
+  "duration": 30,
+  "loopStart": 0.25,
+  "loopEnd": 30.25
+ },
+ "tavern": {
+  "files": [
+   "tavern.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.8,
+  "loop": true,
+  "duration": 28,
+  "loopStart": 0.25,
+  "loopEnd": 28.25
+ },
+ "cabin": {
+  "files": [
+   "cabin.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.7,
+  "loop": true,
+  "duration": 28,
+  "loopStart": 0.25,
+  "loopEnd": 28.25
+ },
+ "night_sea": {
+  "files": [
+   "night_sea.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.6,
+  "loop": true,
+  "duration": 24,
+  "loopStart": 0.25,
+  "loopEnd": 24.25
+ },
+ "fire_loop": {
+  "files": [
+   "fire_loop.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.85,
+  "loop": true,
+  "duration": 20,
+  "loopStart": 0.25,
+  "loopEnd": 20.25,
+  "refDistance": 30,
+  "rolloff": 0.5
+ },
+ "maelstrom_loop": {
+  "files": [
+   "maelstrom_loop.m4a"
+  ],
+  "category": "ambience",
+  "gain": 1,
+  "loop": true,
+  "duration": 26,
+  "loopStart": 0.25,
+  "loopEnd": 26.25
+ },
+ "lava_loop": {
+  "files": [
+   "lava_loop.m4a"
+  ],
+  "category": "ambience",
+  "gain": 0.85,
+  "loop": true,
+  "duration": 22,
+  "loopStart": 0.25,
+  "loopEnd": 22.25
+ },
+ "sting_levelup": {
+  "files": [
+   "sting_levelup.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 4.16
+ },
+ "sting_quest": {
+  "files": [
+   "sting_quest.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 4.629
+ },
+ "sting_discovery": {
+  "files": [
+   "sting_discovery.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 4.565
+ },
+ "sting_victory": {
+  "files": [
+   "sting_victory.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 5.312
+ },
+ "sting_defeat": {
+  "files": [
+   "sting_defeat.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 5.909
+ },
+ "sting_boss": {
+  "files": [
+   "sting_boss.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.95,
+  "loop": false,
+  "duration": 5.824
+ },
+ "sting_newship": {
+  "files": [
+   "sting_newship.m4a"
+  ],
+  "category": "sting",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 6.933
+ },
+ "music_title": {
+  "files": [
+   "music_title.m4a"
+  ],
+  "category": "music",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 123.413
+ },
+ "music_sail_1": {
+  "files": [
+   "music_sail_1.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 109.184
+ },
+ "music_sail_2": {
+  "files": [
+   "music_sail_2.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 107.925
+ },
+ "music_sail_3": {
+  "files": [
+   "music_sail_3.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 110.571
+ },
+ "music_night": {
+  "files": [
+   "music_night.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 114.539
+ },
+ "music_port": {
+  "files": [
+   "music_port.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 111.104
+ },
+ "music_combat_1": {
+  "files": [
+   "music_combat_1.m4a"
+  ],
+  "category": "music",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 122.923
+ },
+ "music_combat_2": {
+  "files": [
+   "music_combat_2.m4a"
+  ],
+  "category": "music",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 123.669
+ },
+ "music_boss": {
+  "files": [
+   "music_boss.m4a"
+  ],
+  "category": "music",
+  "gain": 0.9,
+  "loop": false,
+  "duration": 130.965
+ },
+ "music_storm": {
+  "files": [
+   "music_storm.m4a"
+  ],
+  "category": "music",
+  "gain": 0.85,
+  "loop": false,
+  "duration": 113.301
+ },
+ "music_north": {
+  "files": [
+   "music_north.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 115.584
+ },
+ "music_mist": {
+  "files": [
+   "music_mist.m4a"
+  ],
+  "category": "music",
+  "gain": 0.8,
+  "loop": false,
+  "duration": 116.096
+ },
+ "vo_bosun_land_ho": {
+  "files": [
+   "vo_bosun_land_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.6,
+  "voice": "bosun",
+  "line": "land_ho",
+  "text": "Land ho!"
+ },
+ "vo_bosun_sail_ho": {
+  "files": [
+   "vo_bosun_sail_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.243,
+  "voice": "bosun",
+  "line": "sail_ho",
+  "text": "Sail ho! Ship on the horizon!"
+ },
+ "vo_bosun_enemy": {
+  "files": [
+   "vo_bosun_enemy.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.408,
+  "voice": "bosun",
+  "line": "enemy",
+  "text": "Enemy ship, Captain!"
+ },
+ "vo_bosun_pirates": {
+  "files": [
+   "vo_bosun_pirates.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.581,
+  "voice": "bosun",
+  "line": "pirates",
+  "text": "Pirates! Black sails off the bow!"
+ },
+ "vo_bosun_fire": {
+  "files": [
+   "vo_bosun_fire.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 0.811,
+  "voice": "bosun",
+  "line": "fire",
+  "text": "Fire!"
+ },
+ "vo_bosun_fire_port": {
+  "files": [
+   "vo_bosun_fire_port.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.92,
+  "voice": "bosun",
+  "line": "fire_port",
+  "text": "Port battery — fire!"
+ },
+ "vo_bosun_fire_starboard": {
+  "files": [
+   "vo_bosun_fire_starboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.219,
+  "voice": "bosun",
+  "line": "fire_starboard",
+  "text": "Starboard battery — fire!"
+ },
+ "vo_bosun_reloaded": {
+  "files": [
+   "vo_bosun_reloaded.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.365,
+  "voice": "bosun",
+  "line": "reloaded",
+  "text": "Guns ready, Captain!"
+ },
+ "vo_bosun_hit_them": {
+  "files": [
+   "vo_bosun_hit_them.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.112,
+  "voice": "bosun",
+  "line": "hit_them",
+  "text": "A hit! A fine hit!"
+ },
+ "vo_bosun_were_hit": {
+  "files": [
+   "vo_bosun_were_hit.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.003,
+  "voice": "bosun",
+  "line": "were_hit",
+  "text": "We're hit!",
+  "preferred": true
+ },
+ "vo_bosun_hull_low": {
+  "files": [
+   "vo_bosun_hull_low.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.856,
+  "voice": "bosun",
+  "line": "hull_low",
+  "text": "She's taking on water, Captain!",
+  "preferred": true
+ },
+ "vo_bosun_fire_aboard": {
+  "files": [
+   "vo_bosun_fire_aboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.387,
+  "voice": "bosun",
+  "line": "fire_aboard",
+  "text": "Fire on deck!",
+  "preferred": true
+ },
+ "vo_bosun_brace": {
+  "files": [
+   "vo_bosun_brace.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.493,
+  "voice": "bosun",
+  "line": "brace",
+  "text": "Brace! Brace!",
+  "preferred": true
+ },
+ "vo_bosun_board": {
+  "files": [
+   "vo_bosun_board.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.752,
+  "voice": "bosun",
+  "line": "board",
+  "text": "Grapples away! Boarders, with me!",
+  "preferred": true
+ },
+ "vo_bosun_victory": {
+  "files": [
+   "vo_bosun_victory.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.605,
+  "voice": "bosun",
+  "line": "victory",
+  "text": "She strikes her colours! The day is ours!",
+  "preferred": true
+ },
+ "vo_bosun_sinking": {
+  "files": [
+   "vo_bosun_sinking.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.536,
+  "voice": "bosun",
+  "line": "sinking",
+  "text": "She's going down!"
+ },
+ "vo_bosun_full_sail": {
+  "files": [
+   "vo_bosun_full_sail.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.048,
+  "voice": "bosun",
+  "line": "full_sail",
+  "text": "Full sail! Let her fly!",
+  "preferred": true
+ },
+ "vo_bosun_reef": {
+  "files": [
+   "vo_bosun_reef.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.28,
+  "voice": "bosun",
+  "line": "reef",
+  "text": "Shorten sail!",
+  "preferred": true
+ },
+ "vo_bosun_anchor": {
+  "files": [
+   "vo_bosun_anchor.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.365,
+  "voice": "bosun",
+  "line": "anchor",
+  "text": "Let go the anchor!",
+  "preferred": true
+ },
+ "vo_bosun_weigh": {
+  "files": [
+   "vo_bosun_weigh.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.408,
+  "voice": "bosun",
+  "line": "weigh",
+  "text": "Anchor's aweigh!",
+  "preferred": true
+ },
+ "vo_bosun_storm": {
+  "files": [
+   "vo_bosun_storm.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.472,
+  "voice": "bosun",
+  "line": "storm",
+  "text": "Storm's coming on, Captain."
+ },
+ "vo_bosun_port_ahead": {
+  "files": [
+   "vo_bosun_port_ahead.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.24,
+  "voice": "bosun",
+  "line": "port_ahead",
+  "text": "Harbour ahead. Make ready to dock."
+ },
+ "vo_bosun_treasure": {
+  "files": [
+   "vo_bosun_treasure.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.496,
+  "voice": "bosun",
+  "line": "treasure",
+  "text": "Treasure, Captain! Look at it shine!",
+  "preferred": true
+ },
+ "vo_bosun_fish": {
+  "files": [
+   "vo_bosun_fish.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.792,
+  "voice": "bosun",
+  "line": "fish",
+  "text": "That's a fine catch!",
+  "preferred": true
+ },
+ "vo_bosun_kraken": {
+  "files": [
+   "vo_bosun_kraken.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.051,
+  "voice": "bosun",
+  "line": "kraken",
+  "text": "Kraken! God save us — the kraken!"
+ },
+ "vo_bosun_ghost": {
+  "files": [
+   "vo_bosun_ghost.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.136,
+  "voice": "bosun",
+  "line": "ghost",
+  "text": "Ghost ship... off the port beam..."
+ },
+ "vo_bosun_welcome": {
+  "files": [
+   "vo_bosun_welcome.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.28,
+  "voice": "bosun",
+  "line": "welcome",
+  "text": "Welcome aboard, Captain."
+ },
+ "vo_bosun_levelup": {
+  "files": [
+   "vo_bosun_levelup.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.52,
+  "voice": "bosun",
+  "line": "levelup",
+  "text": "The crew's talking, Captain. Your name carries weight now."
+ },
+ "vo_bosun_new_ship": {
+  "files": [
+   "vo_bosun_new_ship.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.307,
+  "voice": "bosun",
+  "line": "new_ship",
+  "text": "She's a beauty, Captain. Finest ship I've ever stood on."
+ },
+ "vo_bosun_man_down": {
+  "files": [
+   "vo_bosun_man_down.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "bosun",
+  "line": "man_down",
+  "text": "Man down!",
+  "preferred": true
+ },
+ "vo_bosun_low_crew": {
+  "files": [
+   "vo_bosun_low_crew.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.643,
+  "voice": "bosun",
+  "line": "low_crew",
+  "text": "We're short-handed, Captain!"
+ },
+ "vo_bosun_wind_good": {
+  "files": [
+   "vo_bosun_wind_good.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.432,
+  "voice": "bosun",
+  "line": "wind_good",
+  "text": "Fair wind! She's running sweet.",
+  "preferred": true
+ },
+ "vo_bosun_wreck": {
+  "files": [
+   "vo_bosun_wreck.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.408,
+  "voice": "bosun",
+  "line": "wreck",
+  "text": "Wreckage in the water!"
+ },
+ "vo_bosun_night": {
+  "files": [
+   "vo_bosun_night.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.813,
+  "voice": "bosun",
+  "line": "night",
+  "text": "Lanterns lit. All's well."
+ },
+ "vo_lookout_land_ho": {
+  "files": [
+   "vo_lookout_land_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.621,
+  "voice": "lookout",
+  "line": "land_ho",
+  "text": "Land ho!",
+  "preferred": true
+ },
+ "vo_lookout_sail_ho": {
+  "files": [
+   "vo_lookout_sail_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.475,
+  "voice": "lookout",
+  "line": "sail_ho",
+  "text": "Sail ho! Ship on the horizon!",
+  "preferred": true
+ },
+ "vo_lookout_enemy": {
+  "files": [
+   "vo_lookout_enemy.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "lookout",
+  "line": "enemy",
+  "text": "Enemy ship, Captain!",
+  "preferred": true
+ },
+ "vo_lookout_pirates": {
+  "files": [
+   "vo_lookout_pirates.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.24,
+  "voice": "lookout",
+  "line": "pirates",
+  "text": "Pirates! Black sails off the bow!",
+  "preferred": true
+ },
+ "vo_lookout_fire": {
+  "files": [
+   "vo_lookout_fire.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 0.747,
+  "voice": "lookout",
+  "line": "fire",
+  "text": "Fire!"
+ },
+ "vo_lookout_fire_port": {
+  "files": [
+   "vo_lookout_fire_port.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.813,
+  "voice": "lookout",
+  "line": "fire_port",
+  "text": "Port battery — fire!"
+ },
+ "vo_lookout_fire_starboard": {
+  "files": [
+   "vo_lookout_fire_starboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.432,
+  "voice": "lookout",
+  "line": "fire_starboard",
+  "text": "Starboard battery — fire!"
+ },
+ "vo_lookout_reloaded": {
+  "files": [
+   "vo_lookout_reloaded.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.387,
+  "voice": "lookout",
+  "line": "reloaded",
+  "text": "Guns ready, Captain!"
+ },
+ "vo_lookout_hit_them": {
+  "files": [
+   "vo_lookout_hit_them.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.304,
+  "voice": "lookout",
+  "line": "hit_them",
+  "text": "A hit! A fine hit!"
+ },
+ "vo_lookout_were_hit": {
+  "files": [
+   "vo_lookout_were_hit.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 0.981,
+  "voice": "lookout",
+  "line": "were_hit",
+  "text": "We're hit!"
+ },
+ "vo_lookout_hull_low": {
+  "files": [
+   "vo_lookout_hull_low.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.877,
+  "voice": "lookout",
+  "line": "hull_low",
+  "text": "She's taking on water, Captain!"
+ },
+ "vo_lookout_fire_aboard": {
+  "files": [
+   "vo_lookout_fire_aboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.173,
+  "voice": "lookout",
+  "line": "fire_aboard",
+  "text": "Fire on deck!"
+ },
+ "vo_lookout_brace": {
+  "files": [
+   "vo_lookout_brace.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.771,
+  "voice": "lookout",
+  "line": "brace",
+  "text": "Brace! Brace!"
+ },
+ "vo_lookout_board": {
+  "files": [
+   "vo_lookout_board.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.645,
+  "voice": "lookout",
+  "line": "board",
+  "text": "Grapples away! Boarders, with me!"
+ },
+ "vo_lookout_victory": {
+  "files": [
+   "vo_lookout_victory.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.307,
+  "voice": "lookout",
+  "line": "victory",
+  "text": "She strikes her colours! The day is ours!"
+ },
+ "vo_lookout_sinking": {
+  "files": [
+   "vo_lookout_sinking.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.579,
+  "voice": "lookout",
+  "line": "sinking",
+  "text": "She's going down!",
+  "preferred": true
+ },
+ "vo_lookout_full_sail": {
+  "files": [
+   "vo_lookout_full_sail.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.069,
+  "voice": "lookout",
+  "line": "full_sail",
+  "text": "Full sail! Let her fly!"
+ },
+ "vo_lookout_reef": {
+  "files": [
+   "vo_lookout_reef.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.259,
+  "voice": "lookout",
+  "line": "reef",
+  "text": "Shorten sail!"
+ },
+ "vo_lookout_anchor": {
+  "files": [
+   "vo_lookout_anchor.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.429,
+  "voice": "lookout",
+  "line": "anchor",
+  "text": "Let go the anchor!"
+ },
+ "vo_lookout_weigh": {
+  "files": [
+   "vo_lookout_weigh.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.6,
+  "voice": "lookout",
+  "line": "weigh",
+  "text": "Anchor's aweigh!"
+ },
+ "vo_lookout_storm": {
+  "files": [
+   "vo_lookout_storm.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.941,
+  "voice": "lookout",
+  "line": "storm",
+  "text": "Storm's coming on, Captain."
+ },
+ "vo_lookout_port_ahead": {
+  "files": [
+   "vo_lookout_port_ahead.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.091,
+  "voice": "lookout",
+  "line": "port_ahead",
+  "text": "Harbour ahead. Make ready to dock."
+ },
+ "vo_lookout_treasure": {
+  "files": [
+   "vo_lookout_treasure.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.539,
+  "voice": "lookout",
+  "line": "treasure",
+  "text": "Treasure, Captain! Look at it shine!"
+ },
+ "vo_lookout_fish": {
+  "files": [
+   "vo_lookout_fish.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.92,
+  "voice": "lookout",
+  "line": "fish",
+  "text": "That's a fine catch!"
+ },
+ "vo_lookout_kraken": {
+  "files": [
+   "vo_lookout_kraken.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.008,
+  "voice": "lookout",
+  "line": "kraken",
+  "text": "Kraken! God save us — the kraken!",
+  "preferred": true
+ },
+ "vo_lookout_ghost": {
+  "files": [
+   "vo_lookout_ghost.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.773,
+  "voice": "lookout",
+  "line": "ghost",
+  "text": "Ghost ship... off the port beam...",
+  "preferred": true
+ },
+ "vo_lookout_welcome": {
+  "files": [
+   "vo_lookout_welcome.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.365,
+  "voice": "lookout",
+  "line": "welcome",
+  "text": "Welcome aboard, Captain."
+ },
+ "vo_lookout_levelup": {
+  "files": [
+   "vo_lookout_levelup.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.456,
+  "voice": "lookout",
+  "line": "levelup",
+  "text": "The crew's talking, Captain. Your name carries weight now."
+ },
+ "vo_lookout_new_ship": {
+  "files": [
+   "vo_lookout_new_ship.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.435,
+  "voice": "lookout",
+  "line": "new_ship",
+  "text": "She's a beauty, Captain. Finest ship I've ever stood on."
+ },
+ "vo_lookout_man_down": {
+  "files": [
+   "vo_lookout_man_down.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.024,
+  "voice": "lookout",
+  "line": "man_down",
+  "text": "Man down!"
+ },
+ "vo_lookout_low_crew": {
+  "files": [
+   "vo_lookout_low_crew.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.621,
+  "voice": "lookout",
+  "line": "low_crew",
+  "text": "We're short-handed, Captain!"
+ },
+ "vo_lookout_wind_good": {
+  "files": [
+   "vo_lookout_wind_good.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.56,
+  "voice": "lookout",
+  "line": "wind_good",
+  "text": "Fair wind! She's running sweet."
+ },
+ "vo_lookout_wreck": {
+  "files": [
+   "vo_lookout_wreck.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.493,
+  "voice": "lookout",
+  "line": "wreck",
+  "text": "Wreckage in the water!",
+  "preferred": true
+ },
+ "vo_lookout_night": {
+  "files": [
+   "vo_lookout_night.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.112,
+  "voice": "lookout",
+  "line": "night",
+  "text": "Lanterns lit. All's well."
+ },
+ "vo_quartermaster_land_ho": {
+  "files": [
+   "vo_quartermaster_land_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.6,
+  "voice": "quartermaster",
+  "line": "land_ho",
+  "text": "Land ho!"
+ },
+ "vo_quartermaster_sail_ho": {
+  "files": [
+   "vo_quartermaster_sail_ho.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.944,
+  "voice": "quartermaster",
+  "line": "sail_ho",
+  "text": "Sail ho! Ship on the horizon!"
+ },
+ "vo_quartermaster_enemy": {
+  "files": [
+   "vo_quartermaster_enemy.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.429,
+  "voice": "quartermaster",
+  "line": "enemy",
+  "text": "Enemy ship, Captain!"
+ },
+ "vo_quartermaster_pirates": {
+  "files": [
+   "vo_quartermaster_pirates.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.603,
+  "voice": "quartermaster",
+  "line": "pirates",
+  "text": "Pirates! Black sails off the bow!"
+ },
+ "vo_quartermaster_fire": {
+  "files": [
+   "vo_quartermaster_fire.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 0.64,
+  "voice": "quartermaster",
+  "line": "fire",
+  "text": "Fire!"
+ },
+ "vo_quartermaster_fire_port": {
+  "files": [
+   "vo_quartermaster_fire_port.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.536,
+  "voice": "quartermaster",
+  "line": "fire_port",
+  "text": "Port battery — fire!"
+ },
+ "vo_quartermaster_fire_starboard": {
+  "files": [
+   "vo_quartermaster_fire_starboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.091,
+  "voice": "quartermaster",
+  "line": "fire_starboard",
+  "text": "Starboard battery — fire!"
+ },
+ "vo_quartermaster_reloaded": {
+  "files": [
+   "vo_quartermaster_reloaded.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "quartermaster",
+  "line": "reloaded",
+  "text": "Guns ready, Captain!"
+ },
+ "vo_quartermaster_hit_them": {
+  "files": [
+   "vo_quartermaster_hit_them.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.856,
+  "voice": "quartermaster",
+  "line": "hit_them",
+  "text": "A hit! A fine hit!"
+ },
+ "vo_quartermaster_were_hit": {
+  "files": [
+   "vo_quartermaster_were_hit.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.024,
+  "voice": "quartermaster",
+  "line": "were_hit",
+  "text": "We're hit!"
+ },
+ "vo_quartermaster_hull_low": {
+  "files": [
+   "vo_quartermaster_hull_low.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.707,
+  "voice": "quartermaster",
+  "line": "hull_low",
+  "text": "She's taking on water, Captain!"
+ },
+ "vo_quartermaster_fire_aboard": {
+  "files": [
+   "vo_quartermaster_fire_aboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.216,
+  "voice": "quartermaster",
+  "line": "fire_aboard",
+  "text": "Fire on deck!"
+ },
+ "vo_quartermaster_brace": {
+  "files": [
+   "vo_quartermaster_brace.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "quartermaster",
+  "line": "brace",
+  "text": "Brace! Brace!"
+ },
+ "vo_quartermaster_board": {
+  "files": [
+   "vo_quartermaster_board.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.603,
+  "voice": "quartermaster",
+  "line": "board",
+  "text": "Grapples away! Boarders, with me!"
+ },
+ "vo_quartermaster_victory": {
+  "files": [
+   "vo_quartermaster_victory.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.84,
+  "voice": "quartermaster",
+  "line": "victory",
+  "text": "She strikes her colours! The day is ours!"
+ },
+ "vo_quartermaster_sinking": {
+  "files": [
+   "vo_quartermaster_sinking.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.408,
+  "voice": "quartermaster",
+  "line": "sinking",
+  "text": "She's going down!"
+ },
+ "vo_quartermaster_full_sail": {
+  "files": [
+   "vo_quartermaster_full_sail.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.963,
+  "voice": "quartermaster",
+  "line": "full_sail",
+  "text": "Full sail! Let her fly!"
+ },
+ "vo_quartermaster_reef": {
+  "files": [
+   "vo_quartermaster_reef.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.173,
+  "voice": "quartermaster",
+  "line": "reef",
+  "text": "Shorten sail!"
+ },
+ "vo_quartermaster_anchor": {
+  "files": [
+   "vo_quartermaster_anchor.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "quartermaster",
+  "line": "anchor",
+  "text": "Let go the anchor!"
+ },
+ "vo_quartermaster_weigh": {
+  "files": [
+   "vo_quartermaster_weigh.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.259,
+  "voice": "quartermaster",
+  "line": "weigh",
+  "text": "Anchor's aweigh!"
+ },
+ "vo_quartermaster_storm": {
+  "files": [
+   "vo_quartermaster_storm.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.771,
+  "voice": "quartermaster",
+  "line": "storm",
+  "text": "Storm's coming on, Captain.",
+  "preferred": true
+ },
+ "vo_quartermaster_port_ahead": {
+  "files": [
+   "vo_quartermaster_port_ahead.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.411,
+  "voice": "quartermaster",
+  "line": "port_ahead",
+  "text": "Harbour ahead. Make ready to dock.",
+  "preferred": true
+ },
+ "vo_quartermaster_treasure": {
+  "files": [
+   "vo_quartermaster_treasure.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.645,
+  "voice": "quartermaster",
+  "line": "treasure",
+  "text": "Treasure, Captain! Look at it shine!"
+ },
+ "vo_quartermaster_fish": {
+  "files": [
+   "vo_quartermaster_fish.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.536,
+  "voice": "quartermaster",
+  "line": "fish",
+  "text": "That's a fine catch!"
+ },
+ "vo_quartermaster_kraken": {
+  "files": [
+   "vo_quartermaster_kraken.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.093,
+  "voice": "quartermaster",
+  "line": "kraken",
+  "text": "Kraken! God save us — the kraken!"
+ },
+ "vo_quartermaster_ghost": {
+  "files": [
+   "vo_quartermaster_ghost.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.88,
+  "voice": "quartermaster",
+  "line": "ghost",
+  "text": "Ghost ship... off the port beam..."
+ },
+ "vo_quartermaster_welcome": {
+  "files": [
+   "vo_quartermaster_welcome.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.301,
+  "voice": "quartermaster",
+  "line": "welcome",
+  "text": "Welcome aboard, Captain.",
+  "preferred": true
+ },
+ "vo_quartermaster_levelup": {
+  "files": [
+   "vo_quartermaster_levelup.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.499,
+  "voice": "quartermaster",
+  "line": "levelup",
+  "text": "The crew's talking, Captain. Your name carries weight now.",
+  "preferred": true
+ },
+ "vo_quartermaster_new_ship": {
+  "files": [
+   "vo_quartermaster_new_ship.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.499,
+  "voice": "quartermaster",
+  "line": "new_ship",
+  "text": "She's a beauty, Captain. Finest ship I've ever stood on.",
+  "preferred": true
+ },
+ "vo_quartermaster_man_down": {
+  "files": [
+   "vo_quartermaster_man_down.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.131,
+  "voice": "quartermaster",
+  "line": "man_down",
+  "text": "Man down!"
+ },
+ "vo_quartermaster_low_crew": {
+  "files": [
+   "vo_quartermaster_low_crew.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.728,
+  "voice": "quartermaster",
+  "line": "low_crew",
+  "text": "We're short-handed, Captain!",
+  "preferred": true
+ },
+ "vo_quartermaster_wind_good": {
+  "files": [
+   "vo_quartermaster_wind_good.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.325,
+  "voice": "quartermaster",
+  "line": "wind_good",
+  "text": "Fair wind! She's running sweet."
+ },
+ "vo_quartermaster_wreck": {
+  "files": [
+   "vo_quartermaster_wreck.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.515,
+  "voice": "quartermaster",
+  "line": "wreck",
+  "text": "Wreckage in the water!"
+ },
+ "vo_quartermaster_night": {
+  "files": [
+   "vo_quartermaster_night.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.069,
+  "voice": "quartermaster",
+  "line": "night",
+  "text": "Lanterns lit. All's well.",
+  "preferred": true
+ },
+ "vo_gunner_enemy": {
+  "files": [
+   "vo_gunner_enemy.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.856,
+  "voice": "gunner",
+  "line": "enemy",
+  "text": "Enemy ship, Captain!"
+ },
+ "vo_gunner_fire": {
+  "files": [
+   "vo_gunner_fire.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.259,
+  "voice": "gunner",
+  "line": "fire",
+  "text": "Fire!",
+  "preferred": true
+ },
+ "vo_gunner_fire_port": {
+  "files": [
+   "vo_gunner_fire_port.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.432,
+  "voice": "gunner",
+  "line": "fire_port",
+  "text": "Port battery — fire!",
+  "preferred": true
+ },
+ "vo_gunner_fire_starboard": {
+  "files": [
+   "vo_gunner_fire_starboard.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.539,
+  "voice": "gunner",
+  "line": "fire_starboard",
+  "text": "Starboard battery — fire!",
+  "preferred": true
+ },
+ "vo_gunner_reloaded": {
+  "files": [
+   "vo_gunner_reloaded.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.813,
+  "voice": "gunner",
+  "line": "reloaded",
+  "text": "Guns ready, Captain!",
+  "preferred": true
+ },
+ "vo_gunner_hit_them": {
+  "files": [
+   "vo_gunner_hit_them.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.112,
+  "voice": "gunner",
+  "line": "hit_them",
+  "text": "A hit! A fine hit!",
+  "preferred": true
+ },
+ "vo_gunner_were_hit": {
+  "files": [
+   "vo_gunner_were_hit.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 1.173,
+  "voice": "gunner",
+  "line": "were_hit",
+  "text": "We're hit!"
+ },
+ "vo_gunner_brace": {
+  "files": [
+   "vo_gunner_brace.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.261,
+  "voice": "gunner",
+  "line": "brace",
+  "text": "Brace! Brace!"
+ },
+ "vo_gunner_board": {
+  "files": [
+   "vo_gunner_board.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 3.243,
+  "voice": "gunner",
+  "line": "board",
+  "text": "Grapples away! Boarders, with me!"
+ },
+ "vo_gunner_victory": {
+  "files": [
+   "vo_gunner_victory.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 4.331,
+  "voice": "gunner",
+  "line": "victory",
+  "text": "She strikes her colours! The day is ours!"
+ },
+ "vo_gunner_sinking": {
+  "files": [
+   "vo_gunner_sinking.m4a"
+  ],
+  "category": "voice",
+  "gain": 1,
+  "loop": false,
+  "duration": 2.155,
+  "voice": "gunner",
+  "line": "sinking",
+  "text": "She's going down!"
+ }
+}

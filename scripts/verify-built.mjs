@@ -38,7 +38,7 @@ const targetURL = (href) => {
     ? new URL(url.pathname + url.search + url.hash, BASE).href
     : url.href;
 };
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.CAPTURE_CHANNEL || undefined });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
@@ -62,7 +62,7 @@ try {
     `${apps.length} projects`,
   );
   note(new Set(apps.map((app) => app.key)).size === apps.length, 'project keys are unique');
-  note(apps.length === 29, 'the collection retains 29 personal projects');
+  note(apps.length === 30, 'the collection retains 30 personal projects');
   note(selected.length === 10, 'ten projects form the opening selection');
   note(same(selected, homeProjectKeys), 'the collection opens with the primary homepage tier');
   note((await page.locator('h1').count()) === 1, 'the collection has one main heading');

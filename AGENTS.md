@@ -264,6 +264,13 @@ with keyboard and mouse, gamepad or touch.
 
 ## The deployed site has a 1 GB ceiling
 
+Vaelen lives in `~/fable-ship-game`. `public/vaelen/` is its static build, copied with
+`SITE_DIR=<this checkout> npm run pages:sync` from that source. Rebuild there rather than editing
+the bundle. It is a desktop single-player playtest with no server; the original
+`stormwake.save.v2` localStorage key is kept so the rename preserves saves. Its collection
+capture is `CAPTURE_CHANNEL=chrome npm run built:shots -- vaelen` against the local public server.
+The source's `node tools/pages/check.mjs <base>/vaelen/` verifies loading, sailing and save/resume.
+
 GitHub Pages limits a published site to 1 GB, and `dist/` was about 785 MB once the games
 above were added, with `public/media/trailers/` the largest part. Measure
 `du -sh dist` before adding a game. Saltline (`~/saltline-opus`) is 268 MB even

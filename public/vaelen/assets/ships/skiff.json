@@ -1,0 +1,32 @@
+{
+ "id": "skiff",
+ "name": "Skiff",
+ "length": 7.0,
+ "beam": 2.3,
+ "draft": 0.5,
+ "freeboard": -0.25,
+ "deckY": -0.25,
+ "railY": 0.584,
+ "bounds": {"min": [-1.301, -0.642, -4.047], "max": [1.301, 6.226, 4.589]},
+ "masts": [
+  {"n": 1, "pos": [0.0, -0.25, -1.15], "height": 5.4}
+ ],
+ "guns": [
+  {"name": "gun_b_0", "side": "b", "pos": [0.0, 1.352, -4.015], "dir": [0.0, 0.0, -1.0], "deck": 0, "tier": 1}
+ ],
+ "sails": [
+  {"name": "sail_0_0", "mast": 0, "kind": "jib", "set": 2, "tier": 0, "area": 1.2},
+  {"name": "sail_1_0", "mast": 1, "kind": "lug", "set": 1, "tier": 0, "area": 8.1}
+ ],
+ "lanterns": [
+  {"name": "lantern_0", "pos": [0.882, 1.525, 2.98], "tier": 1}
+ ],
+ "stations": {"helm": [0.27, -0.25, 1.62], "door": null},
+ "crew": [
+  {"pos": [0.27, -0.25, 1.62], "yaw": -0.0, "role": "helm"},
+  {"pos": [-0.04, -0.25, -1.85], "yaw": -0.0, "role": "deck"}
+ ],
+ "fx": {"bow": [0.0, 0.0, -3.371], "stern": [0.0, 0.0, 3.61]},
+ "paint": {"a": [0.38, 0.055, 0.04], "b": [0.86, 0.82, 0.7]},
+ "tris": {"lod0": 25326, "lod1": 11056, "lod2": 2026}
+}

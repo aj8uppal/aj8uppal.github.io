@@ -1,0 +1,73 @@
+{
+ "id": "brigantine",
+ "name": "Brigantine",
+ "length": 26.0,
+ "beam": 7.0,
+ "draft": 2.8,
+ "freeboard": 1.511,
+ "deckY": 1.595,
+ "railY": 2.666,
+ "bounds": {"min": [-6.75, -3.306, -21.986], "max": [6.75, 28.978, 18.115]},
+ "masts": [
+  {"n": 1, "pos": [0.0, 1.724, -5.2], "height": 26.04},
+  {"n": 2, "pos": [0.0, 1.591, 3.38], "height": 25.81}
+ ],
+ "guns": [
+  {"name": "gun_b_0", "side": "b", "pos": [0.595, 3.889, -13.024], "dir": [0.0, 0.0, -1.0], "deck": 0, "tier": 3},
+  {"name": "gun_b_1", "side": "b", "pos": [-0.595, 3.889, -13.024], "dir": [0.0, 0.0, -1.0], "deck": 0, "tier": 3},
+  {"name": "gun_p_0", "side": "p", "pos": [-2.796, 3.31, -8.48], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_p_1", "side": "p", "pos": [-3.338, 2.295, -5.98], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_p_2", "side": "p", "pos": [-3.543, 2.193, -3.64], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_p_3", "side": "p", "pos": [-3.616, 2.126, -1.3], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_p_4", "side": "p", "pos": [-3.61, 2.093, 1.04], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_p_5", "side": "p", "pos": [-3.549, 2.098, 3.38], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_p_6", "side": "p", "pos": [-3.131, 3.62, 6.89], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_p_7", "side": "p", "pos": [-2.874, 3.814, 9.23], "dir": [-1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_s_0", "side": "s", "pos": [2.796, 3.31, -8.48], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_s_1", "side": "s", "pos": [3.338, 2.295, -5.98], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_s_2", "side": "s", "pos": [3.543, 2.193, -3.64], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_3", "side": "s", "pos": [3.616, 2.126, -1.3], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 2},
+  {"name": "gun_s_4", "side": "s", "pos": [3.61, 2.093, 1.04], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 3},
+  {"name": "gun_s_5", "side": "s", "pos": [3.549, 2.098, 3.38], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 1},
+  {"name": "gun_s_6", "side": "s", "pos": [3.131, 3.62, 6.89], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 0},
+  {"name": "gun_s_7", "side": "s", "pos": [2.874, 3.814, 9.23], "dir": [1.0, 0.0, 0.0], "deck": 0, "tier": 2}
+ ],
+ "sails": [
+  {"name": "sail_0_0", "mast": 0, "kind": "staysail", "set": 2, "tier": 1, "area": 14.0},
+  {"name": "sail_0_1", "mast": 0, "kind": "jib", "set": 1, "tier": 0, "area": 32.7},
+  {"name": "sail_0_2", "mast": 0, "kind": "jib", "set": 3, "tier": 2, "area": 30.6},
+  {"name": "sail_1_0", "mast": 1, "kind": "course", "set": 2, "tier": 0, "area": 91.5},
+  {"name": "sail_1_1", "mast": 1, "kind": "topsail", "set": 1, "tier": 0, "area": 82.0},
+  {"name": "sail_1_2", "mast": 1, "kind": "topgallant", "set": 2, "tier": 1, "area": 35.2},
+  {"name": "sail_1_3", "mast": 1, "kind": "royal", "set": 3, "tier": 3, "area": 14.1},
+  {"name": "sail_2_1", "mast": 2, "kind": "topsail", "set": 1, "tier": 0, "area": 77.2},
+  {"name": "sail_2_2", "mast": 2, "kind": "topgallant", "set": 2, "tier": 2, "area": 35.6},
+  {"name": "sail_2_3", "mast": 2, "kind": "gaff", "set": 1, "tier": 0, "area": 76.8},
+  {"name": "sail_2_4", "mast": 2, "kind": "staysail", "set": 3, "tier": 3, "area": 27.4}
+ ],
+ "lanterns": [
+  {"name": "lantern_0", "pos": [0.0, 5.766, 13.703], "tier": 0},
+  {"name": "lantern_1", "pos": [0.0, 3.891, 3.87], "tier": 1},
+  {"name": "lantern_2", "pos": [0.0, 4.024, -4.72], "tier": 2}
+ ],
+ "stations": {"helm": [0.0, 3.475, 10.5], "door": [0.0, 1.604, 4.27]},
+ "crew": [
+  {"pos": [0.0, 3.475, 10.5], "yaw": -0.0, "role": "helm"},
+  {"pos": [0.63, 12.579, -4.616], "yaw": -1.571, "role": "lookout"},
+  {"pos": [0.63, 13.293, 4.204], "yaw": -1.571, "role": "lookout"},
+  {"pos": [0.722, 2.853, -8.48], "yaw": -1.571, "role": "gun"},
+  {"pos": [0.8, 1.745, -5.98], "yaw": -1.571, "role": "gun"},
+  {"pos": [1.005, 1.658, -3.64], "yaw": -1.571, "role": "gun"},
+  {"pos": [1.078, 1.601, -1.3], "yaw": -1.571, "role": "gun"},
+  {"pos": [-1.072, 1.573, 1.04], "yaw": 1.571, "role": "gun"},
+  {"pos": [-1.011, 1.578, 3.38], "yaw": 1.571, "role": "gun"},
+  {"pos": [-0.941, 3.162, 6.89], "yaw": 1.571, "role": "gun"},
+  {"pos": [2.811, 1.534, -0.09], "yaw": -1.571, "role": "deck"},
+  {"pos": [-1.765, 2.894, -9.541], "yaw": 1.571, "role": "deck"},
+  {"pos": [2.628, 1.56, 5.064], "yaw": -1.571, "role": "deck"},
+  {"pos": [-1.492, 2.969, -10.4], "yaw": 1.571, "role": "deck"}
+ ],
+ "fx": {"bow": [0.0, 0.0, -12.624], "stern": [0.0, 0.0, 11.802]},
+ "paint": {"a": [0.55, 0.38, 0.13], "b": [0.04, 0.04, 0.045]},
+ "tris": {"lod0": 73056, "lod1": 29380, "lod2": 5402}
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "layer": "sand",
+    "source": "https://polyhaven.com/a/coast_sand_01",
+    "licence": "CC0"
+  },
+  {
+    "layer": "grass",
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "licence": "CC0"
+  },
+  {
+    "layer": "forest",
+    "source": "https://polyhaven.com/a/forest_floor",
+    "licence": "CC0"
+  },
+  {
+    "layer": "rock",
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "licence": "CC0"
+  },
+  {
+    "layer": "darkrock",
+    "source": "https://polyhaven.com/a/aerial_rocks_02",
+    "licence": "CC0"
+  },
+  {
+    "layer": "snow",
+    "source": "https://polyhaven.com/a/snow_02",
+    "licence": "CC0"
+  },
+  {
+    "layer": "mud",
+    "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "licence": "CC0"
+  },
+  {
+    "layer": "cliff",
+    "source": "https://polyhaven.com/a/cliff_side",
+    "licence": "CC0"
+  }
+]

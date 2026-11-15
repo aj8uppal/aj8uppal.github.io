@@ -1,0 +1,264 @@
+{
+  "license": "CC0 1.0 (https://polyhaven.com/license)",
+  "source": "Poly Haven (https://polyhaven.com)",
+  "textures": {
+    "stucco": {
+      "material": "K_Stucco",
+      "id": "painted_plaster_wall",
+      "name": "Painted Plaster Wall",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "url": "https://polyhaven.com/a/painted_plaster_wall",
+      "resolution": "2k",
+      "source_size_m": 2,
+      "files": [
+        "public/assets/tex/kit/stucco_color.jpg",
+        "public/assets/tex/kit/stucco_normal.jpg",
+        "public/assets/tex/kit/stucco_arm.jpg"
+      ],
+      "processing": [
+        "saturation x0.3",
+        "colour mean normalised to sRGB 224,221,214 so per-instance tints multiply cleanly",
+        "re-encoded JPEG"
+      ]
+    },
+    "rooftile": {
+      "material": "K_RoofTile",
+      "id": "clay_roof_tiles_02",
+      "name": "Clay Roof Tiles 02",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "url": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "resolution": "2k",
+      "source_size_m": 2.5,
+      "files": [
+        "public/assets/tex/kit/rooftile_color.jpg",
+        "public/assets/tex/kit/rooftile_normal.jpg",
+        "public/assets/tex/kit/rooftile_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "roofslate": {
+      "material": "K_RoofSlate",
+      "id": "grey_roof_tiles_02",
+      "name": "Grey Roof Tiles 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/grey_roof_tiles_02",
+      "resolution": "1k",
+      "source_size_m": 1.5,
+      "files": [
+        "public/assets/tex/kit/roofslate_color.jpg",
+        "public/assets/tex/kit/roofslate_normal.jpg",
+        "public/assets/tex/kit/roofslate_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "roofthatch": {
+      "material": "K_RoofThatch",
+      "id": "thatch_roof_angled",
+      "name": "Thatch Roof Angled",
+      "authors": [
+        "Rob Tuytel",
+        "Dimitrios Savva"
+      ],
+      "url": "https://polyhaven.com/a/thatch_roof_angled",
+      "resolution": "1k",
+      "source_size_m": 0.5,
+      "files": [
+        "public/assets/tex/kit/roofthatch_color.jpg",
+        "public/assets/tex/kit/roofthatch_normal.jpg",
+        "public/assets/tex/kit/roofthatch_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "woodplank": {
+      "material": "K_WoodPlank",
+      "id": "weathered_planks",
+      "name": "Weathered Planks",
+      "authors": [
+        "Dario Barresi",
+        "Dimitrios Savva"
+      ],
+      "url": "https://polyhaven.com/a/weathered_planks",
+      "resolution": "1k",
+      "source_size_m": 2,
+      "files": [
+        "public/assets/tex/kit/woodplank_color.jpg",
+        "public/assets/tex/kit/woodplank_normal.jpg",
+        "public/assets/tex/kit/woodplank_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "wooddark": {
+      "material": "K_WoodDark",
+      "id": "dark_wooden_planks",
+      "name": "Dark Wooden Planks",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "url": "https://polyhaven.com/a/dark_wooden_planks",
+      "resolution": "1k",
+      "source_size_m": 2,
+      "files": [
+        "public/assets/tex/kit/wooddark_color.jpg",
+        "public/assets/tex/kit/wooddark_normal.jpg",
+        "public/assets/tex/kit/wooddark_arm.jpg"
+      ],
+      "processing": [
+        "rotated 90 degrees so grain runs along V",
+        "re-encoded JPEG"
+      ]
+    },
+    "stonewall": {
+      "material": "K_StoneWall",
+      "id": "sandstone_blocks_05",
+      "name": "Sandstone Blocks 05",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/sandstone_blocks_05",
+      "resolution": "2k",
+      "source_size_m": 3,
+      "files": [
+        "public/assets/tex/kit/stonewall_color.jpg",
+        "public/assets/tex/kit/stonewall_normal.jpg",
+        "public/assets/tex/kit/stonewall_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "stonedark": {
+      "material": "K_StoneDark",
+      "id": "rock_wall_08",
+      "name": "Rock Wall 08",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "url": "https://polyhaven.com/a/rock_wall_08",
+      "resolution": "2k",
+      "source_size_m": 1.8,
+      "files": [
+        "public/assets/tex/kit/stonedark_color.jpg",
+        "public/assets/tex/kit/stonedark_normal.jpg",
+        "public/assets/tex/kit/stonedark_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "door": {
+      "material": "K_Door",
+      "id": "distressed_painted_planks",
+      "name": "Distressed Painted Planks",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/distressed_painted_planks",
+      "resolution": "1k",
+      "source_size_m": 1.6,
+      "files": [
+        "public/assets/tex/kit/door_color.jpg",
+        "public/assets/tex/kit/door_normal.jpg",
+        "public/assets/tex/kit/door_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "metal": {
+      "material": "K_Metal",
+      "id": "metal_plate_02",
+      "name": "Metal Plate 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/metal_plate_02",
+      "resolution": "1k",
+      "source_size_m": 2,
+      "files": [
+        "public/assets/tex/kit/metal_color.jpg",
+        "public/assets/tex/kit/metal_normal.jpg",
+        "public/assets/tex/kit/metal_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "canvas": {
+      "material": "K_Canvas",
+      "id": "hessian_380",
+      "name": "Hessian 380",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/hessian_380",
+      "resolution": "1k",
+      "source_size_m": 0.3,
+      "files": [
+        "public/assets/tex/kit/canvas_color.jpg",
+        "public/assets/tex/kit/canvas_normal.jpg",
+        "public/assets/tex/kit/canvas_arm.jpg"
+      ],
+      "processing": [
+        "saturation x0.35",
+        "colour mean normalised to sRGB 222,216,204 so per-instance tints multiply cleanly",
+        "re-encoded JPEG"
+      ]
+    },
+    "rope": {
+      "material": "K_Rope",
+      "id": "hessian_230",
+      "name": "Hessian 230",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/hessian_230",
+      "resolution": "1k",
+      "source_size_m": 0.3,
+      "files": [
+        "public/assets/tex/kit/rope_color.jpg",
+        "public/assets/tex/kit/rope_normal.jpg",
+        "public/assets/tex/kit/rope_arm.jpg"
+      ],
+      "processing": [
+        "re-encoded JPEG"
+      ]
+    },
+    "snow": {
+      "material": "K_Snow",
+      "id": "snow_02",
+      "name": "Snow 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/snow_02",
+      "resolution": "1k",
+      "source_size_m": 2,
+      "files": [
+        "public/assets/tex/kit/snow_color.jpg",
+        "public/assets/tex/kit/snow_normal.jpg",
+        "public/assets/tex/kit/snow_arm.jpg"
+      ],
+      "processing": [
+        "saturation x0.5",
+        "colour mean normalised to sRGB 238,242,248 so per-instance tints multiply cleanly",
+        "re-encoded JPEG"
+      ]
+    }
+  }
+}

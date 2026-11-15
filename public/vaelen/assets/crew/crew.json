@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "sailor_a",
+    "height": 1.78,
+    "tris": {
+      "lod0": 8882,
+      "lod1": 2400
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 949188,
+      "lod1": 561944
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.035,
+          0.124,
+          0.003
+        ],
+        "fingers": [
+          -0.031,
+          0.907,
+          -0.42
+        ],
+        "palm": [
+          0.974,
+          -0.066,
+          -0.215
+        ],
+        "thumb": [
+          0.223,
+          0.416,
+          0.881
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          -0.015,
+          0.127,
+          -0.027
+        ],
+        "fingers": [
+          0.206,
+          0.834,
+          -0.511
+        ],
+        "palm": [
+          -0.929,
+          0.002,
+          -0.371
+        ],
+        "thumb": [
+          -0.308,
+          0.551,
+          0.775
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.067,
+          0.995,
+          -0.08
+        ],
+        "forward": [
+          0.061,
+          0.084,
+          0.995
+        ],
+        "restY": 1.534
+      },
+      "Hips": {
+        "up": [
+          -0.006,
+          1,
+          -0.029
+        ],
+        "forward": [
+          0.005,
+          0.029,
+          1
+        ],
+        "restY": 1.027
+      }
+    }
+  },
+  {
+    "id": "sailor_b",
+    "height": 1.8,
+    "tris": {
+      "lod0": 8999,
+      "lod1": 2398
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 959168,
+      "lod1": 550800
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.025,
+          0.141,
+          0.024
+        ],
+        "fingers": [
+          0.392,
+          0.919,
+          -0.024
+        ],
+        "palm": [
+          0.595,
+          -0.234,
+          0.768
+        ],
+        "thumb": [
+          -0.701,
+          0.316,
+          0.639
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          0.005,
+          0.124,
+          0.032
+        ],
+        "fingers": [
+          -0.089,
+          0.991,
+          -0.102
+        ],
+        "palm": [
+          -0.818,
+          -0.014,
+          0.575
+        ],
+        "thumb": [
+          0.569,
+          0.135,
+          0.812
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.1,
+          0.985,
+          -0.14
+        ],
+        "forward": [
+          0.086,
+          0.149,
+          0.985
+        ],
+        "restY": 1.547
+      },
+      "Hips": {
+        "up": [
+          0,
+          0.998,
+          0.059
+        ],
+        "forward": [
+          0,
+          -0.059,
+          0.998
+        ],
+        "restY": 1.034
+      }
+    }
+  },
+  {
+    "id": "sailor_c",
+    "height": 1.74,
+    "tris": {
+      "lod0": 8999,
+      "lod1": 2398
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 943124,
+      "lod1": 549968
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.017,
+          0.113,
+          -0.013
+        ],
+        "fingers": [
+          -0.086,
+          0.835,
+          -0.544
+        ],
+        "palm": [
+          0.914,
+          -0.151,
+          -0.377
+        ],
+        "thumb": [
+          0.397,
+          0.529,
+          0.75
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          -0.024,
+          0.105,
+          0.005
+        ],
+        "fingers": [
+          0.179,
+          0.796,
+          -0.578
+        ],
+        "palm": [
+          -0.921,
+          -0.071,
+          -0.383
+        ],
+        "thumb": [
+          -0.346,
+          0.601,
+          0.721
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.071,
+          0.99,
+          -0.124
+        ],
+        "forward": [
+          0.062,
+          0.129,
+          0.99
+        ],
+        "restY": 1.484
+      },
+      "Hips": {
+        "up": [
+          -0.005,
+          1,
+          0.007
+        ],
+        "forward": [
+          0.005,
+          -0.007,
+          1
+        ],
+        "restY": 0.936
+      }
+    }
+  },
+  {
+    "id": "officer",
+    "height": 1.83,
+    "tris": {
+      "lod0": 9000,
+      "lod1": 2390
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 1029816,
+      "lod1": 585192
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.014,
+          0.128,
+          0.015
+        ],
+        "fingers": [
+          0.283,
+          0.92,
+          -0.271
+        ],
+        "palm": [
+          0.822,
+          -0.087,
+          0.563
+        ],
+        "thumb": [
+          -0.494,
+          0.382,
+          0.781
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          -0.013,
+          0.126,
+          0.017
+        ],
+        "fingers": [
+          -0.307,
+          0.893,
+          -0.328
+        ],
+        "palm": [
+          -0.831,
+          -0.083,
+          0.549
+        ],
+        "thumb": [
+          0.464,
+          0.441,
+          0.768
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.085,
+          0.987,
+          -0.133
+        ],
+        "forward": [
+          0.074,
+          0.14,
+          0.987
+        ],
+        "restY": 1.569
+      },
+      "Hips": {
+        "up": [
+          -0.01,
+          1,
+          -0.004
+        ],
+        "forward": [
+          0.01,
+          0.004,
+          1
+        ],
+        "restY": 1.02
+      }
+    }
+  },
+  {
+    "id": "captain",
+    "height": 1.85,
+    "tris": {
+      "lod0": 9000,
+      "lod1": 2398
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 989028,
+      "lod1": 560956
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0,
+          0.134,
+          0.031
+        ],
+        "fingers": [
+          -0.082,
+          0.997,
+          0.007
+        ],
+        "palm": [
+          0.846,
+          0.065,
+          0.529
+        ],
+        "thumb": [
+          -0.526,
+          -0.049,
+          0.849
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          -0.007,
+          0.124,
+          0.032
+        ],
+        "fingers": [
+          0.089,
+          0.982,
+          0.166
+        ],
+        "palm": [
+          -0.781,
+          -0.035,
+          0.623
+        ],
+        "thumb": [
+          0.618,
+          -0.185,
+          0.764
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.102,
+          0.984,
+          -0.144
+        ],
+        "forward": [
+          0.088,
+          0.153,
+          0.984
+        ],
+        "restY": 1.594
+      },
+      "Hips": {
+        "up": [
+          -0.005,
+          1,
+          0.02
+        ],
+        "forward": [
+          0.005,
+          -0.02,
+          1
+        ],
+        "restY": 1.007
+      }
+    }
+  },
+  {
+    "id": "corsair",
+    "height": 1.82,
+    "tris": {
+      "lod0": 8849,
+      "lod1": 2397
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 957264,
+      "lod1": 563628
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.006,
+          0.146,
+          0.019
+        ],
+        "fingers": [
+          0.338,
+          0.894,
+          -0.296
+        ],
+        "palm": [
+          0.721,
+          -0.044,
+          0.691
+        ],
+        "thumb": [
+          -0.605,
+          0.447,
+          0.659
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          0.006,
+          0.133,
+          0.034
+        ],
+        "fingers": [
+          -0.19,
+          0.924,
+          -0.332
+        ],
+        "palm": [
+          -0.806,
+          0.046,
+          0.59
+        ],
+        "thumb": [
+          0.561,
+          0.38,
+          0.736
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.128,
+          0.977,
+          -0.171
+        ],
+        "forward": [
+          0.107,
+          0.185,
+          0.977
+        ],
+        "restY": 1.56
+      },
+      "Hips": {
+        "up": [
+          0.005,
+          0.997,
+          0.076
+        ],
+        "forward": [
+          -0.005,
+          -0.076,
+          0.997
+        ],
+        "restY": 1.03
+      }
+    }
+  },
+  {
+    "id": "merchant",
+    "height": 1.72,
+    "tris": {
+      "lod0": 9000,
+      "lod1": 2400
+    },
+    "clips": [
+      {
+        "name": "idle",
+        "duration": 7.533,
+        "loop": true
+      },
+      {
+        "name": "idle_look",
+        "duration": 5.367,
+        "loop": true
+      },
+      {
+        "name": "walk",
+        "duration": 1.033,
+        "loop": true
+      },
+      {
+        "name": "haul",
+        "duration": 3.567,
+        "loop": true
+      },
+      {
+        "name": "work",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "steer",
+        "duration": 5.467,
+        "loop": true
+      },
+      {
+        "name": "cheer",
+        "duration": 2.733,
+        "loop": true
+      },
+      {
+        "name": "fire",
+        "duration": 3.967,
+        "loop": false
+      },
+      {
+        "name": "sword",
+        "duration": 2.667,
+        "loop": true
+      },
+      {
+        "name": "hit",
+        "duration": 1.633,
+        "loop": false
+      },
+      {
+        "name": "die",
+        "duration": 2.2,
+        "loop": false
+      },
+      {
+        "name": "sit",
+        "duration": 10.367,
+        "loop": true
+      },
+      {
+        "name": "row",
+        "duration": 3.033,
+        "loop": true
+      }
+    ],
+    "bones": 24,
+    "bytes": {
+      "lod0": 942104,
+      "lod1": 552204
+    },
+    "attach": {
+      "LeftHand": {
+        "grip": [
+          0.025,
+          0.118,
+          0.008
+        ],
+        "fingers": [
+          -0.096,
+          0.854,
+          -0.512
+        ],
+        "palm": [
+          0.978,
+          -0.016,
+          -0.209
+        ],
+        "thumb": [
+          0.187,
+          0.52,
+          0.833
+        ]
+      },
+      "RightHand": {
+        "grip": [
+          -0.018,
+          0.106,
+          -0.014
+        ],
+        "fingers": [
+          0.164,
+          0.739,
+          -0.654
+        ],
+        "palm": [
+          -0.965,
+          -0.019,
+          -0.263
+        ],
+        "thumb": [
+          -0.207,
+          0.674,
+          0.709
+        ]
+      },
+      "Head": {
+        "up": [
+          -0.087,
+          0.988,
+          -0.125
+        ],
+        "forward": [
+          0.076,
+          0.132,
+          0.988
+        ],
+        "restY": 1.452
+      },
+      "Hips": {
+        "up": [
+          0,
+          1,
+          0.021
+        ],
+        "forward": [
+          0,
+          -0.021,
+          1
+        ],
+        "restY": 0.948
+      }
+    }
+  }
+]

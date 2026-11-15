@@ -55,6 +55,45 @@ export interface Built {
 
 export const apps: Built[] = [
   {
+    key: 'vaelen',
+    categories: ['games', 'systems'],
+    name: 'Vaelen',
+    kind: 'Sailing RPG',
+    reach: 'open',
+    reachLabel: 'Playtest',
+    href: '/vaelen/',
+    cta: 'Play Vaelen',
+    what: 'From a lone skiff to a hundred-gun ship. Trade, fish and fight across the Shattered Sea.',
+    how: 'The GPU draws the ocean while the sailing simulation samples the same wave spectrum. Wind angle, rig and sail setting shape each ship’s handling.',
+    k: 'TypeScript · Three.js · WebGL 2 · Web Audio',
+    accent: '#d9b56a',
+    alt: 'A skiff sailing away from Port Solace in Vaelen, with the sea, islands and sailing controls visible.',
+    cap: 'The opening skiff under sail after leaving Port Solace, using real keyboard input. The capture sets the time to late afternoon.',
+    story: {
+      role: 'Game design, sailing and combat simulation, ocean renderer, progression and browser audio.',
+      constraint: 'An age-of-sail world that runs entirely in a desktop browser.',
+      decision:
+        'A shared wave spectrum drives the visible sea and ship motion. Trade, combat, fishing and exploration advance a captain whose voyage is saved locally.',
+      evidence:
+        'Seven ship classes, seven regions and twelve harbors in a playable single-player build.',
+      question: 'A voyage from skiff to flagship.',
+      details: [
+        [
+          'Playtest',
+          'Play in a desktop browser with a keyboard and mouse. Chrome is the tested browser. Use How to Sail for controls and Settings to lower graphics quality if needed.',
+        ],
+        [
+          'Progress',
+          'Your voyage saves in this browser. Each player sails their own single-player world; saves do not sync between devices.',
+        ],
+        [
+          'The sea',
+          'GPU ocean waves, wind-dependent ship handling, broadside combat and an archipelago of ports, wrecks and landmarks.',
+        ],
+      ],
+    },
+  },
+  {
     key: 'afterhours',
     selected: true,
     categories: ['games', 'sound'],
