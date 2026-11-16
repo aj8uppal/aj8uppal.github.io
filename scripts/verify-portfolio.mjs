@@ -268,7 +268,7 @@ try {
     .locator('a[href^="/portfolio/work/"]')
     .evaluateAll((links) => [...new Set(links.map((a) => a.pathname.split('/')[3]))]);
   note(
-    homepageCases.length === 15 &&
+    homepageCases.length === 1 + homeProjectKeys.length + secondaryProjectKeys.length &&
       homepageCases.every((key) => ['notable', ...primary, ...secondary].includes(key)),
     'homepage: the remaining projects belong only in the collection',
     homepageCases,
