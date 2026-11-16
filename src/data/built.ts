@@ -55,6 +55,38 @@ export interface Built {
 
 export const apps: Built[] = [
   {
+    key: 'paydirt',
+    categories: ['games'],
+    name: 'Paydirt',
+    kind: 'Mining game',
+    reach: 'open',
+    reachLabel: 'Live',
+    href: '/paydirt/',
+    cta: 'Play Paydirt',
+    what: 'Dig for coins, upgrade your drill and break through to the next layer.',
+    how: 'Canvas draws the voxel islands and Web Audio makes the chiptunes. The gameplay simulation also runs without a browser to check upgrade pacing.',
+    k: 'JavaScript · Canvas 2D · Web Audio',
+    accent: '#ffd23f',
+    alt: 'A drill breaking colorful voxel pillars on a floating island in Paydirt, with coins, a countdown and a core meter.',
+    cap: 'The first dig, played with scripted pointer input through the running game.',
+    story: {
+      role: 'Game design, simulation, pixel renderer, upgrade tree and synthesized music.',
+      constraint: 'Short mining runs with room for long-term progression, on mouse or touch.',
+      decision:
+        'A separate simulation handles damage, drops and upgrades; the renderer turns its events into debris, coins and sound. A headless bot checks progression using that same simulation.',
+      evidence:
+        'Six upgrade branches, endless layers and permanent rebirth upgrades. Sprites, bitmap lettering and audio are generated in code.',
+      question: 'One more dig.',
+      details: [
+        [
+          'Controls',
+          'Move the mouse or drag a finger to aim. Space starts a dig; M toggles music. Click an upgrade to buy it, or tap twice on touch.',
+        ],
+        ['Progress', 'Runs and upgrades save in this browser. Saves do not sync between devices.'],
+      ],
+    },
+  },
+  {
     key: 'vaelen',
     categories: ['games', 'systems'],
     name: 'Vaelen',

@@ -62,7 +62,7 @@ try {
     `${apps.length} projects`,
   );
   note(new Set(apps.map((app) => app.key)).size === apps.length, 'project keys are unique');
-  note(apps.length === 30, 'the collection retains 30 personal projects');
+  note(apps.length === 31, 'the collection retains 31 personal projects');
   note(selected.length === 10, 'ten projects form the opening selection');
   note(same(selected, homeProjectKeys), 'the collection opens with the primary homepage tier');
   note((await page.locator('h1').count()) === 1, 'the collection has one main heading');
@@ -313,10 +313,10 @@ try {
     'ten primary projects follow the shared homepage order',
   );
   note(
-    secondary.length === 4 && same(secondary, secondaryProjectKeys),
-    'four secondary projects follow the shared gallery order',
+    secondary.length === 5 && same(secondary, secondaryProjectKeys),
+    'five secondary projects follow the shared gallery order',
   );
-  note(new Set([...primary, ...secondary]).size === 14, 'homepage tiers do not repeat projects');
+  note(new Set([...primary, ...secondary]).size === 15, 'homepage tiers do not repeat projects');
   note(
     (await page.locator('.portfolio-collection-link').getAttribute('href')) ===
       '/portfolio/collection/',

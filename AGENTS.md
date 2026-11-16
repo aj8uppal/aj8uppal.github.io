@@ -308,6 +308,13 @@ encoding settings and size limits. `npm run verify` exercises these players,
 including no eager media requests, retry, no-JS and touch playback. Project-page
 screenshots now sit in a native disclosure; open it before driving the gallery.
 
+## Paydirt is a buildless copy
+
+Paydirt's source lives in `~/upgrade-game`; `public/paydirt/` is a buildless copy
+of its `index.html`, `src/`, icon, manifest, README and balance tool. Edit the source
+and copy it here. Keep `corebreaker.save.v1`: it preserves saves from the original name.
+`npm run built:shots paydirt` captures a real first dig through pointer input.
+
 ## Maintaining this file
 
 Keep this file for knowledge useful to almost every future agent session in this project.

@@ -251,7 +251,7 @@ try {
   );
   note(
     JSON.stringify(secondary) === JSON.stringify(secondaryProjectKeys),
-    'homepage: four secondary projects in AJ’s requested order',
+    'homepage: secondary projects follow the shared gallery order',
     secondary,
   );
   note(
@@ -821,8 +821,8 @@ try {
     'folding menu: native navigation works without JavaScript',
   );
   note(
-    (await noJS.locator('[data-secondary-project]').count()) === 4,
-    'project gallery: all four secondary builds remain available without JavaScript',
+    (await noJS.locator('[data-secondary-project]').count()) === secondaryProjectKeys.length,
+    'project gallery: all secondary builds remain available without JavaScript',
   );
   await noJS.goto(new URL('/portfolio/collection/', BASE).href, { waitUntil: 'networkidle' });
   note(

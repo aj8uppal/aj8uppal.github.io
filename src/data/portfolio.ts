@@ -519,7 +519,13 @@ export const homeProjectKeys = [
   'bring-something-home',
   'voidborne',
 ];
-export const secondaryProjectKeys = ['beatlayer', 'ai-wrapped', 'roomtone', 'slipstream'];
+export const secondaryProjectKeys = [
+  'beatlayer',
+  'ai-wrapped',
+  'roomtone',
+  'slipstream',
+  'paydirt',
+];
 export const collection: (Built & { image: string; caseKey: string })[] = projects
   .filter((p) => p.key !== 'notable')
   .sort((a, b) => {

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0614">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Paydirt</title>
+  <meta name="description" content="Dig for coins, upgrade your drill and break through to the next layer. A free pixel-art mining game by AJ Uppal.">
+  <meta name="author" content="AJ Uppal">
+  <link rel="canonical" href="https://aj8uppal.github.io/paydirt/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0a0614; }
+    body { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+    canvas#game { display: block; position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; cursor: crosshair; touch-action: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="Paydirt mining game. Move the mouse or drag to aim. Space starts a dig; M toggles music."></canvas>
+  <noscript><p style="color:#ffd166; padding:24px; font:16px/1.5 monospace;">Paydirt needs JavaScript to play. Enable it, then reload this page.</p></noscript>
+  <div id="loadfail" style="display:none; position:fixed; inset:0; align-items:center; justify-content:center; padding:24px; color:#ffd166; font:16px/1.5 monospace; text-align:center;"></div>
+  <script>
+    // Load the game scripts one at a time and retry any that fail. Some local servers
+    // (notably macOS's built-in `python3 -m http.server`) reset connections when a page
+    // asks for many files at once, which used to leave a black screen.
+    (function () {
+      var files = ['util', 'data', 'sim', 'font', 'sprites', 'audio', 'fx', 'render', 'tree', 'main'];
+      var i = 0, tries = 0, MAX_TRIES = 8;
+      function next() {
+        if (i >= files.length) return;
+        var s = document.createElement('script');
+        s.src = 'src/' + files[i] + '.js' + (tries ? '?retry=' + tries : '');
+        s.onload = function () { i++; tries = 0; next(); };
+        s.onerror = function () {
+          s.remove();
+          if (++tries < MAX_TRIES) setTimeout(next, 120 * tries);
+          else {
+            var box = document.getElementById('loadfail');
+            box.textContent = "Couldn't load src/" + files[i] + ".js. Check that the server is running, then reload.";
+            box.style.display = 'flex';
+          }
+        };
+        document.body.appendChild(s);
+      }
+      next();
+    })();
+  </script>
+</body>
+</html>

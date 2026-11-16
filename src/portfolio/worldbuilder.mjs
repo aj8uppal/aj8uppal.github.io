@@ -163,6 +163,7 @@ const moreNotes = {
   'bring-something-home':
     'Cooperative bullet-hell expeditions with shared combat, personal loot and persistent upgrades.',
   slipstream: 'Draw shapes and explore the flow around them in a 2D browser wind tunnel.',
+  paydirt: 'Dig for coins, upgrade your drill and break through to the next layer.',
 };
 
 function moreWork() {
