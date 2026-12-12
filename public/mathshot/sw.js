@@ -2,7 +2,7 @@
 // Only the static game shell belongs in this cache. API requests always go to the server.
 const base = new URL(self.registration.scope)
 const family = base.pathname.endsWith("/mathshot/") ? "mathshot-" : "witbump-"
-const cacheName = family + "12a391abca276da7"
+const cacheName = family + "8a9bcaca47e5641c"
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
   "shell/offline.html",
