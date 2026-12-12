@@ -1,4 +1,6 @@
-English definitions selected and shortened from WordNet 3.1
+Current English deck with classroom definitions and original entries.
+Earlier definitions selected and shortened from WordNet 3.1.
+Dictionary links for separating similar answer choices use WordNet 3.1.
 https://wordnet.princeton.edu/
 Words selected and sorted using David47k's Top English Wordlists
 https://github.com/david47k/top-english-wordlists

@@ -2,7 +2,7 @@
 // Only the static game shell belongs in this cache. API requests always go to the server.
 const base = new URL(self.registration.scope)
 const family = base.pathname.endsWith("/mathshot/") ? "mathshot-" : "witbump-"
-const cacheName = family + "67569693897b6021"
+const cacheName = family + "12a391abca276da7"
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
   "shell/offline.html",
@@ -46,23 +46,32 @@ self.addEventListener("fetch", (event) => {
     event.request.method !== "GET"
   )
     return
-  if (
-    event.request.mode === "navigate" &&
-    [base.pathname, base.pathname + "index.html"].includes(url.pathname)
-  ) {
+  const path = url.pathname.slice(base.pathname.length)
+  const warmup =
+    base.pathname === "/witbump/" &&
+    path.match(/^(logic|math|geography|science|grammar|history|vocabulary)\/(?:index\.html)?$/)
+  if (event.request.mode === "navigate" && (!path || path === "index.html" || warmup)) {
     event.respondWith(
       fetch(event.request).catch(async () => {
+        if (warmup) {
+          const subject = { geography: "geo", vocabulary: "words" }[warmup[1]] || warmup[1]
+          return Response.redirect(new URL("?try=" + subject, base))
+        }
         const cache = await caches.open(cacheName)
         const shell = await cache.match(shellURL)
         if (!shell) return Response.error()
         return new Response(shell.body, { headers: { "Content-Type": "text/html; charset=utf-8" } })
       }),
     )
-  } else if (files.includes(url.href)) {
+  } else if (
+    files.includes(url.href) ||
+    (["shell/game.js", "shell/game.css"].includes(path) &&
+      cacheName === family + url.searchParams.get("v"))
+  ) {
     event.respondWith(
       caches
         .open(cacheName)
-        .then(async (cache) => (await cache.match(url.href)) || fetch(event.request)),
+        .then(async (cache) => (await cache.match(url.origin + url.pathname)) || fetch(event.request)),
     )
   }
 })
