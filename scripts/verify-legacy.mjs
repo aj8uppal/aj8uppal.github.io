@@ -80,7 +80,7 @@ async function settleStill(page) {
 }
 
 async function run(name, opts, body, url = BASE) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.CAPTURE_CHANNEL || undefined });
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   const errors = [];
@@ -184,15 +184,22 @@ async function heroContrast(page, width, height, spots = SWEEP) {
        the row reports 1:1 against itself. The nav has its own ground and the
        walk above already checks it. */
     await page.evaluate(async () => {
-      for (const e of document.querySelectorAll('.hero__in, .hint, .nav'))
-        e.style.visibility = 'hidden';
+      // Hide each layer as a unit. With reduced motion, inherited visibility
+      // still transitions for 1ms per nested element before the text vanishes.
+      for (const e of document.querySelectorAll('.hero__in, .hint, .nav')) e.style.opacity = '0';
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition)
+          .map((a) => a.finished.catch(() => {})),
+      );
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
     const shot = await page.screenshot({
       clip: { x: 0, y: Math.max(0, hero.y), width, height: Math.min(height, hero.h) },
     });
     await page.evaluate(() => {
-      for (const e of document.querySelectorAll('.hero__in, .hint, .nav')) e.style.visibility = '';
+      for (const e of document.querySelectorAll('.hero__in, .hint, .nav')) e.style.opacity = '';
     });
     const { data, info } = await sharp(shot).raw().toBuffer({ resolveWithObject: true });
     const scale = info.width / width;
@@ -331,8 +338,8 @@ await run(
       m.cards.join(' | '),
     );
     note(
-      m.cards[1]?.startsWith('Plate 02 / Ember Wilds'),
-      'Ember Wilds follows as plate 02',
+      m.cards[1]?.startsWith('Plate 02 / Emberwilds'),
+      'Emberwilds follows as plate 02',
       m.cards.join(' | '),
     );
     note(
@@ -340,7 +347,7 @@ await run(
       'the saltline clock has six frames',
       `${m.arcSlides} slides, ${m.arcTicks} ticks`,
     );
-    note(m.emberTabs === 7, 'Ember Wilds keeps all seven regions', `${m.emberTabs}`);
+    note(m.emberTabs === 0, 'the retired realm tabs are gone', `${m.emberTabs}`);
     note(m.skills.groups === 5, 'skills keep their five groups', `${m.skills.groups}`);
     note(
       m.skills.rows === m.skills.chips && m.skills.named,
@@ -1429,7 +1436,14 @@ await run(
       if (!nodeId) continue;
       for (const state of ['hover', 'focus', 'focus-visible', 'active']) {
         await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [state] });
-        await page.waitForTimeout(60);
+        await el.evaluate(async (node) => {
+          await Promise.all(
+            node
+              .getAnimations({ subtree: true })
+              .filter((a) => a instanceof CSSTransition)
+              .map((a) => a.finished.catch(() => {})),
+          );
+        });
         // The shipped walker, aimed at one subtree instead of the document.
         const r = await el.evaluate((node, fn) => {
           const all = document.querySelectorAll;

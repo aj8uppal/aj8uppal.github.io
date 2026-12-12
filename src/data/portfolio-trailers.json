@@ -42,27 +42,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
-    "key": "ember",
-    "title": "Ember Wilds",
-    "duration": 54.6,
-    "src": "/media/trailers/v4/ember.mp4",
-    "captions": "/media/trailers/v4/ember.vtt",
-    "poster": "trailer-v4-ember.webp",
-    "width": 1920,
-    "height": 1080,
-    "profile": "1080p-x264-slow-crf18-gop60-aac-copy-v1",
-    "sourceSha256": "4e32b64f134af66784bc5a79eeaa243fe8e6417a88b65fe8ec98eac2c93c5163",
-    "sha256": "d537662b1ee22a90341691781e88fd80ab997379fb5a2770582b6d6c6ba7b722",
-    "bytes": 35390996,
-    "music": {
-      "title": "Adventure",
-      "artist": "Alexander Nakarada",
-      "url": "https://creatorchords.com/music/adventure/"
-    },
-    "crowd": null,
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-  },
-  {
     "key": "blockhold",
     "title": "Blockhold",
     "duration": 64.1,

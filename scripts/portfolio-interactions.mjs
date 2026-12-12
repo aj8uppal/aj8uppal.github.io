@@ -94,17 +94,42 @@ export async function verifyInteractions(browser, base, note, out) {
   await verifyMotion(browser, base, note, out);
   await verifyTrailers(browser, base, note, out);
 
-  // Fast requests must leave the most recently requested photograph selected.
-  await page.locator('[data-scene-key="saltline"]').evaluate((el) => el.click());
-  await page.locator('[data-scene-key="ember"]').evaluate((el) => el.click());
-  await page.waitForFunction(
-    () => document.querySelector('.wb-cover')?.getAttribute('data-scene') === 'ember',
+  const story = page.locator('.stories details').nth(1);
+  await story.locator('summary').click();
+  // The first frame of ::details-content still has zero height. Wait for
+  // the actual disclosure transition, then check the last line isn't clipped.
+  const expanded = await story.evaluate(async (el) => {
+    const end = performance.now() + 3000;
+    do {
+      await new Promise(requestAnimationFrame);
+      const text = el.querySelector('p').getBoundingClientRect();
+      if (el.open && text.height > 0 && text.bottom <= el.getBoundingClientRect().bottom + 1)
+        return true;
+    } while (performance.now() < end);
+    return false;
+  });
+  note(expanded && (await story.locator('p').isVisible()), 'Notable: Flow Builder story expands');
+  await go('/portfolio/work/notable/');
+  note(
+    (await page.locator('.pc-sys-flow li').count()) === 8,
+    'Notable: two four-step case studies',
   );
   note(
-    (await page.locator('[data-scene-key="ember"]').getAttribute('aria-pressed')) === 'true',
-    'backdrop: the final request wins during quick scene changes',
+    !/28-practice|41%|81%|browser.agent|9,000/i.test(await page.locator('main').innerText()),
+    'Notable: excludes unapproved claims',
   );
-
+  await go('/portfolio/work/emberwilds/');
+  const burst = () => page.locator('#volley canvas').evaluate((c) => c.toDataURL());
+  const first = await burst();
+  await page.locator('#volley select').selectOption({ label: 'Wave' });
+  const next = await burst();
+  await page.locator('#volley input').first().press('End');
+  note(
+    first !== next &&
+      next !== (await burst()) &&
+      (await page.locator('#volley output').first().textContent()) === '200',
+    'Emberwilds: pattern and count redraw the volley',
+  );
   await go('/portfolio/work/murmuration/');
   const gallery = page.locator('.pc-gallery');
   const number = await gallery.locator('[data-gallery-frame]').count();

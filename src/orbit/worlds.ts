@@ -119,8 +119,7 @@ export const worlds: World[] = [
     stack: 'three.js · Vite · JavaScript · Web Audio',
     play: { href: '/merovia/', label: 'Descend' },
     poster: 'preview-emberdeep',
-    posterAlt:
-      'Top-down: the Ember Knight, sword glowing, squaring up to a skeleton warrior while three more close in across lava-veined flagstones.',
+    posterAlt: 'Two glowing circles light the floor ahead of the Ember Knight in a stone chamber.',
     video: '/media/previews/emberdeep.mp4',
     planet: {
       kind: 'textured',
@@ -404,8 +403,8 @@ export const worlds: World[] = [
   },
   {
     key: 'lantern-roads',
-    name: 'The Lantern Roads',
-    kind: 'Pixel-art action RPG',
+    name: 'Wickward',
+    kind: '8-bit pixel-art MMO',
     accent: '#ff9d5c',
     headline: 'Relight the road lanterns, one rain-soaked street at a time.',
     body: 'Swear the warden’s oath, take Hollis’s lantern and drive the Hollow’s Husks back with blade and Ember Bolt. It was built as an online co-op world on an authoritative server; here that same server runs inside your browser tab.',
@@ -419,7 +418,7 @@ export const worlds: World[] = [
     play: { href: '/lantern-roads/', label: 'Take the lantern' },
     poster: 'preview-lantern-roads',
     posterAlt:
-      'Night rain in Lantern Reach: three grey Husks shamble across the cobbled plaza toward the keeper, beside the lamplit Lantern Inn and an arched canal bridge.',
+      'The lantern keeper stands on a cobbled street with an arched bridge leading across the canal.',
     video: '/media/previews/lantern-roads.mp4',
     planet: {
       kind: 'textured',
@@ -478,17 +477,17 @@ export interface BeltItem {
 /** The ring of other builds. Names, copy and links come from portfolio.ts. */
 export const belt: BeltItem[] = [
   { key: 'murmuration', image: 'trailer-v4-murmuration' },
+  { key: 'vaelen', image: 'portfolio-vaelen-dawn' },
+  { key: 'emberwilds', image: 'built-emberwilds' },
+  { key: 'deepvein', image: 'built-deepvein' },
   { key: 'hypergrid', image: 'built-hypergrid' },
   { key: 'rift-clash', image: 'built-rift-clash' },
   { key: 'boundary', image: 'trailer-v4-boundary' },
-  { key: 'ember', image: 'trailer-v4-ember' },
   { key: 'bring-something-home', image: 'trailer-v4-bring-something-home' },
   { key: 'voidborne', image: 'trailer-v4-voidborne' },
   { key: 'orbital', image: 'built-orbital' },
   { key: 'slipstream', image: 'built-slipstream' },
   { key: 'beatlayer', image: 'built-beatlayer' },
-  { key: 'afterhours', image: 'built-afterhours' },
-  { key: 'ai-wrapped', image: 'built-ai-wrapped' },
 ];
 
 /** Camera stations the page's sections ask for, in page order. */

@@ -20,7 +20,6 @@ import {
   cubit,
   elderwood,
   ember,
-  emberRegions,
   hidamari,
   places,
   murmuration,
@@ -57,16 +56,6 @@ const INSET_S = '(min-width: 1400px) 590px, (min-width: 1000px) 45vw, 88vw';
 const EW_W = [280, 420, 560, 840];
 const EW_S = '(min-width: 1400px) 570px, (min-width: 1000px) 44vw, 88vw';
 
-const emberAsset: Record<string, string> = {
-  hearthvale: 'ember-region-hearthvale',
-  fallowmere: 'ember-region-fallowmere',
-  greenmarch: 'ember-region-greenmarch',
-  fenmarch: 'ember-region-fenmarch',
-  ashen: 'ember-region-ashen-waste',
-  greywall: 'ember-region-greywall-peaks',
-  plateau: 'ember-region-black-plateau',
-};
-
 const murmurationFrames: SwitchFrame[] = await Promise.all(
   [
     {
@@ -96,13 +85,6 @@ const murmurationFrames: SwitchFrame[] = await Promise.all(
     alt: f.alt,
     note: f.note,
     img: await sources(f.asset, HALF_W, HALF_S),
-  })),
-);
-
-const emberFrames: SwitchFrame[] = await Promise.all(
-  emberRegions.map(async (f) => ({
-    ...f,
-    img: await sources(emberAsset[f.key] ?? '', STAGE_W, STAGE_S),
   })),
 );
 
@@ -262,108 +244,38 @@ const blockholdFrames: SwitchFrame[] = await Promise.all(
       </div>
     </article>
 
-    {/* Ember Wilds */}
     <article class="card card--full" id={places.ember.at} data-place data-reveal>
       <div class="card__hero">
         <div class="card__plate">
           <div class="shot shot--lead">
             <Picture
-              src={asset('ember-spread-fallowmere-dusk')}
-              alt="Fallowmere in Ember Wilds at dusk: an ember-orange plain of voxel trees, a level thirty character in the centre, quest log and satchel along the edges."
+              src={asset('portfolio-emberwilds-combat')}
+              alt="Heroes dodge spirals of golden light in Emberwilds."
               widths={LEAD_W}
               sizes={LEAD_S}
               formats={['avif']}
               fallbackFormat="webp"
               loading="lazy"
-              decoding="async"
             />
-            <p class="flag">Fallowmere &middot; level 30 &middot; dusk</p>
           </div>
-          <p class="plate-cap"><b>{ember.spread.t}.</b> {ember.spread.s}</p>
-          <Inspect by="astro:assets Picture" assets="ember-spread-fallowmere-dusk" />
         </div>
-
         <div class="card__intro">
-          <span class="card__index">{ember.spread.n}</span>
-          <div class="card__badges">
-            <State status={ember.status} label="Live MMORPG" />
-            <span class="tag">02 &middot; In production</span>
-            <span class="tag">64-player realm</span>
-          </div>
-          <h3 class="display">
-            <a href={ember.href} target="_blank" rel="noopener">{ember.name}</a>
-          </h3>
+          <span class="card__index">Plate 02 / Emberwilds</span>
+          <h3 class="display"><a href={ember.href}>{ember.name}</a></h3>
           <p class="card__sub">{ember.sub}</p>
-          <Skim
-            {...ember.skim}
-            ev="ember.proof"
-            cta={{ href: ember.href, label: 'Open Ember Wilds', out: true }}
-          />
+
+          <a href={ember.href}>Explore the prototype →</a>
         </div>
       </div>
-
       <div class="card__copy">
-        <Deep label="Read on · seven regions, two clients">
+        <Deep label="Read on · how a volley works">
           <div class="card__cols">
             <div class="card__body">
-              {ember.prose.map((p) => <p>{p}</p>)}
-            </div>
-            <div class="card__aside">
-              <details class="notes">
-                <summary>Technical notes</summary>
-                <dl class="specs">
-                  {
-                    ember.plate.map(([k, v]) => (
-                      <div>
-                        <dt>{k}</dt>
-                        <dd>{v}</dd>
-                      </div>
-                    ))
-                  }
-                  <div>
-                    <dt>Open</dt>
-                    <dd>
-                      <a href={ember.href} target="_blank" rel="noopener">emberwilds-web.fly.dev</a>
-                    </dd>
-                  </div>
-                </dl>
-              </details>
-            </div>
-          </div>
-
-          <p class="card__lede">{ember.framesLede}</p>
-          <p class="cue">{ember.framesCue}</p>
-          <FrameSwitcher
-            client:visible={{ rootMargin: '600px' }}
-            label="Ember Wilds regions"
-            frames={emberFrames}
-          />
-          <Inspect
-            by="FrameSwitcher.tsx"
-            assets={emberFrames.map((f) => emberAsset[f.key] ?? '')}
-          />
-
-          <div class="inset">
-            <div class="shot shot--inset">
-              <Picture
-                src={asset('ember-proof-two-players')}
-                alt="Two Ember Wilds clients side by side in the Hearthvale. Each character has a speech bubble above it and the same two lines appear in the chat log at bottom left."
-                widths={INSET_W}
-                sizes={INSET_S}
-                formats={['avif']}
-                fallbackFormat="webp"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <Inspect by="astro:assets Picture" assets="ember-proof-two-players" />
-            <div class="inset__body">
-              <h4>{ember.proof.t}</h4>
-              {
-                ember.proof.body.map((p, i) => (
-                  <p>{i === 0 ? <Claim of="ember.two">{p}</Claim> : p}</p>
-                ))
-              }
+              <p>{ember.skim.proof}</p>
+              <p>
+                The client can draw 200 points of light from one 38-byte message, even when a
+                pattern curves or doubles back.
+              </p>
             </div>
           </div>
         </Deep>

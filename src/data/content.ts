@@ -52,9 +52,9 @@ export interface ArcFrame {
 
 export const site = {
   title: 'AJ Uppal',
-  tagline: 'Software engineer',
+  tagline: 'Senior software engineer',
   description:
-    'AJ Uppal. Software engineer in the Bay Area. Healthcare data integrations at Notable Health, and four worlds that run in a browser tab.',
+    'AJ Uppal. Senior software engineer at Notable Health building healthcare voice AI, agent infrastructure, and browser-native worlds.',
   url: 'https://aj8uppal.github.io',
 } as const;
 
@@ -112,7 +112,7 @@ export const sections = [
 export const places = {
   saltline: { name: 'saltline', at: 'p-saltline' },
   murmuration: { name: 'murmuration', at: 'p-murmuration' },
-  ember: { name: 'Ember Wilds', at: 'p-ember' },
+  ember: { name: 'Emberwilds', at: 'p-ember' },
   hidamari: { name: 'hidamari', at: 'p-hidamari' },
   elderwood: { name: 'Elderwood Vale', at: 'p-elderwood' },
   blockhold: { name: 'Blockhold', at: 'p-blockhold' },
@@ -139,7 +139,7 @@ export type PlaceKey = keyof typeof places;
 export const placeOrder = Object.keys(places) as PlaceKey[];
 
 export const cover = {
-  kicker: ['Bay Area, California', 'Software engineer at Notable Health'],
+  kicker: ['Bay Area, California', 'Senior software engineer at Notable Health'],
   /* The hero used to open on the two degrees, which is the same story About
      opens on, told slightly worse. It says what he does now instead, and the
      degrees keep their one telling in `about.prose[0]`. Both lines are drawn
@@ -155,10 +155,10 @@ export const cover = {
   /* This used to name all four projects in a 57-word run-on, immediately above
      four cards that name themselves. What is left is the only thing the cards
      cannot say from inside one card: which half of them you can open. */
-  second: 'Five are live today. Two aren’t finished yet.',
+  second: 'Four are live today. Three are prototypes.',
   strip: [
     { dt: 'Place', dd: 'Bay Area', sub: 'California' },
-    { dt: 'Work', dd: 'Software engineer', sub: 'Notable Health, since Aug 2022' },
+    { dt: 'Work', dd: 'Senior software engineer', sub: 'Notable Health, since Aug 2022' },
     { dt: 'Studied', dd: 'B.S. Computer Science', sub: 'B.S. Astrophysics' },
     { dt: 'Building', dd: 'Six things', sub: 'four live, two not yet' },
   ],
@@ -209,127 +209,15 @@ export const about = {
   ] as AboutNote[],
 } as const;
 
-/* ── Ember Wilds ─────────────────────────────────────────────────────── */
-
-export const emberRegions: Frame[] = [
-  {
-    key: 'hearthvale',
-    tab: 'Hearthvale',
-    alt: 'The Hearthvale in Ember Wilds: green voxel meadows split by a river, a level one character on the bank, quest panel at top left.',
-    readout: [
-      ['Region', 'The Hearthvale'],
-      ['Character', 'Level 1'],
-    ],
-    note: 'Where everyone starts. A river, a goblin headman, and a field note telling you that you can tilt the camera.',
-  },
-  {
-    key: 'fallowmere',
-    tab: 'Fallowmere',
-    alt: 'Fallowmere in Ember Wilds: a dusty orange plain of voxel trees at dusk, embers drifting, a level thirty character in the centre.',
-    readout: [
-      ['Region', 'Fallowmere'],
-      ['Character', 'Level 30'],
-    ],
-    note: 'Open country under a dust-orange sky. Direfangs push in from the edges and the quest log starts counting them.',
-  },
-  {
-    key: 'greenmarch',
-    tab: 'Greenmarch',
-    alt: 'The Greenmarch in Ember Wilds: pale flats under a bleached sky with a white ruin and a chest, lore lines stacked at bottom left.',
-    readout: [
-      ['Region', 'The Greenmarch'],
-      /* Lower-case i, which is how the drop line in the frame spells it. */
-      ['Drop', 'Grave-iron Blade'],
-    ],
-    /* The audit flagged "garlanded in herb and briar" as the page going purple.
-       It is not the page: it is the lore panel in this frame, word for word,
-       and the caption now says so the way the Black Plateau one does. Quoting
-       a game's own writing is transcription; passing it off as mine was the
-       problem. */
-    note: 'The lore panel’s own words: a fallen colonnade of Emberhold, garlanded in herb and briar, haunted by something in the Ashen Waste’s livery. It left a blade behind.',
-  },
-  {
-    key: 'fenmarch',
-    tab: 'Fenmarch',
-    alt: 'The Fenmarch in Ember Wilds: a dark, near-monochrome marsh at night lit only by the character’s own glow.',
-    readout: [
-      ['Region', 'The Fenmarch'],
-      ['Light', 'Whatever you brought'],
-    ],
-    note: 'The darkest region. The only reliable light source in this frame is the character.',
-  },
-  {
-    key: 'ashen',
-    tab: 'Ashen Waste',
-    alt: 'The Ashen Waste in Ember Wilds: a red-lit waste mid-combat, a white nova ring expanding from the character, damage number 684 above a creature.',
-    readout: [
-      ['Region', 'The Ashen Waste'],
-      ['Hit', '684'],
-    ],
-    note: 'Nova, mid-detonation. The ring is resolved on the server, and it did 684 damage to the creature it caught.',
-  },
-  {
-    key: 'greywall',
-    tab: 'Greywall Peaks',
-    alt: 'The Greywall Peaks in Ember Wilds: pale grey stone terraces under flat light, banners, and a cluster of glowing projectiles mid-flight.',
-    readout: [
-      ['Region', 'The Greywall Peaks'],
-      ['Loot', '11 items'],
-    ],
-    note: 'Bleached stone and banners. Eleven items on the floor is what a fight up here looks like when it goes well.',
-  },
-  {
-    key: 'plateau',
-    tab: 'Black Plateau',
-    alt: 'The Black Plateau in Ember Wilds: a dark red-violet plateau with the region title card centred and a lore line beneath it.',
-    readout: [
-      ['Region', 'The Black Plateau'],
-      ['Reads', 'There is no more inward'],
-    ],
-    note: 'The last region. The title card puts it plainly: the Watcher is above you now, and there is no more inward.',
-  },
-];
-
+// The original realm was retired. Keep the archive’s section anchor.
 export const ember = {
-  name: 'Ember Wilds',
-  href: 'https://emberwilds-web.fly.dev',
-  status: 'live' as Status,
-  sub: 'Browser-based voxel MMORPG. Designed, built, and in production.',
+  name: 'Emberwilds',
+  href: '/portfolio/work/emberwilds/',
+  sub: 'A 3D cooperative RPG built with Three.js and a 20 Hz simulation server.',
   skim: {
-    role: 'Designed it, built it, put it in production.',
-    hard: 'One world staying consistent for everyone in it. The realm server simulates every player.',
-    proof: 'Open a tab, make a character, run into somebody. Sixty-four to a realm.',
+    proof:
+      'Each volley travels as a single message. Both ends compute the same pattern from the clock.',
   },
-  spread: {
-    n: 'Plate 02 / Ember Wilds',
-    t: 'A voxel MMORPG, shipped',
-    s: 'Fallowmere at dusk, level 30, nine thousand fame in. World state, quests and loot all live on the realm server - the browser just renders it.',
-  },
-  prose: [
-    'A voxel MMORPG that runs in a browser tab. I designed it, built it, and put it in production on Fly.io, where a web tier and a separate realm service keep one world consistent for everyone in it.',
-  ],
-  framesLede: 'Seven regions, one level-30 character.',
-  framesCue: 'Choose a region, or use the arrow keys',
-  proof: {
-    t: 'One realm, up to 64 players',
-    body: [
-      'This frame is two of us in the same Hearthvale from two browsers, and a realm holds up to 64 at once. Everyone in it is simulated by the same server, which was the hard part.',
-    ],
-  },
-  plate: [
-    ['Status', 'Live, no install'],
-    ['Shape', 'Web tier plus realm service'],
-    ['Realm cap', '64 players in one realm'],
-    /* The two rows the skills index points at. A chip that says a technology
-       turns up here has to land on a card that names it, so the card names it
-       rather than the index asking to be believed. */
-    ['Transport', 'Colyseus rooms over WebSocket'],
-    ['Renderer', 'three.js in the browser tab'],
-    ['Host', 'Fly.io'],
-    ['World', 'Seven regions, harder as you travel outward'],
-    ['Classes', 'Unlocked by beast lore and study, not a skill tree'],
-    ['Economy', 'Fame, satchel, tiered gear'],
-  ] as Array<[string, string]>,
 } as const;
 
 /* ── saltline ────────────────────────────────────────────────────────── */
@@ -669,35 +557,22 @@ export const roles: Role[] = [
     key: 'notable',
     when: 'Aug 2022 - Present',
     now: true,
-    title: 'Software Engineer',
+    title: 'Senior Software Engineer',
     org: 'Notable Health',
     where: 'San Mateo, CA',
-    /* Outcome first, and the team first inside that. A platform this size is
-       not one person's, and a lede that says "I own" is claiming a team's work
-       as well as making a claim about him that the rest of the entry then has
-       to keep. So the platform is the team's and the direction is his, which
-       is the true division and also the more interesting one.
-
-       Public-safe by construction: everything here is on the résumé or is the
-       generic shape of the work. No customer is named anywhere in this role,
-       and none ever gets to be. */
-    body: 'My team owns the voice and conversations platform at a healthcare AI company serving 100+ enterprise customers: the AI-driven patient calls and the whole stack under them, from the conversation services and workflow APIs down to carrier-facing telephony. It handles around 250,000 patient calls a month at 99% uptime, and I set the technical direction for patient identity, routing, observability and reliability.',
+    body: 'My team owns the voice and conversations platform at a healthcare AI company serving 100+ enterprise customers: the AI-driven patient calls and the whole stack under them, from the conversation services and workflow APIs down to carrier-facing telephony. It handles around 250,000 patient calls a month at 99% uptime, and I lead patient identity, telephony, reliability and workflow testing.',
     ev: 'notable.scale',
     statusEv: 'notable.lead',
     bullets: [
-      'Design the telephony integrations down to the protocol - SIP and TLS, SRTP, caller-ID preservation, DTMF, DID routing - and I wrote the specification health systems build against to connect their phone systems to ours. It has driven more than $1M in ARR.',
-      'Own secure caller authentication end to end: EHR and FHIR patient lookup, one-time-code verification by SMS, and the auditable hand-off of a verified caller into a customer’s own call center. HIPAA-compliant verification across 5+ health systems.',
-      'Own reliability and incident response for voice: I lead the debriefs and turn failure modes into platform fixes, including customer-configurable fallback routing that keeps a caller connected when an upstream provider goes dark.',
-      'Lead the AI-powered testing capability for the flow builder, so a builder can trust a flow before it ever takes a real call. Flow success rates are above 90%.',
-      'Shipped multilingual conversations, configurable transfer workflows and builder-facing configuration, which cut new-customer launch time from weeks to days. I also contribute to the healthcare-integration core - HL7 and Mirth encounter ingestion, FHIR authorization, insurance data modeling - and mentor engineers from junior through senior.',
+      'Design inbound telephony integrations down to the protocol — SIP, TLS, SRTP, caller-ID preservation, DTMF, DID routing — and wrote the specification health systems build against (~$240K inbound SIP ARR with >$1M expansion opportunity).',
+      'Own inbound caller verification end to end across Epic and Oracle Health: FHIR patient lookup, one-time codes, relaxed ZIP/DOB/ANI matching and Twilio transfers that carry verified identity to contact centers.',
+      'Led AI-generated, runnable flow tests for the Flow Builder from RFC to general availability: LLM-written cases, exhaustive type-system mocking of external side effects, and a deterministic Temporal history judge.',
+      'Built replay-safe Temporal calling-window queueing for outbound voice, multi-model adversarial code review (Chorus), and incident response including configurable fallback routing.',
     ],
-    /* Where the role stands, and nothing about how long it took to get there.
-       Tenure is already on the face of the entry in the dates beside it, so
-       saying it again here spent the line's second half on the one fact a
-       reader had before they got to it. */
-    status: 'Tech lead, mentor, and the primary reviewer for a distributed contractor team.',
+    status:
+      'Flow Builder code owner; 1,243 merged PRs since 2022 (543 in 2026) and ~1,175 PRs reviewed in 2026.',
     stack:
-      'Python · TypeScript · Node.js · React · PostgreSQL · BigQuery · SIP · GCP · Kubernetes · Terraform',
+      'TypeScript · Python · Node.js · React · PostgreSQL · Temporal · BigQuery · SIP · FHIR · CDP · GCP · GKE · gVisor · Terraform',
   },
   {
     key: 'harvest',
@@ -780,7 +655,7 @@ export const roles: Role[] = [
  */
 export const notableBrowser: { approved: boolean; text: string } = {
   approved: false,
-  text: 'And teaching our software to use the systems that only have a screen instead of an API, with a person stepping in for the moments that need one.',
+  text: '',
 };
 
 /* ── Playground ──────────────────────────────────────────────────────── */
@@ -996,7 +871,7 @@ export const evidence = {
   'Socket.io': [],
   /* Both room servers run on Colyseus, and both cards now say which transport
      they run on - which is also why Socket.io above still claims nothing. */
-  'colyseus.js': ['saltline', 'ember'],
+  'colyseus.js': ['saltline'],
   'Twilio / SIP': ['notable'],
   Temporal: [],
 
@@ -1007,7 +882,7 @@ export const evidence = {
      that is named is not the same as being named. */
   Helm: [],
   Terraform: ['notable'],
-  'Fly.io': ['saltline', 'ember'],
+  'Fly.io': ['saltline'],
   AWS: [],
   /* "Deploy tooling", in the first bullet of the current role. */
   'CI/CD': ['notable'],

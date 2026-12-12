@@ -1,13 +1,412 @@
 ---
 import Portfolio from '../layouts/Portfolio.astro';
-import Markup from '../components/PortfolioMarkup.astro';
-import render from '../portfolio/worldbuilder.mjs';
-import '../portfolio/worldbuilder.css';
+import Icon from '../alpine/Icon.astro';
+import Fire from '../alpine/Fire.astro';
+import { hours } from '../alpine/landscape';
+import { contact } from '../data/content';
+import { career, education } from '../data/career';
+import { homeProjectKeys, project } from '../data/portfolio';
+import { lakeClips } from '../data/lake-clips';
+import { asset } from '../lib/images';
+import { Image, getImage } from 'astro:assets';
+import '../alpine/home.css';
+import '../alpine/passage.css';
+import lakeFrame from '../alpine/dusk.png';
+const fallback = await getImage({ src: lakeFrame, format: 'webp', quality: 95 });
+const sketches: Record<string, string> = {
+  vaelen: 'Catch the wind',
+  murmuration: 'Stir the flock',
+  eyeshot: 'Try an angle',
+};
+const cards: Record<string, [string, string]> = {
+  vaelen: ['Sailing RPG', 'Sail between 64 islands, trading your way from a skiff to a flagship.'],
+  murmuration: [
+    'Music visualizer',
+    'Watch a million particles trace a song, from a snare hit to a sustained chord.',
+  ],
+  eyeshot: [
+    'Daily puzzle',
+    'How close can you get to 64° by eye? Five new challenges, one try each.',
+  ],
+  seventide: [
+    'Strategy game',
+    'Settle an island, trade with your neighbors and race to ten points.',
+  ],
+  merovia: [
+    'Action roguelike',
+    'Descend seven floors. The enemy who ends your run can return as your rival.',
+  ],
+  emberwilds: [
+    '3D co-op MMO',
+    'Dodge spirals of light with friends. Each 200-point burst fits in 38 bytes.',
+  ],
+  deepvein: [
+    'Mining game',
+    'You have ten seconds to crack the island’s core. Spend what you find on the next dig.',
+  ],
+  wickward: [
+    'Pixel art MMO',
+    'Relight five lanterns in a rain-soaked canal town. In solo play, the entire server runs in your tab.',
+  ],
+};
+const stories = [
+  [
+    'One identity check per call',
+    'I built caller verification for Epic and Oracle Health. When a patient asks to speak to someone, a secure token travels with the call. Staff can pick up where the voice assistant left off.',
+  ],
+  [
+    'AI-generated workflow tests',
+    'I led automated testing for Flow Builder from proposal to launch. A model writes test cases, Temporal runs the workflow with simulated calls and record updates, and code checks the results.',
+  ],
+  [
+    'Calls across time zones',
+    'I built a queue that carries calls into the next permitted window and checks local time again before dialing. I rolled it out in six steps, replaying saved workflow histories to protect calls already in progress.',
+  ],
+  [
+    'Chorus, an AI code reviewer',
+    'I built a code reviewer that asks several models to work independently, then has a different model verify each finding. In my blind test of 13 pull requests, Chorus caught 87% of the issues human reviewers raised and an independent panel upheld.',
+  ],
+];
 ---
 
 <Portfolio home direction="worldbuilder">
-  <Markup html={render()} />
+  <main id="main" class="alpine">
+    <section class="lake" id="top" aria-labelledby="wb-name">
+      <div class="scenery" style={`--dusk:url(${fallback.src})`} aria-hidden="true">
+        <canvas data-lake></canvas>
+      </div>
+      <header class="mast wrap">
+        <a href="/" class="signature"><Fire /> AJ Uppal</a>
+        <nav aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#work">Experience</a>
+          <a href="#about">About</a>
+        </nav>
+        <a class="outline-link" href="#contact">Get in touch <Icon name="out" size={15} /></a>
+        <details class="menu">
+          <summary aria-label="Menu"
+            ><Icon name="menu" size={24} /><Icon name="close" size={24} /></summary
+          >
+          <nav aria-label="Sections">
+            <a href="#projects">Projects</a><a href="#work">Experience</a><a href="#about">About</a
+            ><a href="#contact">Contact</a>
+          </nav>
+        </details>
+      </header>
+      <div class="intro wrap">
+        <h1 id="wb-name" tabindex="-1">AJ Uppal</h1>
+        <p>
+          Senior Software Engineer at <a href="/portfolio/work/notable/"
+            ><strong>Notable Health</strong></a
+          >.<br />
+          I build healthcare AI and multiplayer games.
+        </p>
+        <div class="wb-hero-actions">
+          <a class="cta" href="#projects">View projects <Icon name="down" /></a>
+          <a class="resume" href={contact.resume} target="_blank" rel="noopener"
+            >Résumé <Icon name="out" size={16} /></a
+          >
+        </div>
+      </div>
+      <button class="stoke" aria-label="Stoke the campfire" type="button" hidden></button>
+      <span class="sr" role="status" data-star-name></span>
+      <div class="instruments wrap" hidden>
+        <button class="sound" type="button" aria-pressed="false"
+          ><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button
+        >
+        <div class="clock">
+          <button
+            class="local-time"
+            type="button"
+            aria-pressed="true"
+            aria-label="Follow local time"
+            title="Follow local time"><Icon name="clock" size={17} /><time></time></button
+          >
+          <div class="phases" role="group" aria-label="Time of day">
+            {
+              hours.map((hour) => (
+                <button
+                  type="button"
+                  data-hour={hour}
+                  title={hour[0]!.toUpperCase() + hour.slice(1)}
+                  aria-label={hour[0]!.toUpperCase() + hour.slice(1)}
+                  aria-pressed="false"
+                >
+                  <Icon
+                    name={hour === 'day' ? 'sun' : hour === 'night' ? 'moon' : hour}
+                    size={18}
+                  />
+                </button>
+              ))
+            }
+          </div>
+          <button class="pause" type="button" aria-label="Pause animation" title="Pause animation"
+            ><Icon name="pause" size={16} /><Icon name="play" size={16} /></button
+          >
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="chapter wrap" aria-labelledby="selection">
+      <span id="building"></span>
+      <div class="chapter-head">
+        <h2 id="selection">Selected projects</h2>
+        <div class="views" hidden role="group" aria-label="Project layout">
+          <button
+            type="button"
+            data-view="grid"
+            aria-label="Grid view"
+            title="Grid view"
+            aria-pressed="true"><Icon name="grid" /></button
+          >
+          <button
+            type="button"
+            data-view="list"
+            aria-label="List view"
+            title="List view"
+            aria-pressed="false"><Icon name="list" /></button
+          >
+        </div>
+      </div>
+      <div class="works">
+        {
+          homeProjectKeys.map((key) => {
+            const item = project(key),
+              [genre, description] = cards[key]!,
+              { clip, alt } = lakeClips[key]!;
+            const href = '/portfolio/work/' + key + '/';
+            return (
+              <article data-primary-project={key} style={`--project-frame: frame-${key}`}>
+                <div class="still" data-preview={key} data-preview-state="still">
+                  <a class="wb-image-open" href={href} aria-label={'Read about ' + item.name}>
+                    <Image
+                      data-preview-poster
+                      src={asset('preview-' + clip)}
+                      alt={alt}
+                      widths={[480, 720, 960, 1280]}
+                      sizes="(min-width: 1440px) 620px, (min-width: 740px) 44vw, 93vw"
+                      format="webp"
+                      quality={86}
+                      loading="lazy"
+                    />
+                  </a>
+                  <video
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    aria-hidden="true"
+                    data-clip={clip}
+                  />
+                  <button
+                    data-preview-play
+                    data-preview-tools
+                    class="watch"
+                    type="button"
+                    aria-label={'Play ' + item.name + ' preview'}
+                    hidden
+                  >
+                    <>
+                      <Icon name="play" />
+                      <Icon name="pause" />
+                      <span data-preview-label class="sr">
+                        Play
+                      </span>
+                    </>
+                  </button>
+                  <span class="problem" data-preview-feedback role="status" />
+                  {sketches[key] && (
+                    <>
+                      <button
+                        class="try"
+                        type="button"
+                        hidden
+                        aria-controls={'study-' + key}
+                        aria-expanded="false"
+                      >
+                        <Icon name="hand" size={17} />
+                        {sketches[key]}
+                      </button>
+                      <div
+                        class="study"
+                        id={'study-' + key}
+                        role="group"
+                        aria-label={sketches[key]}
+                        hidden
+                      >
+                        <canvas
+                          tabindex="0"
+                          width="960"
+                          height="540"
+                          aria-label={
+                            key === 'eyeshot'
+                              ? 'Adjust the coral arm by dragging it or using the arrow keys. Press Enter to check your estimate.'
+                              : key === 'vaelen'
+                                ? 'Move horizontally or use the arrow keys to change the wind filling the sails.'
+                                : 'Move through the flock with a finger, pointer or the arrow keys.'
+                          }
+                        />
+                        <button
+                          class="dismiss"
+                          type="button"
+                          aria-label="Close interactive preview"
+                        >
+                          <Icon name="close" size={19} />
+                        </button>
+                        <span class="study-hint" />
+                        {key === 'eyeshot' && (
+                          <button class="judge" type="button">
+                            Check
+                          </button>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+                <div class="caption">
+                  <div class="project-name">
+                    <>
+                      <h3>
+                        <a href={href}>
+                          {item.name}
+                          <Icon name="out" size={21} />
+                        </a>
+                      </h3>
+                      <span>
+                        {genre}
+                        <button
+                          type="button"
+                          class="souvenir"
+                          hidden
+                          aria-label={'See ' + item.name + ' at camp'}
+                        >
+                          <Icon name="spark" size={17} />
+                        </button>
+                      </span>
+                    </>
+                  </div>
+                  <p>{description}</p>
+                </div>
+                <a
+                  class="open-game"
+                  data-launch={key}
+                  aria-label={
+                    (key === 'murmuration' ? 'Open ' : item.href ? 'Play ' : 'Read about ') +
+                    item.name
+                  }
+                  href={item.href || href}
+                  target={item.href ? '_blank' : undefined}
+                  rel="noopener"
+                >
+                  {key === 'murmuration' ? 'Open' : item.href ? 'Play' : 'Details'}{' '}
+                  <Icon name="out" size={14} />
+                </a>
+              </article>
+            );
+          })
+        }
+      </div>
+      <div id="more-work" class="archive">
+        <span id="playground"></span><a class="outline-link" href="/portfolio/collection/"
+          >Explore the collection <Icon name="arrow" /></a
+        >
+      </div>
+    </section>
+    <section id="work" class="chapter wrap" aria-labelledby="experience">
+      <div class="chapter-head">
+        <h2 id="experience">Experience</h2><a
+          class="resume"
+          target="_blank"
+          href={contact.resume}
+          rel="noopener">Résumé <Icon name="out" size={16} /></a
+        >
+      </div>
+      <div class="notable">
+        <div>
+          <span class="date">Aug 2022 — Present</span>
+          <h3>Notable Health</h3>
+          <p>Senior Software Engineer</p>
+          <a class="more" href="/portfolio/work/notable/"
+            >Read the case study <Icon name="arrow" /></a
+          >
+        </div>
+        <div class="stories">
+          <p>
+            Our team’s voice platform handles about <strong>250,000 patient calls a month</strong>.
+            I lead caller verification, call routing and reliability.
+          </p>
+          {
+            stories.map(([heading, body], i) => (
+              <details open={i === 0}>
+                <>
+                  <summary>
+                    {heading}
+                    <Icon name="plus" size={20} />
+                  </summary>
+                  <p>{body}</p>
+                </>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <div class="past">
+        {
+          career.map((job) => (
+            <details>
+              <>
+                <summary>
+                  <>
+                    <span class="date">{job.years}</span>
+                    <span>{job.company}</span>
+                    <span>{job.title}</span>
+                    <Icon name="plus" size={20} />
+                  </>
+                </summary>
+                <p>{job.note}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+    <section id="about" class="chapter wrap" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">About me</h2><p class="locale">
+          <Icon name="pin" size={16} /> Bay Area, California
+        </p>
+      </div>
+      <div>
+        <p>
+          At UMass Amherst I modeled how carbon dioxide cools particle detectors. These days, I keep
+          coming back to a smaller question. How should a wooden boat sit in the water?
+        </p>
+        <p>
+          In Vaelen, you can stand on deck and watch a wave roll toward you. As it reaches the bow,
+          the deck tilts. Getting those two things to agree is my favorite part of building a game.
+        </p>
+        <div id="skills"><p>{education.subjects}</p><span>{education.institution}</span></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <div class="mail">
+        <a href={'mailto:' + contact.email}>{contact.email}<Icon name="out" size={22} /></a><button
+          type="button"
+          class="portfolio-copy"
+          data-copy-email={contact.email}
+          hidden>Copy email</button
+        ><span class="sr" data-copy-status role="status"></span>
+      </div>
+      <div class="footline">
+        <Fire /><a href={contact.github}>GitHub <Icon name="out" size={14} /></a><a
+          href={contact.linkedin}>LinkedIn <Icon name="out" size={14} /></a
+        ><a href="#top">Back to top <Icon name="up" size={16} /></a>
+      </div>
+    </div>
+  </footer>
 </Portfolio>
 <script>
-  import '../portfolio/worldbuilder.js';
+  import '../alpine/main';
 </script>

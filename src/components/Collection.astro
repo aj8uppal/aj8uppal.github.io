@@ -179,7 +179,9 @@ const S = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw';
       </h2>
     </div>
     <div>
-      <p>I’m a software engineer at Notable Health in the Bay Area.</p><p class="bt-foot__go">
+      <p>I’m a senior software engineer at Notable Health in the Bay Area.</p><p
+        class="bt-foot__go"
+      >
         <a href={home}>Meet the engineer <span aria-hidden="true">↗</span></a><a
           href={`mailto:aj8uppal@gmail.com`}>Get in touch <span aria-hidden="true">↗</span></a
         >
@@ -351,12 +353,12 @@ const S = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw';
     text-underline-offset: 5px;
   }
   .bt {
-    --bt-ink: #edf0e6;
-    --bt-muted: #b1c5c1;
-    --bt-ground: #0d1e25;
-    --bt-card: #132a32;
-    --bt-hover: #203b43;
-    --bt-line: #455d62;
+    --bt-ink: #f1efe7;
+    --bt-muted: #a2b6b8;
+    --bt-ground: #080c0f;
+    --bt-card: #0f161b;
+    --bt-hover: #17232a;
+    --bt-line: #28373e;
     color: var(--bt-ink);
     background: var(--bt-ground);
   }
@@ -385,10 +387,8 @@ const S = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw';
   }
   .bt-head h1 {
     margin: 0;
-    font:
-      400 clamp(56px, 7.2vw, 100px)/0.98 Georgia,
-      serif;
-    letter-spacing: -0.055em;
+    font: 400 clamp(56px, 7.2vw, 102px) / 0.96 var(--ref-serif);
+    letter-spacing: -0.03em;
     text-transform: none;
   }
   .bt-head h1 em,
@@ -657,10 +657,8 @@ const S = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw';
   }
   .bcard__h {
     margin: 0 0 10px;
-    font:
-      400 clamp(24px, 2.2vw, 30px)/1.14 Georgia,
-      serif;
-    letter-spacing: -0.025em;
+    font: 400 clamp(26px, 2.3vw, 32px) / 1.08 var(--ref-serif);
+    letter-spacing: -0.015em;
     text-transform: none;
   }
   .bcard__h a {

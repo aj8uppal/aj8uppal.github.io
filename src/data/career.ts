@@ -5,13 +5,13 @@ export const career = [
     years: '2021–2022',
     company: 'Harvest Fintech',
     title: 'Software Architect & Engineer',
-    note: 'I worked on the backend and data model for a mobile financial product, using Flask, React Native and PostgreSQL.',
+    note: 'I worked on the data model and Flask services behind a mobile finance app built with React Native and PostgreSQL.',
   },
   {
     years: '2021–2022',
     company: 'UMass Amherst',
     title: 'Student Software Developer',
-    note: 'I replaced a legacy WordPress and JSON system with an Express, React and PostgreSQL application supporting teaching across 20+ courses and 1,000 students.',
+    note: 'I rebuilt a teaching platform used by 1,000 students across more than 20 courses, moving it from WordPress to React, Express and PostgreSQL.',
   },
   {
     years: '2020',
@@ -23,7 +23,7 @@ export const career = [
     years: '2019–2020',
     company: 'UMass Amherst',
     title: 'Research Assistant',
-    note: 'I simulated fluid dynamics for CO₂ cooling in particle physics detectors.',
+    note: 'I simulated the flow of carbon dioxide through cooling systems for particle detectors.',
   },
 ];
 
@@ -34,7 +34,7 @@ export const education = {
 };
 
 export const toolkit = [
-  ['Languages & interfaces', 'Python · TypeScript · React'],
-  ['Services & data', 'Node.js · PostgreSQL · Temporal'],
-  ['Infrastructure', 'GCP · Kubernetes · Terraform'],
+  ['Languages & UI', 'TypeScript · Python · SQL · React · Preact'],
+  ['Platforms & protocols', 'Node.js · Temporal · PostgreSQL · BigQuery · SIP / FHIR · CDP'],
+  ['Infrastructure & graphics', 'GCP · GKE · gVisor · Terraform · Three.js · WebGL 2 / WebGPU'],
 ];

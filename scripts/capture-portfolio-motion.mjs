@@ -18,7 +18,7 @@ await fs.mkdir(raw, { recursive: true });
 const keys = process.argv.slice(2);
 for (const key of keys.length
   ? keys
-  : ['saltline', 'murmuration', 'ember', 'blockhold', 'cubit', 'eyeshot', ...portfolioGameKeys]) {
+  : ['saltline', 'murmuration', 'blockhold', 'cubit', 'eyeshot', ...portfolioGameKeys]) {
   if (key === 'eyeshot') {
     await captureEyeshotMotion(raw);
     continue;
@@ -206,42 +206,6 @@ for (const key of keys.length
       await page.screenshot({ path: `${raw}/blockhold-context.png` });
       await page.bringToFront();
       await record('blockhold', '#game', 12);
-    } else if (key === 'ember') {
-      await context.addInitScript(() => {
-        localStorage.setItem('solenne.account.v1', JSON.stringify({ onboardingComplete: true }));
-        localStorage.setItem('solenne.settings.v1', JSON.stringify({ presence: false }));
-      });
-      await page.goto('https://emberwilds-web.fly.dev', { waitUntil: 'domcontentloaded' });
-      await page.getByRole('button', { name: 'Begin the Journey', exact: true }).click();
-      await page.waitForTimeout(12000);
-      await page.keyboard.down('w');
-      await page.waitForTimeout(2200);
-      await page.keyboard.up('w');
-      await page.keyboard.down('a');
-      await page.waitForTimeout(1700);
-      await page.keyboard.up('a');
-      await page.waitForTimeout(1200);
-      console.log('EMBER POOL', await page.locator('body').innerText());
-      await page.screenshot({ path: `${raw}/ember-pool.png` });
-      await page.keyboard.press('t');
-      await page.waitForTimeout(9000);
-      await page.mouse.move(600, 400);
-      await page.mouse.wheel(0, 700);
-      await page.keyboard.down('Alt');
-      await page.mouse.wheel(0, 320);
-      await page.keyboard.up('Alt');
-      await page.waitForTimeout(2400);
-      console.log('EMBER WORLD', await page.locator('body').innerText());
-      await page.screenshot({ path: `${raw}/ember-context.png` });
-      await page.bringToFront();
-      await record('ember', 'canvas', 10, async () => {
-        await page.keyboard.down('w');
-        await page.waitForTimeout(4500);
-        await page.keyboard.up('w');
-        await page.keyboard.down('d');
-        await page.waitForTimeout(2200);
-        await page.keyboard.up('d');
-      });
     } else if (key === 'saltline') {
       await page.goto(
         `${process.env.SALTLINE_CAPTURE_URL || 'http://127.0.0.1:5175/'}?offline=1&dev=1&autoscale=0&engine=webgpu&seed=4193`,

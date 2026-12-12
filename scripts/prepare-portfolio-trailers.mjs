@@ -14,6 +14,8 @@ const ffmpeg =
   process.env.FFMPEG ||
   '/private/tmp/portfolio-video-tools/lib/python3.9/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-aarch64-v7.1';
 const source = JSON.parse(await readFile(path.join(archive, 'final-manifest.json'), 'utf8'));
+// The v4 master archive includes a film for the retired voxel game.
+const films = source.films.filter((film) => film.key !== 'ember');
 const out = path.join(root, 'public/media/trailers/v4');
 const scratch = path.join(archive, 'web-delivery');
 await mkdir(out, { recursive: true });
@@ -47,7 +49,7 @@ const stamp = (seconds) => {
 };
 
 const trailers = [];
-for (const film of source.films) {
+for (const film of films) {
   const key = film.key;
   const crf = key === 'murmuration' ? 24 : 18;
   const profile = `1080p-x264-slow-crf${crf}-gop60-aac-copy-v1`;
@@ -166,9 +168,9 @@ for (const film of source.films) {
   });
   console.log(`${key}: ${(exportRecord.bytes / 1024 ** 2).toFixed(1)} MiB`);
 }
-if (trailers.length !== source.films.length)
+if (trailers.length !== films.length)
   throw new Error(
-    `Only ${trailers.length}/${source.films.length} exports available; existing site manifest left unchanged`,
+    `Only ${trailers.length}/${films.length} exports available; existing site manifest left unchanged`,
   );
 await writeFile(
   path.join(root, 'src/data/portfolio-trailers.json'),

@@ -1,7 +1,7 @@
 /* global Game, View, worldToScreen */
 /** Drive a fresh dig with pointer input; do not seed progress or alter the simulation. */
-export async function capturePaydirt(page, { base = 'http://127.0.0.1:8099' } = {}) {
-  await page.goto(`${base}/paydirt/`, { waitUntil: 'networkidle' });
+export async function captureDeepvein(page, { base = 'http://127.0.0.1:8099' } = {}) {
+  await page.goto(`${base}/deepvein/`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => typeof Game !== 'undefined' && Game.demo);
   await page.locator('#game').click();
   await page.waitForFunction(() => Game.state === 'run' && !Game.trans);

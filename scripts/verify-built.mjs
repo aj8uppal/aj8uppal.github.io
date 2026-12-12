@@ -2,11 +2,7 @@
 import { chromium } from 'playwright';
 import { existsSync } from 'node:fs';
 import { categories } from '../src/data/built.ts';
-import {
-  collection as apps,
-  homeProjectKeys,
-  secondaryProjectKeys,
-} from '../src/data/portfolio.ts';
+import { collection as apps, homeProjectKeys } from '../src/data/portfolio.ts';
 
 const BASE = process.argv[2] ?? 'http://127.0.0.1:4321/';
 const failures = [];
@@ -62,8 +58,8 @@ try {
     `${apps.length} projects`,
   );
   note(new Set(apps.map((app) => app.key)).size === apps.length, 'project keys are unique');
-  note(apps.length === 31, 'the collection retains 31 personal projects');
-  note(selected.length === 10, 'ten projects form the opening selection');
+  note(apps.length === 34, 'the collection retains 34 personal projects');
+  note(selected.length === 8, 'eight projects form the opening selection');
   note(same(selected, homeProjectKeys), 'the collection opens with the primary homepage tier');
   note((await page.locator('h1').count()) === 1, 'the collection has one main heading');
   note(
@@ -305,25 +301,16 @@ try {
   const primary = await page
     .locator('[data-primary-project]')
     .evaluateAll((cards) => cards.map((card) => card.dataset.primaryProject));
-  const secondary = await page
-    .locator('[data-secondary-project]')
-    .evaluateAll((cards) => cards.map((card) => card.dataset.secondaryProject));
   note(
-    primary.length === 10 && same(primary, homeProjectKeys),
-    'ten primary projects follow the shared homepage order',
+    primary.length === 8 && same(primary, homeProjectKeys),
+    'eight selected projects follow the homepage order',
   );
   note(
-    secondary.length === 5 && same(secondary, secondaryProjectKeys),
-    'five secondary projects follow the shared gallery order',
-  );
-  note(new Set([...primary, ...secondary]).size === 15, 'homepage tiers do not repeat projects');
-  note(
-    (await page.locator('.portfolio-collection-link').getAttribute('href')) ===
-      '/portfolio/collection/',
+    (await page.locator('.archive a').getAttribute('href')) === '/portfolio/collection/',
     'homepage gallery opens the complete collection',
   );
-  for (const key of [...primary, ...secondary]) {
-    const card = page.locator(`[data-primary-project="${key}"], [data-secondary-project="${key}"]`);
+  for (const key of primary) {
+    const card = page.locator(`[data-primary-project="${key}"]`);
     note(
       (await card.locator(`a[href="/portfolio/work/${key}/"]:not([aria-hidden="true"])`).count()) >
         0,
@@ -336,14 +323,10 @@ try {
     await img.evaluate((image) => image.decode());
     note(await img.evaluate((image) => image.naturalWidth > 0), `${key}: homepage capture loads`);
   }
-  const track = page.locator('#wb-more-track');
-  await track.focus();
-  const before = await track.evaluate((element) => element.scrollLeft);
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(350);
+  await page.locator('[data-view="list"]').press('Enter');
   note(
-    (await track.evaluate((element) => element.scrollLeft)) > before,
-    'the secondary gallery scrolls from the keyboard',
+    (await page.locator('.works.list article').count()) === primary.length,
+    'keyboard switches to the complete list',
   );
   for (const id of ['work', 'projects', 'about'])
     note(

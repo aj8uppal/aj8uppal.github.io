@@ -21,7 +21,6 @@ import '../styles/ports.css';
 import {
   about,
   blockhold,
-  emberRegions,
   contact,
   cover,
   cubit,
@@ -58,22 +57,20 @@ const arc = saltlineArc.map((f) => ({
   read: `${f.speed} · ${f.rel} off the wind · VMG ${f.vmg}`,
 }));
 
-/* Ember Wilds is seven regions, and which one you are looking at is a choice
-   rather than a position in a sequence - so it gets tabs, not a pin.
-
-   Three of the seven keys are shorter than their file names, so the mapping is
-   explicit rather than derived. Same table Projects.astro keeps. */
-const emberAsset: Record<string, string> = {
-  hearthvale: 'ember-region-hearthvale',
-  fallowmere: 'ember-region-fallowmere',
-  greenmarch: 'ember-region-greenmarch',
-  fenmarch: 'ember-region-fenmarch',
-  ashen: 'ember-region-ashen-waste',
-  greywall: 'ember-region-greywall-peaks',
-  plateau: 'ember-region-black-plateau',
-};
-
-const regions = emberRegions.map((r) => ({ ...r, img: asset(emberAsset[r.key] ?? '') }));
+const regions = ['combat', 'realm'].map((key) => ({
+  key,
+  img: asset('portfolio-emberwilds-' + key),
+  tab: key === 'combat' ? 'The Warden' : 'The realm',
+  alt: key === 'combat' ? 'A volley spreading across the island' : 'The forest in Emberwilds',
+  readout: [
+    ['Renderer', 'Three.js'],
+    ['Server', 'Node.js'],
+  ],
+  note:
+    key === 'combat'
+      ? 'An entire volley fits into 38 bytes.'
+      : 'Each browser generates the island from a shared seed.',
+}));
 
 /* The other four get a card each, led by their own spread capture. */
 const others = [
@@ -348,7 +345,7 @@ const canonical = new URL('/alternate/', site.url).href;
         </div>
       </section>
 
-      <!-- ── Ember Wilds, seven regions ─────────────────────────────── -->
+      <!-- ── Emberwilds ─────────────────────────────── -->
       <section class="band band--ink">
         <div class="shell">
           <div class="head head--mid" data-reveal>
@@ -357,7 +354,7 @@ const canonical = new URL('/alternate/', site.url).href;
           </div>
 
           <div class="regions" data-reveal>
-            <div class="regions__tabs" role="tablist" aria-label="Ember Wilds regions">
+            <div class="regions__tabs" role="tablist" aria-label="Emberwilds scenes">
               {
                 regions.map((r, i) => (
                   <button

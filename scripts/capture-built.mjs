@@ -24,7 +24,7 @@ import { createGameShots } from './capture-games.mjs';
 import { captureBeatlayer } from './capture-audio.mjs';
 import { captureBringHome } from './capture-bring-home.mjs';
 import { captureAfterhours } from './capture-afterhours.mjs';
-import { capturePaydirt } from './capture-paydirt.mjs';
+import { captureDeepvein } from './capture-paydirt.mjs';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -43,7 +43,7 @@ const W = 1440,
   ASSET_W = 1500;
 
 const shots = {
-  paydirt: (page) => capturePaydirt(page, { base: L }),
+  deepvein: (page) => captureDeepvein(page, { base: L }),
   async vaelen(page) {
     await page.goto(`${L}/vaelen/?hour=17.5`, { waitUntil: 'load' });
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });

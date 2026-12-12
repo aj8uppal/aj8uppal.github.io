@@ -1,8 +1,17 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import serifLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import '../portfolio/shared.css';
 import '../portfolio/portfolio.css';
+import icon from '../alpine/camp.svg?url';
+import Fire from '../alpine/Fire.astro';
 import { contact } from '../data/content';
 import { projects } from '../data/portfolio';
+import sunset from '../alpine/dusk.png';
 import { asset } from '../lib/images';
 import { getImage } from 'astro:assets';
 interface Props {
@@ -15,8 +24,8 @@ interface Props {
   canonicalPath?: string;
 }
 const {
-  title = 'AJ Uppal — Software engineer',
-  description = 'AJ Uppal is a software engineer at Notable Health. Explore his work, browser games, instruments and experiments.',
+  title = 'AJ Uppal — Senior software engineer',
+  description = 'AJ Uppal is a senior software engineer at Notable Health building voice AI for healthcare and games for the web.',
   direction = 'worldbuilder',
   navigation = false,
   home = false,
@@ -27,7 +36,7 @@ const {
 } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site);
 const project = projects.find((item) => item.key === Astro.params.key);
-const socialAsset = asset(project?.image || 'murmuration-lead-ribbon');
+const socialAsset = project?.image ? asset(project.image) : sunset;
 const socialImage = await getImage({
   src: socialAsset,
   width: 1200,
@@ -37,7 +46,7 @@ const socialImage = await getImage({
 });
 const socialAlt = project?.image
   ? project.alt
-  : 'AJ Uppal’s portfolio: violet and white particle ribbons in the murmuration app.';
+  : 'A pixel-art camper watching the sunset across a mountain lake.';
 ---
 
 <!doctype html>
@@ -52,7 +61,7 @@ const socialAlt = project?.image
     <meta
       name="theme-color"
       content={direction === 'worldbuilder'
-        ? '#0d1e25'
+        ? '#090d20'
         : direction === 'observatory'
           ? '#101c28'
           : '#f3f1ea'}
@@ -68,7 +77,9 @@ const socialAlt = project?.image
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={new URL(socialImage.src, Astro.site)} />
     <meta name="twitter:image:alt" content={socialAlt} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body
     class={`ref-page ref-${direction}`}
@@ -83,13 +94,16 @@ const socialAlt = project?.image
         <header class="portfolio-nav">
           <>
             <a class="portfolio-brand" href="/">
-              AJ Uppal
+              <Fire /> AJ Uppal
             </a>
             <nav aria-label="Main navigation">
               <>
-                <a href="/#work">Work</a>
+                <>
+                  <a href="/#projects">Projects</a>
+                  <a href="/#work">Experience</a>
+                </>
                 <a href="/portfolio/collection/">Collection</a>
-                <a href="/#about">About</a>
+
                 <a href={`mailto:${contact.email}`}>Contact ↗</a>
               </>
             </nav>
@@ -104,6 +118,23 @@ const socialAlt = project?.image
 <script>
   import '../portfolio/gallery';
   import '../portfolio/contact';
+  import { trackProjects } from '../alpine/keepsakes';
+  trackProjects();
+  if (import.meta.env.DEV) {
+    const wick = import.meta.env.PUBLIC_LOCAL_WICKWARD;
+    const ember = import.meta.env.PUBLIC_LOCAL_EMBERWILDS;
+    if (wick)
+      document.querySelectorAll<HTMLAnchorElement>('a[href="/lantern-roads/"]').forEach((a) => {
+        a.href = wick;
+      });
+    if (wick && document.querySelector('[data-project="wickward"]'))
+      document.querySelector('.pc-status')!.textContent = 'Local multiplayer';
+    if (ember)
+      document.querySelectorAll<HTMLAnchorElement>('a[data-launch="emberwilds"]').forEach((a) => {
+        a.href = ember;
+        a.textContent = 'Play ↗';
+      });
+  }
   const routes: Record<string, string> = {
     worldbuilder: '/',
   };

@@ -1,0 +1,11 @@
+{
+  "name": "Deepvein",
+  "short_name": "Deepvein",
+  "scope": "./",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0a0614",
+  "theme_color": "#0a0614",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

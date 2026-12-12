@@ -2,6 +2,45 @@
 
 Use Node.js 24.15 or newer on macOS or Linux.
 
+## Live local review
+
+Run `npm run portfolio:local` and open <http://127.0.0.1:4340/>. This starts
+Astro dev with the current sources. Ctrl+C stops the processes together.
+The compiled review below uses the same port, so run one launcher at a time.
+
+The launcher prepares named copies of the multiplayer games in
+`node_modules/.cache/portfolio-games/`. The source checkouts stay untouched.
+
+- Wickward uses `~/kagari-lantern-oath/8bit-mmo` or `WICKWARD_SRC`. Ports
+  4352 and 4353 serve the game server and client on loopback. Play enters as
+  Traveler using the game's local sign-in. The static site links to the solo
+  chapter at `/lantern-roads/`.
+- Emberwilds uses `~/rotmg-3d` or `EMBERWILDS_SRC` on port 4351 when the
+  checkout includes `classes.ts`, `enemies.ts`, `items.ts` and `projectiles.ts`
+  in `src/shared/data/`. Git ignores this directory in the original project.
+  Without those files, the portfolio shows a staged scene from the renderer
+  and a live pattern demo at `/portfolio/work/emberwilds/`.
+
+## Exploring the campsite
+
+Open the homepage in a fresh browser profile to start with an empty campsite.
+Try **Catch the wind** on Vaelen, then select the star beside its genre.
+A sailboat appears on the lake and the campfire sends a ship into the sky.
+Select the fire again to cycle through the other projects. Escape clears
+the constellation. The browser keeps only the explored project keys in
+`aj.camp.v1` on that origin. Hovering over a recording leaves the camp alone.
+
+The scene follows the device clock. Select the moon to pin night, or the
+clock to follow local time again. To see the aurora, select night just after
+opening the page and leave the scene visible for about 20 seconds. A lone
+shooting star can appear after 50–88 seconds at dawn, dusk or night. Later
+streaks are 85–150 seconds apart. Tap the sky to send one through that spot.
+The timer stops when the scene is offscreen or paused.
+Reduced motion starts paused and shows a complete constellation
+when you select the fire. Sound starts off on every visit.
+
+## Compiled review
+
 ```sh
 npm run build
 npm run portfolio:review
@@ -79,7 +118,7 @@ The verification commands have separate scopes:
 
 - `npm run verify` is the production gate for the root Worldbuilder page.
 - `npm run verify:portfolio:lab` checks the injected comparison directions and their cases against a `build:lab` output.
-- `npm run verify:legacy` checks the archived `/previous/` page; it needs a lab build when its DesignLab surface is present.
+- `CAPTURE_CHANNEL=chrome npm run verify:legacy -- http://127.0.0.1:4340/` checks the archived `/previous/` page. Its canopy tests require dev or a lab build.
 
 If a fixed port answers as another app, an unhealthy app, or a non-HTTP listener, the launcher fails before starting anything. Inspect and resolve that listener yourself. A newly started service has 60 seconds to answer its expected page and health response. Ctrl+C gracefully stops only this launch's process groups.
 

@@ -17,8 +17,15 @@ export const saltlineStyles = [
 export const previewAlts = {
   saltline: 'A sailboat crossing sunlit water in Saltline.',
   murmuration: 'Violet and white ribbons of music-driven particles in Murmuration.',
-  ember:
-    'A Wanderer walking through the voxel village and fields of the Hearthvale in Ember Wilds.',
+  vaelen: 'A ship cutting across sunlit GPU ocean waves in Vaelen, heading past islands.',
+  seventide:
+    'A hexagonal 3D island in a turquoise sea with numbered tiles, hamlets, roads and wooden docks in Seventide.',
+  merovia: 'The Ember Knight fighting skeleton warriors across lava-veined flagstones in Merovia.',
+  deepvein:
+    'An isometric voxel drill breaking pillars on a floating island in Deepvein, showering coins.',
+  emberwilds:
+    'Three heroes weaving through rotating ember and prism bullet patterns against a Warden in Emberwilds.',
+  wickward: 'Night rain across cobbled canal streets and lamplit stone bridges in Wickward.',
   blockhold: 'Towers defending the waterways and roads of Tidereach in Blockhold.',
   cubit: 'Numbered tiles spread across the three layers of Cubit.',
   eyeshot: 'The Angle challenge in Eyeshot, with a coral arm and a 64-degree target.',

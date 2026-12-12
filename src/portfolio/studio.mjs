@@ -75,12 +75,12 @@ const shelf = [
     fact: 'Up to 20 players / Babylon.js + Colyseus',
   },
   {
-    key: 'ember',
+    key: 'emberwilds',
     hook: 'One realm. The same world for everyone.',
-    role: 'Browser client, realm service, production deployment.',
+    role: 'Browser client, realm service and network protocol.',
     decision:
       'An authoritative server owns quests, loot and combat; the browser stays a responsive renderer.',
-    fact: '7 regions / Realms for up to 64 players',
+    fact: 'Five classes / 20 Hz simulation',
   },
   {
     key: 'murmuration',

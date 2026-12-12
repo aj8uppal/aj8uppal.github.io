@@ -35,34 +35,20 @@ const core: Project[] = [
     status: 'live',
     kind: 'Healthcare AI',
     image: null,
-    alt: 'Caller verification, routing and reliability at Notable Health.',
-    summary: 'Healthcare voice and conversations infrastructure for patient calls.',
-    role: 'I work on caller verification, call routing, transfers and monitoring for the voice and conversations platform.',
+    alt: 'Voice AI and workflow testing at Notable Health.',
+    summary:
+      'I build the systems that identify patients on the phone and route their calls. I also led the release of automated testing for the workflows behind those calls.',
+    role: 'Senior Software Engineer on the voice and conversations team since August 2022.',
     constraint:
-      'Notable serves 100+ enterprise customers. Our team’s voice and conversations platform handles around 250,000 patient calls a month across EHR, FHIR, carrier and customer call-center boundaries.',
+      'A patient calling a health system needs to reach the right person without repeating the same private information at every handoff.',
     decision:
-      'I wrote the inbound SIP integration specification, covering TLS, SRTP, caller ID, DTMF and DID routing. My work also includes patient lookup, SMS verification and configurable fallback routing.',
+      'I built caller verification against Epic and Oracle Health, a transfer system that preserves identity, and fallback routing for provider outages.',
     evidence:
-      'Inbound SIP currently accounts for $240k in ARR. Expansion opportunities I unlocked could take it above $1M. Caller verification is used across 5+ health systems.',
+      'Our team’s platform handles about 250,000 patient calls a month. The verification system runs across five or more health systems.',
     href: null,
-    stack:
-      'Python · TypeScript · Node.js · React · PostgreSQL · BigQuery · SIP · GCP · Kubernetes · Terraform',
-    question: 'Connecting health systems and phone networks.',
+    stack: 'TypeScript · Python · React · PostgreSQL · Temporal · Twilio · FHIR · GCP',
+    question: 'What happens when a patient calls?',
     frames: [],
-    details: [
-      [
-        'Incident practice',
-        'I lead voice incident debriefs and work on recovery measures, including customer-configurable fallback routing',
-      ],
-      [
-        'Flow testing',
-        'I lead AI-powered testing for the flow builder; flow success rates are above 90%',
-      ],
-      [
-        'Launch impact',
-        'Multilingual conversations, configurable transfers and builder configuration cut new-customer launch time from weeks to days',
-      ],
-    ],
   },
   {
     key: 'saltline',
@@ -115,105 +101,204 @@ const core: Project[] = [
     ],
   },
   {
-    key: 'ember',
-    name: 'Ember Wilds',
-    status: 'live',
-    kind: 'Voxel MMORPG',
-    image: 'ember-spread-fallowmere-dusk',
-    alt: 'Ember Wilds in Fallowmere at dusk: a level-30 character in a voxel landscape.',
-    summary: 'A multiplayer voxel RPG with seven regions, quests and combat.',
-    role: 'World design, the browser client and the realm service.',
+    key: 'emberwilds',
+    name: 'Emberwilds',
+    status: 'prototype',
+    kind: '3D bullet-hell MMORPG',
+    image: 'portfolio-emberwilds-combat',
+    alt: 'Three heroes weave through gold and violet spirals around a glowing Warden on a forest island.',
+    summary:
+      'A cooperative browser RPG with one life per hero. Each Warden fills the island with moving patterns of light. Your way through is the space between them.',
+    role: 'I built the Three.js client, the server simulation, the network protocol and the generative soundtrack.',
     constraint:
-      'Every player needs the same world state, including quests, loot and combat, while the browser remains a responsive renderer.',
+      'A player has to be able to trust the gap they see in a moving pattern, even when the server is several frames ahead.',
     decision:
-      'A separate realm service runs the simulation. Colyseus rooms send shared state over WebSocket to the three.js client.',
-    evidence: 'Live without install: seven regions and realms that hold up to 64 players.',
-    href: 'https://emberwilds-web.fly.dev',
-    stack: 'three.js · Colyseus · WebSocket · Fly.io',
-    question: 'Keeping a shared world in sync.',
-    proofFrames: [
-      {
-        image: 'ember-proof-two-players',
-        label: 'Two browsers, one realm',
-        alt: 'Two browsers connected to the same realm in Ember Wilds.',
-        note: 'The same Hearthvale state rendered in two browsers.',
-        proof: true,
-      },
-    ],
+      'The server sends a recipe for an entire burst. Both sides calculate each position from the same start time, angle and motion curve. The server checks the player’s path against the pattern they actually saw.',
+    evidence:
+      'One burst occupies 38 bytes in the binary protocol, whether it contains one point or 200. The client renders the whole field in one instanced draw call.',
+    href: null,
+    local: true,
+    stack: 'TypeScript · Three.js · WebGL 2 · Node.js · WebSocket · SQLite · PostgreSQL',
+    question: 'How much data does a spiral need?',
     frames: [
       {
-        image: 'ember-region-hearthvale',
-        label: 'Hearthvale',
-        alt: 'The Hearthvale in Ember Wilds: green voxel meadows split by a river, a level one character on the bank, quest panel at top left.',
-        note: 'The starting region, with a river, goblins and the first quests.',
+        image: 'portfolio-emberwilds-combat',
+        label: 'Aurelion, the Prism Tyrant',
+        alt: 'Three heroes dodge gold crescents and red diamonds circling a Warden.',
+        note: 'I generate the terrain and creatures in code. The renderer draws the entire spiral in one pass.',
       },
       {
-        image: 'ember-region-fallowmere',
-        label: 'Fallowmere',
-        alt: 'Fallowmere in Ember Wilds: a dusty orange plain of voxel trees at dusk, embers drifting, a level thirty character in the centre.',
-        note: 'Fallowmere at dusk, with direfangs near the player and an active quest log.',
-      },
-      {
-        image: 'ember-region-greenmarch',
-        label: 'Greenmarch',
-        alt: 'The Greenmarch in Ember Wilds: pale flats under a bleached sky with a white ruin and a chest, lore lines stacked at bottom left.',
-        note: 'Greenmarch, with pale terrain, a ruined colonnade and a chest.',
-      },
-      {
-        image: 'ember-region-fenmarch',
-        label: 'Fenmarch',
-        alt: 'The Fenmarch in Ember Wilds: a dark, near-monochrome marsh at night lit only by the character’s own glow.',
-        note: 'The darkest region. The only reliable light source in this frame is the character.',
-      },
-      {
-        image: 'ember-region-ashen-waste',
-        label: 'Ashen Waste',
-        alt: 'The Ashen Waste in Ember Wilds: a red-lit waste mid-combat, a white nova ring expanding from the character, damage number 684 above a creature.',
-        note: 'A nova attack in the Ashen Waste, with a 684 damage marker.',
-      },
-      {
-        image: 'ember-region-greywall-peaks',
-        label: 'Greywall Peaks',
-        alt: 'The Greywall Peaks in Ember Wilds: pale grey stone terraces under flat light, banners, and a cluster of glowing projectiles mid-flight.',
-        note: 'Greywall Peaks after combat, with banners, dropped items and projectiles still visible.',
-      },
-      {
-        image: 'ember-region-black-plateau',
-        label: 'Black Plateau',
-        alt: 'The Black Plateau in Ember Wilds: a dark red-violet plateau with the region title card centred and a lore line beneath it.',
-        note: 'The title card for Black Plateau, the seventh region.',
+        image: 'portfolio-emberwilds-realm',
+        label: 'Verdant Vale',
+        alt: 'A sunlit faceted low-poly forest clearing with pine trees, glowing flora, a dungeon portal and rotating bullet volleys in Emberwilds.',
+        note: 'The client rebuilds the 512 × 512 island from just two values, the map type and its seed.',
       },
     ],
     details: [
-      ['Realm', 'Web tier plus separate authoritative realm service'],
-      ['Progression', 'Fame, satchel and tiered gear across seven regions'],
-      ['World rule', 'Classes unlock through beast lore and study, not a skill tree'],
+      [
+        'Deterministic volleys',
+        'Closed-form trajectories (straight, wave, arc, boomerang) let both client and server evaluate every bullet from one 38-byte spawn message.',
+      ],
+      [
+        'Lag-compensated dodging',
+        'The server accounts for each player’s rendering delay when it checks their path. A gap that was open on screen should still count.',
+      ],
+      [
+        'Horizontal sharding',
+        'Each server hosts a set of worlds. A spatial grid limits the updates a player receives to activity within about 21 tiles.',
+      ],
+    ],
+  },
+  {
+    key: 'seventide',
+    name: 'Seventide',
+    status: 'live',
+    kind: '3D island strategy',
+    image: 'preview-seventide-island',
+    alt: 'A hexagonal 3D island in a turquoise sea: fields, forests, pastures, clay pits and quarries with numbered tokens, hamlets, roads and wooden docks in Seventide.',
+    summary:
+      'Settle a hex island and trade your way to ten points. Play against a friend on the same screen, invite someone online or try one of four computer opponents.',
+    role: 'I wrote the rules, built the island in PlayCanvas and connected web and iOS players to the same rooms.',
+    constraint:
+      'Everyone at the table needs to agree on who owns a road. Only you should know what’s in your hand.',
+    decision:
+      'One TypeScript rules engine runs both offline and on the room server. In an online match, the server checks each move and sends every seat its own view of the board.',
+    evidence:
+      'The board has 19 land tiles and nine harbors. I generate the hills, settlements, roads and even the dice in code, so the browser never has to download a 3D model.',
+    href: 'https://7tide.app/',
+    stack: 'TypeScript · PlayCanvas · Preact · Node.js · SQLite · Capacitor · Fly.io',
+    question: 'How do you share a board and keep a hand private?',
+    frames: [
+      {
+        image: 'preview-seventide-island',
+        label: 'The island board',
+        alt: 'The full hexagonal 3D island in Seventide surrounded by turquoise sea, harbors and coastal hamlets.',
+        note: 'Every hex, road, settlement and dock is built procedurally in PlayCanvas.',
+      },
+      {
+        image: 'preview-seventide',
+        label: 'Seventide Globe edition',
+        alt: 'A spherical hex planet of 162 tiles (150 hexagons, 12 pentagons) surrounded by sea and sailboats.',
+        note: 'The offline edition uses 12 pentagons to close the gaps between 150 hexagons.',
+      },
+    ],
+    details: [
+      [
+        'Rules & bots',
+        'Choose Gentle, Steady, Shrewd or Expert. An optional variant adds buildable harbors and secret ambitions.',
+      ],
+      [
+        'Online & iOS',
+        'A five-letter code lets players in a browser and the iOS TestFlight build join the same room.',
+      ],
+      [
+        'Globe edition',
+        'In the offline edition the map wraps into a 162-tile sphere. A service worker caches the game for return visits.',
+      ],
+    ],
+  },
+  {
+    key: 'merovia',
+    name: 'Merovia',
+    status: 'live',
+    kind: '3D action roguelike',
+    image: 'preview-emberdeep',
+    alt: 'The Ember Knight approaches two glowing circles in a torchlit stone chamber.',
+    summary:
+      'Fight through seven floors to reach the Cinder King. Lose a run and the enemy who beat you can come back as your rival.',
+    role: 'I built the dungeon generator, the renderer and combat controls, and the system that remembers your rivals.',
+    constraint:
+      'Most of the dungeon changes with every descent. I wanted a bad run to leave you with a reason to come back.',
+    decision:
+      'I save the history of your encounters in the browser. The Nemesis system reads that history when you start again, so an old rival can turn up in a new layout.',
+    evidence:
+      'Daily Rites use the UTC date as a shared seed. Two players can tackle the same challenge without connecting to a server, while each keeps a separate history.',
+    href: '/merovia/',
+    stack: 'Three.js · JavaScript · Vite · Web Audio · Gamepad & Touch',
+    question: 'What survives a failed run?',
+    frames: [
+      {
+        image: 'preview-emberdeep',
+        label: 'Into the depths',
+        alt: 'Glowing circles around the Ember Knight in a torchlit chamber in Merovia.',
+        note: 'Light on the floor marks the next wave of enemies. Watch the edge of the room as the portal opens.',
+      },
+    ],
+    details: [
+      [
+        'Choices on the way down',
+        'Combine 43 boons and 32 relics across five biomes before taking on the endless Abyss.',
+      ],
+      ['Controls', 'Play with a keyboard and mouse, a gamepad or two on-screen sticks on a phone.'],
+    ],
+  },
+  {
+    key: 'wickward',
+    name: 'Wickward',
+    status: 'live',
+    kind: '8-bit pixel-art MMO',
+    image: 'preview-lantern-roads',
+    alt: 'A lantern keeper on a cobbled street beside a canal bridge in Wickward.',
+    summary:
+      'Carry a lantern through the rain in a canal town. In the first chapter, The Lantern Roads, you’ll cross the district to relight five lanterns.',
+    role: 'I built the isometric client, the game server and the tools for placing pixel art. I also scripted the quests.',
+    constraint:
+      'In co-op, the server decides where you can walk and which lanterns are lit. I wanted someone visiting this static site to be able to play alone without a second machine running the world.',
+    decision:
+      'For the solo edition I moved the server simulation into a Web Worker. Movement, combat and conversations use the same rules as the online game.',
+    evidence:
+      'The game advances 60 times a second in both editions. The first chapter includes 37 enemies, three of them bosses.',
+    href: '/lantern-roads/',
+    stack: 'TypeScript · Phaser 4 · Node.js · WebSocket · Web Worker',
+    question: 'Where does the server go when you play alone?',
+    frames: [
+      {
+        image: 'preview-lantern-roads',
+        label: 'Rain in the canal ward',
+        alt: 'Rain falls on the bridge between the canal houses in Wickward.',
+        note: 'The rain falls on a separate layer so it can move smoothly across the pixel grid.',
+      },
+    ],
+    details: [
+      [
+        'Simulation',
+        'In co-op the browser exchanges messages with a Node server over WebSocket. In solo play those messages stay in the tab.',
+      ],
+      [
+        'Chapter 1',
+        'Start at the Lantern Inn. Speak to Mara at the counter before heading out into the rain.',
+      ],
+      [
+        'Playability',
+        'Press M for the map or H for the keeper guide. You can remap the controls or use a gamepad.',
+      ],
     ],
   },
   {
     key: 'murmuration',
-    name: 'murmuration',
+    name: 'Murmuration',
     status: 'live',
     kind: 'Audio / WebGPU',
     image: 'murmuration-lead-ribbon',
     alt: 'murmuration in ribbon style: a dense violet and white form of drawn-out particle streaks against black, filling most of the frame.',
-    summary: 'A music visualizer that maps pitch, rhythm and stereo movement to particles.',
-    role: 'The audio analysis, WebGPU compute renderer and interaction model.',
+    summary:
+      'Watch a song take shape. Pitch, rhythm and the way sound moves between speakers all steer the particles.',
+    role: 'I wrote the audio analysis, the WebGPU renderer and the controls for switching between visual styles.',
     constraint:
-      'The particle field responds to several features of a track: pitch, tempo, transients, stereo position and quiet passages.',
+      'A sustained chord and a snare hit can be equally loud. I wanted each to make a different mark on the screen.',
     decision:
-      'Chroma, spectral flux, per-band attack and center-versus-sides analysis produce separate signals. A compute shader uses them to move and stretch the particles.',
+      'I measure the balance of notes, how quickly the spectrum changes and which sounds sit in the center of the stereo field. A compute shader uses those signals to move and stretch each particle.',
     evidence:
-      'Live in a browser. A recorded run at 1800 × 3043 measured 620k particles in 8.07ms of GPU time; 1.2M in 11.85ms. Hardware was not recorded.',
+      'In a recorded run at 1800 × 3043, GPU time rose from 8.07 ms for 620,000 particles to 11.85 ms for 1.2 million. The GPU model wasn’t recorded.',
     href: 'https://aj8uppal.github.io/murmuration/',
     stack: 'WebGPU · compute shaders · Canvas · audio analysis',
-    question: 'Audio analysis and particles.',
+    question: 'What does a snare hit look like?',
     proofFrames: [
       {
         image: 'murmuration-proof-interface',
         label: 'The live interface',
         alt: 'The full murmuration window: a sparse violet and white constellation of particles on black, and along the bottom a bar reading Pink Floyd - Shine On You Crazy Dia..., 4:21 of 13:35, a waveform, then PARTICLE, CONSTELLATION, SENS 1.6X, FULL, 106 FPS and the key hints beside them.',
-        note: 'The interface shows playback, style, sensitivity, quality and frame rate. B changes the render mode; V changes the style.',
+        note: 'Press B to change the render mode or V to change the visual style.',
         proof: true,
       },
     ],
@@ -445,28 +530,30 @@ const core: Project[] = [
     kind: 'Game / daily tests',
     image: 'portfolio-eyeshot-feature',
     alt: 'A close view of Eyeshot’s Angle practice: a 117° target and coral and dark arms on graph paper.',
-    summary: 'Five daily visual tests, including midpoints, angles and circles.',
-    role: 'The interaction design, scoring loop and server-rescored leaderboard.',
+    summary:
+      'Find a midpoint, make an angle, draw a circle. Each day everyone gets the same five visual challenges and one shot at a score.',
+    role: 'I designed the interactions and built the scoring system and daily leaderboard.',
     constraint:
-      'Everyone receives the same daily challenges, with the same scoring rules on the server and in the browser.',
+      'Players expect instant feedback. A shared leaderboard also needs a score the server can verify.',
     decision:
-      'A daily seed generates the challenges. The server recomputes scores from raw input using the same rules as the browser.',
-    evidence: 'Live at eyeshot.app with a new set at midnight.',
+      'A daily seed gives everyone the same problems. The browser scores your answer right away and sends the raw input to the server, which runs the same calculation before recording your score.',
+    evidence:
+      'Everyone gets the same five challenges at midnight. Practice uses the same controls and keeps your attempts off the leaderboard.',
     href: 'https://eyeshot.app/',
     stack: 'Fastify · SQLite · Canvas · Fly.io',
-    question: 'Daily challenges and shared scoring.',
+    question: 'Can you trust a score from the browser?',
     frames: [
       {
         image: 'portfolio-eyeshot-feature',
         label: 'A test of your eye',
         alt: 'The live Angle practice prompt and graph, with a 117° target.',
-        note: 'A detail from a real practice shot. The pointer controls the coral arm; the complete interface is shown below.',
+        note: 'Drag the coral arm until you think the angle matches the target.',
       },
       {
         image: 'portfolio-eyeshot-practice',
         label: 'The complete practice shot',
         alt: 'Eyeshot’s full practice interface: header, five tests, Angle prompt, graph, timer and Lock in button.',
-        note: 'Captured at eyeshot.app on September 5, 2026, using the actual Practice flow. No leaderboard score was submitted.',
+        note: 'A practice round at eyeshot.app. Only the daily round counts toward the leaderboard.',
       },
     ],
     details: [],
@@ -481,7 +568,7 @@ export const projects: Project[] = [
       name: app.name,
       status: 'live',
       kind: app.kind,
-      image: 'built-' + app.key,
+      image: app.key === 'vaelen' ? 'portfolio-vaelen-dawn' : 'built-' + app.key,
       alt: app.alt,
       summary: app.what,
       role: app.story?.role ?? 'Product, interaction and implementation.',
@@ -508,24 +595,16 @@ export const particleMeasurement = {
 // Homepage space is deliberate. An app can join the collection without taking
 // a lead slot from a project with stronger evidence and photography.
 export const homeProjectKeys = [
-  'saltline',
+  'vaelen',
   'murmuration',
-  'ember',
-  'blockhold',
-  'cubit',
   'eyeshot',
-  'boundary',
-  'voidreach',
-  'bring-something-home',
-  'voidborne',
+  'seventide',
+  'merovia',
+  'emberwilds',
+  'deepvein',
+  'wickward',
 ];
-export const secondaryProjectKeys = [
-  'beatlayer',
-  'ai-wrapped',
-  'roomtone',
-  'slipstream',
-  'paydirt',
-];
+export const secondaryProjectKeys = ['saltline', 'blockhold', 'cubit', 'beatlayer', 'slipstream'];
 export const collection: (Built & { image: string; caseKey: string })[] = projects
   .filter((p) => p.key !== 'notable')
   .sort((a, b) => {
@@ -541,9 +620,9 @@ export const collection: (Built & { image: string; caseKey: string })[] = projec
       kind: p.kind,
       categories:
         app?.categories ?? (p.key === 'murmuration' ? ['sound', 'systems'] : ['games', 'systems']),
-      reach: app?.reach ?? (p.status === 'wip' ? 'read' : 'open'),
+      reach: app?.reach ?? (p.status === 'wip' || p.local ? 'read' : 'open'),
       reachLabel: p.local
-        ? 'Playable prototype'
+        ? 'Prototype'
         : (app?.reachLabel ?? (p.status === 'wip' ? 'In progress' : 'Live')),
       href: p.href || '/portfolio/work/' + p.key + '/',
       cta: p.local

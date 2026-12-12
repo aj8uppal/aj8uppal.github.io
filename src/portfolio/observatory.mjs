@@ -12,7 +12,7 @@ import {
   homeProjectKeys,
 } from './shared.mjs';
 
-const scenes = ['murmuration', 'saltline', 'ember'].map(project);
+const scenes = ['murmuration', 'vaelen', 'emberwilds'].map(project);
 const currentRole = roles.find((role) => role.now);
 // Eyeshot already has its own frame in this direction’s discovery gallery.
 const selected = homeProjectKeys.filter((key) => key !== 'eyeshot');

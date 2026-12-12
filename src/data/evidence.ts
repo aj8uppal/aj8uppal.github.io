@@ -72,12 +72,6 @@ const MAP: Record<string, Source[]> = {
      capped at twenty is a setting. */
   'saltline.proof': [{ cls: 'probe', probe: 'saltline' }, { cls: 'config' }],
 
-  'ember.proof': [{ cls: 'probe', probe: 'ember' }, { cls: 'config' }],
-  /* The screenshot proves two people in one world. Sixty-four is what the
-     realm server is configured for, which is a different claim about a number
-     nobody on this page has watched. */
-  'ember.two': [{ cls: 'capture', shot: 'ember-proof-two-players' }, { cls: 'config' }],
-
   /* No capture behind it. One machine, one session, one person reading the
      number off their own screen - worth saying, and not a benchmark. */
   'hidamari.proof': [{ cls: 'measurement' }],
@@ -106,9 +100,7 @@ const MAP: Record<string, Source[]> = {
   'cubit.proof': [{ cls: 'measurement' }, { cls: 'config' }],
 
   'notable.scale': [{ cls: 'resume', said: '2026' }],
-  /* True, and nothing public says so. A résumé that does not carry a claim is
-     not evidence against it, but it is not evidence for it either. */
-  'notable.lead': [{ cls: 'pending' }],
+  'notable.lead': [{ cls: 'git', said: '2026' }],
 
   'umass.reach': [{ cls: 'resume', said: '2026' }],
 

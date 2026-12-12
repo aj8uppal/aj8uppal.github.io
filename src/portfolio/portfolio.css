@@ -14,10 +14,11 @@
   border-bottom: 1px solid var(--ref-line);
 }
 .portfolio-brand {
-  font:
-    32px/1.1 Georgia,
-    serif;
-  letter-spacing: -0.045em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 620 21px/1.05 var(--ref-sans);
+  letter-spacing: -0.02em;
 }
 .portfolio-brand span {
   color: var(--ref-accent);
@@ -128,13 +129,13 @@
   font-size: 24px;
 }
 .ref-worldbuilder {
-  --ref-ink: #edf0e6;
-  --ref-muted: #b1c5c1;
-  --ref-paper: #0d1e25;
-  --ref-line: #455d62;
-  --ref-accent: #bad7c5;
-  --ref-card: #132a32;
-  --ref-soft: #203b43;
+  --ref-ink: #fff8ef;
+  --ref-muted: #b4b6c8;
+  --ref-paper: #090d20;
+  --ref-line: #303247;
+  --ref-accent: #ffbb8d;
+  --ref-card: #13172e;
+  --ref-soft: #252943;
   color: var(--ref-ink);
   background: var(--ref-paper);
 }

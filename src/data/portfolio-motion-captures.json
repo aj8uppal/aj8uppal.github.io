@@ -199,21 +199,6 @@
       "audio": false
     },
     {
-      "key": "ember",
-      "raw": "ember.webm",
-      "rawSha256": "847bea97c666a8baddde7c1a3c7bffb92ce11d279313d69e811eec3e40505cfb",
-      "video": "/media/previews/ember.mp4",
-      "bytes": 2264148,
-      "poster": "preview-ember.webp",
-      "posterFrom": "First decoded frame of the final MP4",
-      "width": 1280,
-      "height": 720,
-      "fps": 60,
-      "frames": 600,
-      "seconds": 10,
-      "audio": false
-    },
-    {
       "key": "blockhold",
       "raw": "blockhold.webm",
       "rawSha256": "00bef78611eb72e38ff5d2e465983f45b2dabccb9f14c058dbd346ed7ffcd68f",

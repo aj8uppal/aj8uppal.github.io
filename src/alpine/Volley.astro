@@ -1,0 +1,162 @@
+<section class="volley" id="volley" hidden>
+  <div>
+    <h2>One message, many paths</h2>
+    <p>
+      Drag the clock to see the client reconstruct a burst at any instant. Change the number of
+      points and the message stays at 38 bytes.
+    </p>
+    <label
+      >Pattern
+      <select><option>Arc</option><option>Wave</option><option>Boomerang</option></select>
+    </label>
+    <label>Points <output>96</output><input type="range" min="1" max="200" value="96" /></label>
+    <label
+      >Time <output>1.25 s</output><input
+        type="range"
+        min="0"
+        max="2.5"
+        value="1.25"
+        step=".01"
+      /></label
+    >
+  </div>
+  <canvas
+    width="900"
+    height="900"
+    aria-label="A burst of light drawn from the selected motion curve, count and time."></canvas>
+</section>
+<script>
+  // Adapted from rotmg-3d/src/shared/projectile.ts (projPos, volleyAngle).
+  // Split the volley into eight colour bands to make the motion legible.
+  const demo = document.querySelector<HTMLElement>('.volley');
+  if (demo) {
+    const canvas = demo.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      demo.hidden = false;
+      const action = document.querySelector<HTMLAnchorElement>(
+        '.pc-button[data-launch="emberwilds"]',
+      );
+      if (action && action.protocol === 'mailto:') {
+        action.href = '#volley';
+        action.textContent = 'Try the pattern ↓';
+      }
+      const pattern = demo.querySelector('select')!;
+      const inputs = demo.querySelectorAll('input');
+      const outputs = demo.querySelectorAll('output');
+      const draw = () => {
+        const n = inputs[0]!.valueAsNumber,
+          time = inputs[1]!.valueAsNumber;
+        outputs[0]!.value = String(n);
+        outputs[1]!.value = time.toFixed(2) + ' s';
+        ctx.clearRect(0, 0, 900, 900);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#ffffff20';
+        ctx.shadowBlur = 0;
+        for (let r = 100; r <= 400; r += 100) {
+          ctx.beginPath();
+          ctx.arc(450, 450, r, 0, 2 * Math.PI);
+          ctx.stroke();
+        }
+        for (let i = 0; i < n; i++) {
+          const angle = ((i - (n - 1) / 2) * 2 * Math.PI) / n;
+          const band = i % 8;
+          const speed = 175 - 10 * band;
+          const turn = 1.13 - 0.12 * band;
+          const color = [
+            '#ff936d',
+            '#ffcd87',
+            '#ffdf98',
+            '#fffac4',
+            '#99ccff',
+            '#b0a5ff',
+            '#ed94db',
+            '#fe7191',
+          ][band]!;
+          ctx.fillStyle = ctx.shadowColor = color;
+          for (let j = 18; j >= 0; j--) {
+            const t = Math.max(0, time - j * 0.018);
+            const dist =
+              pattern.value === 'Boomerang' ? speed * (2.9 * t - 1.16 * t * t) : speed * t;
+            const lat =
+              pattern.value === 'Wave'
+                ? 37 * Math.sin(t * Math.PI * 2 + band * 0.48) * Math.min(1, t * 3)
+                : 0;
+            const x =
+              pattern.value === 'Arc'
+                ? (speed / turn) * (Math.sin(angle + turn * t) - Math.sin(angle))
+                : Math.cos(angle) * dist - Math.sin(angle) * lat;
+            const y =
+              pattern.value === 'Arc'
+                ? (speed / turn) * (Math.cos(angle) - Math.cos(angle + turn * t))
+                : Math.sin(angle) * dist + Math.cos(angle) * lat;
+            ctx.globalAlpha = j === 0 ? 1 : (1 - j / 18) * 0.27;
+            ctx.shadowBlur = j === 0 ? 15 : 0;
+            ctx.beginPath();
+            ctx.arc(450 + x, 450 + y, j === 0 ? 5 : 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      };
+      demo.addEventListener('input', draw);
+      draw();
+    }
+  }
+</script>
+<style>
+  .volley {
+    border-block: 1px solid var(--ref-line);
+    padding: 36px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5vw;
+  }
+  .volley h2 {
+    font-size: clamp(40px, 4vw, 72px);
+  }
+  .volley p {
+    margin: 20px 0 28px;
+    color: var(--ref-muted);
+    max-width: 44ch;
+  }
+  .volley canvas {
+    display: block;
+    width: 100%;
+    background: radial-gradient(circle, #26204a, #090d20 72%);
+  }
+  .volley label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    max-width: 420px;
+    margin-top: 14px;
+  }
+  .volley select {
+    font: inherit;
+    padding: 8px 16px;
+    border-radius: 28px;
+    border: 1px solid var(--ref-line);
+    background: var(--ref-card);
+    color: inherit;
+  }
+  .volley input {
+    width: 100%;
+    accent-color: var(--ref-accent);
+    margin: 0;
+    height: 30px;
+  }
+  .volley output {
+    color: var(--ref-accent);
+    font: 14px var(--ref-mono);
+  }
+  @media (max-width: 720px) {
+    .volley {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

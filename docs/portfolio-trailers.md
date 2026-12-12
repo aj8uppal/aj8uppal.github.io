@@ -1,6 +1,6 @@
 # Trailers on project pages
 
-The ten featured films appear above the screenshots on their
+The nine featured films appear above the screenshots on their
 `/portfolio/work/<key>/` pages. Screenshots remain in a native disclosure with
 the existing gallery and lightbox. Other project pages keep their original layout.
 
@@ -17,7 +17,8 @@ stays next to the player and is also embedded in the downloaded MP4.
 posters, text tracks and artist credits. It records both master and export hashes.
 The source is the reviewed v4 `final-manifest.json` in the external
 `../data/portfolio-trailers/2026-09-07/cinematic-v4` archive. The full 4K masters
-and the earlier trailer-review page remain unchanged there.
+and the earlier trailer-review page remain unchanged there. The export script
+excludes the retired `ember` film from this archive.
 
 Run `npm run portfolio:trailers:prepare` to reproduce the web files. Set `FFMPEG`
 and `PORTFOLIO_TRAILER_ARCHIVE` to override local paths. It requires FFmpeg with
@@ -30,7 +31,7 @@ CRF is 18 except for Murmuration's unusually dense particle field, which uses 24
 No export may exceed 95 MiB. Source masters stay out of `public/`; the reproducible
 web derivatives live at `/media/trailers/v4/`.
 
-The set is about 305 MiB. Keeping the files below the individual Git limit and
+The set is about 271 MiB. Keeping the files below the individual Git limit and
 the built site below the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 allows the existing deployment workflow to publish them without an external
 video account. H.264/AAC provides [broad browser support](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs).
@@ -39,7 +40,7 @@ video account. H.264/AAC provides [broad browser support](https://developer.mozi
 
 Build with `npm run build`, run Astro preview bound to `127.0.0.1`, and run
 `npm run verify -- <preview-url>`. The gate includes
-`scripts/portfolio-trailer-checks.mjs`: ten correct films, no eager video
+`scripts/portfolio-trailer-checks.mjs`: nine correct films, no eager video
 requests, keyboard/touch playback with sound, native controls and focus, seeking,
 replay, captions, credits, downloads/ranges, phone layouts, reduced motion,
 network failure/retry and no-JavaScript playback. The gallery checks now open

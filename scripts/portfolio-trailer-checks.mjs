@@ -28,8 +28,8 @@ async function seek(video, time) {
 
 export async function verifyTrailers(browser, base, note, out) {
   note(
-    trailers.length === 10 && new Set(trailers.map((film) => film.key)).size === 10,
-    'trailers: ten distinct game films',
+    trailers.length === 9 && new Set(trailers.map((film) => film.key)).size === 9,
+    'trailers: nine distinct game films (old Ember Wilds removed)',
   );
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];

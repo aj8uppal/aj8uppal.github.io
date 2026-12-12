@@ -38,27 +38,12 @@ const leadProjects = [
     ],
   },
   {
-    key: 'ember',
-    title: 'A world we can agree on.',
-    intro:
-      'I designed, built and deployed a voxel MMORPG: the browser client, the authoritative realm service and the boundary between them.',
-    decision:
-      'The server owns simulation. Colyseus rooms carry the same quests, loot and combat state to every browser; the client draws the world.',
-    result: 'Seven regions. Up to 64 players per realm.',
-    images: [
-      {
-        image: 'ember-spread-fallowmere-dusk',
-        label: 'The world',
-        alt: project('ember').alt,
-        note: 'Fallowmere at dusk. A place made from voxels.',
-      },
-      {
-        image: 'ember-proof-two-players',
-        label: 'The shared state',
-        alt: 'Two browser windows connected to the same Ember Wilds realm.',
-        note: 'Two browsers, connected to the same running realm.',
-      },
-    ],
+    key: 'emberwilds',
+    title: 'One message, a whole spiral.',
+    intro: project('emberwilds').summary,
+    decision: project('emberwilds').decision,
+    result: project('emberwilds').evidence,
+    images: project('emberwilds').frames,
   },
 ];
 

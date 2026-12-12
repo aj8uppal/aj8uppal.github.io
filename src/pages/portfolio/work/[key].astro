@@ -4,10 +4,14 @@ import Portfolio from '../../../layouts/Portfolio.astro';
 import ProjectGallery from '../../../components/ProjectGallery.astro';
 import ProjectTrailer from '../../../components/ProjectTrailer.astro';
 import trailers from '../../../data/portfolio-trailers.json';
-import { projects, type Project } from '../../../data/portfolio';
+import Volley from '../../../alpine/Volley.astro';
+import { lakeClips } from '../../../data/lake-clips';
+import { projects, homeProjectKeys, type Project } from '../../../data/portfolio';
+import { notableProfile, notableSystems, notableSupporting } from '../../../data/notable';
 import { asset } from '../../../lib/images';
 import { contact } from '../../../data/content';
 import '../../../portfolio/case.css';
+import '../../../alpine/passage.css';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { key: project.key }, props: { project } }));
@@ -16,25 +20,28 @@ interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
-const related = projects
-  .filter((item) => item.key !== p.key && item.key !== 'notable' && item.image)
-  .sort((a, b) => Number(b.kind === p.kind) - Number(a.kind === p.kind))
-  .slice(0, 3);
+const start = homeProjectKeys.indexOf(p.key) + 1;
+const nextKeys = homeProjectKeys.slice(start).concat(homeProjectKeys.slice(0, start));
+const related = nextKeys.slice(0, 3).map((key) => projects.find((item) => item.key === key)!);
 const short = p.constraint === p.summary;
+const preview = lakeClips[p.key];
 const hasTrailer = trailers.some((trailer) => trailer.key === p.key);
 ---
 
 <Portfolio title={`${p.name} · AJ Uppal`} description={p.summary} navigation>
-  <main id="main" class="pc-shell" data-project={p.key}>
-    <a class="pc-back" href="/#projects" data-portfolio-back>← Back to selected work</a>
+  <main
+    id="main"
+    class="pc-shell"
+    data-project={p.key}
+    style={preview ? `--project-frame: frame-${p.key}` : undefined}
+  >
+    <a class="pc-back" href={p.key === 'notable' ? '/#work' : '/#projects'} data-portfolio-back
+      >← {p.key === 'notable' ? 'Experience' : 'Selected projects'}</a
+    >
     <header class="pc-head">
       <div>
         <p class="ref-eyebrow">
-          {
-            p.key === 'notable'
-              ? 'Professional work / Notable Health'
-              : `Personal project / ${p.kind}`
-          }
+          {p.key === 'notable' ? 'Healthcare AI' : `Personal project / ${p.kind}`}
         </p><h1>{p.name}<span>.</span></h1>
       </div>
       <div class="pc-intro">
@@ -43,6 +50,7 @@ const hasTrailer = trailers.some((trailer) => trailer.key === p.key);
             (p.href || p.local) && (
               <a
                 class="pc-button"
+                data-launch={p.key}
                 href={p.href || `mailto:${contact.email}?subject=${encodeURIComponent(p.name)}`}
                 target={p.href?.startsWith('http') ? '_blank' : undefined}
                 rel={p.href?.startsWith('http') ? 'noopener' : undefined}
@@ -59,12 +67,16 @@ const hasTrailer = trailers.some((trailer) => trailer.key === p.key);
           <span class="pc-status"
             >{
               p.local
-                ? 'Playable prototype · available for a walkthrough'
+                ? 'Prototype'
                 : p.status === 'wip'
                   ? 'Work in progress'
                   : p.key === 'notable'
-                    ? 'August 2022–present'
-                    : 'Live in a browser'
+                    ? 'Senior Software Engineer · August 2022–present'
+                    : p.key === 'vaelen'
+                      ? 'Desktop playtest'
+                      : p.key === 'wickward'
+                        ? 'Solo edition'
+                        : 'Live in a browser'
             }</span
           >
         </div>
@@ -72,130 +84,208 @@ const hasTrailer = trailers.some((trailer) => trailer.key === p.key);
     </header>
 
     {
-      hasTrailer ? (
+      preview || hasTrailer ? (
         <>
-          <ProjectTrailer projectKey={p.key} />
+          {hasTrailer ? (
+            <ProjectTrailer projectKey={p.key} />
+          ) : (
+            preview && (
+              <video
+                class="pc-demo"
+                muted
+                playsinline
+                controls
+                loop
+                preload="none"
+                poster={asset('preview-' + preview.clip).src}
+                src={'/media/previews/' + preview.clip + '.mp4'}
+                aria-label={p.name + ' preview. ' + preview.alt}
+              />
+            )
+          )}
+          {preview && (
+            <p class="pc-footage">
+              {p.key === 'emberwilds' && <>Staged in the game’s Three.js renderer. </>}
+              <a href={'/media/previews/' + preview.clip + '.mp4'} target="_blank" rel="noopener">
+                {hasTrailer ? 'Watch the short preview' : 'Open the clip'} · 1080p / 60 fps ↗
+              </a>
+            </p>
+          )}
           <details class="pc-screenshots" data-trailer-screenshots>
             <summary>
               Screenshots <span aria-hidden="true">+</span>
             </summary>
             <ProjectGallery project={p} />
           </details>
+          {p.key === 'emberwilds' && <Volley />}
         </>
       ) : p.image ? (
         <ProjectGallery project={p} />
       ) : (
-        <section class="pc-system" aria-label="Professional scope and impact">
-          <div class="pc-system-stat">
-            <>
-              <strong>~250,000</strong>
-              <p>patient calls a month on our team’s voice and conversations platform</p>
-            </>
+        <section class="pc-notable-dossier" aria-label="Engineering at Notable Health">
+          <dl class="pc-notable-stats">
+            {notableProfile.stats.map((s) => (
+              <div>
+                <dt>{s.value}</dt>
+                <dd>{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="pc-notable-systems">
+            {notableSystems.map((sys) => (
+              <article class="pc-sys-card">
+                <header class="pc-sys-head">
+                  <div>
+                    <p class="ref-eyebrow">
+                      {sys.index} / {sys.shortTitle} · {sys.status}
+                    </p>
+                    <h2>{sys.title}</h2>
+                  </div>
+                </header>
+                <p class="pc-sys-summary">{sys.summary}</p>
+                <ol class="pc-sys-flow">
+                  {sys.nodes.map((node, idx) => (
+                    <li>
+                      <span class="pc-sys-step">0{idx + 1}</span>
+                      <strong>{node.label}</strong>
+
+                      <p>{node.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p class="pc-sys-summary">{sys.conclusion}</p>
+                <p class="pc-sys-stack">{sys.stack}</p>
+              </article>
+            ))}
           </div>
-          <div class="pc-system-flow">
-            <>
-              <span>
-                Patient identity<small>Patient lookup & SMS codes</small>
-              </span>
-              <b aria-hidden="true">→</b>
-              <span>
-                Conversation routing<small>EHRs, carriers & call centers</small>
-              </span>
-              <b aria-hidden="true">→</b>
-              <span>
-                Reliability<small>Monitoring & fallback routing</small>
-              </span>
-            </>
+
+          <div class="pc-notable-support">
+            <p class="ref-eyebrow">More of my work at Notable</p>
+            <div class="pc-support-grid">
+              {notableSupporting.map((item) => (
+                <article>
+                  <span>{item.badge}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <p class="pc-support-detail">{item.detail}</p>
+                </article>
+              ))}
+            </div>
           </div>
-          <p>Parts of the platform I work on at Notable Health.</p>
+
+          <p class="pc-sys-summary">
+            I joined Notable in 2022 writing bots that entered data into health records through
+            remote desktops. I went on to migrate the fleet to Kubernetes and build integrations for
+            Flow Builder. Today I lead patient identity, telephony and reliability for voice AI.
+          </p>
         </section>
       )
     }
 
-    <div class="pc-ownership">
-      <div><p class="ref-eyebrow">My work</p><p>{p.role}</p></div><div>
-        <p class="ref-eyebrow">Working with</p><p>{p.stack}</p>
-      </div>
-    </div>
-    <section class="pc-engineering" aria-labelledby="pc-question">
-      <div>
-        <p class="ref-eyebrow">Inside the build</p><h2 id="pc-question">
-          {short ? 'How it works.' : p.question}
-        </h2>
-      </div>
-      <div class="pc-decisions">
-        {
-          !short && (
+    {
+      p.key !== 'notable' && (
+        <>
+          <div class="pc-ownership">
+            <>
+              <div>
+                <>
+                  <p class="ref-eyebrow">My work</p>
+                  <p>{p.role}</p>
+                </>
+              </div>
+              <div>
+                <>
+                  <p class="ref-eyebrow">Technology</p>
+                  <p>{p.stack}</p>
+                </>
+              </div>
+            </>
+          </div>
+          <section class="pc-engineering" aria-labelledby="pc-question">
             <div>
               <>
-                <h3>Context</h3>
-                <p>{p.constraint}</p>
+                <p class="ref-eyebrow">Engineering</p>
+                <h2 id="pc-question">{short ? 'How it works.' : p.question}</h2>
               </>
             </div>
-          )
-        }
-        <div><h3>How it works</h3><p>{p.decision}</p></div>
-        <div class="pc-evidence">
-          <h3>{short ? 'In this photograph' : 'In the work'}</h3><p>{p.evidence}</p>
-        </div>
-      </div>
-    </section>
-
-    {
-      p.details && p.details.length > 0 && (
-        <dl class="pc-details">
-          {p.details.map(([label, value]) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
+            <div class="pc-decisions">
+              {!short && (
+                <div>
+                  <>
+                    <h3>The challenge</h3>
+                    <p>{p.constraint}</p>
+                  </>
+                </div>
+              )}
+              <div>
+                <>
+                  <h3>How it works</h3>
+                  <p>{p.decision}</p>
+                </>
+              </div>
+              <div class="pc-evidence">
+                <>
+                  <h3>{short ? 'In the screenshot' : 'In practice'}</h3>
+                  <p>{p.evidence}</p>
+                </>
+              </div>
             </div>
-          ))}
-        </dl>
-      )
-    }
+          </section>
 
-    {
-      p.proofFrames && p.proofFrames.length > 0 && (
-        <details class="pc-proof">
-          <>
-            <summary>
-              More detail{' '}
-              <>
-                <span>Controls and additional screenshots</span>
-                <b aria-hidden="true">+</b>
-              </>
-            </summary>
-            <div>
-              {p.proofFrames.map((f) => (
-                <figure>
-                  <a
-                    href={asset(f.image).src}
-                    data-photo
-                    data-caption={f.note}
-                    aria-label={`Enlarge ${f.label}`}
-                  >
-                    <Picture
-                      src={asset(f.image)}
-                      alt={f.alt}
-                      widths={[640, 1200, 1800]}
-                      sizes="90vw"
-                      formats={['avif']}
-                      fallbackFormat="webp"
-                      loading="lazy"
-                    />
-                  </a>
-                  <figcaption>
-                    <strong>{f.label}</strong>
-                    <p>{f.note}</p>
-                  </figcaption>
-                </figure>
+          {p.details && p.details.length > 0 && (
+            <dl class="pc-details">
+              {p.details.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
               ))}
-            </div>
-          </>
-        </details>
+            </dl>
+          )}
+
+          {p.proofFrames && p.proofFrames.length > 0 && (
+            <details class="pc-proof">
+              <>
+                <summary>
+                  More detail{' '}
+                  <>
+                    <span>Controls and additional screenshots</span>
+                    <b aria-hidden="true">+</b>
+                  </>
+                </summary>
+                <div>
+                  {p.proofFrames.map((f) => (
+                    <figure>
+                      <a
+                        href={asset(f.image).src}
+                        data-photo
+                        data-caption={f.note}
+                        aria-label={`Enlarge ${f.label}`}
+                      >
+                        <Picture
+                          src={asset(f.image)}
+                          alt={f.alt}
+                          widths={[640, 1200, 1800]}
+                          sizes="90vw"
+                          formats={['avif']}
+                          fallbackFormat="webp"
+                          loading="lazy"
+                        />
+                      </a>
+                      <figcaption>
+                        <strong>{f.label}</strong>
+                        <p>{f.note}</p>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </>
+            </details>
+          )}
+        </>
       )
     }
-
     <section class="pc-next" aria-labelledby="pc-next-title">
       <header>
         <h2 id="pc-next-title">Keep exploring.</h2><a href="/portfolio/collection/"

@@ -1,5 +1,3 @@
-import { saltlineStyles } from '../src/data/portfolio-motion.mjs';
-
 export async function verifyMotion(browser, base, note, out) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
@@ -22,32 +20,22 @@ export async function verifyMotion(browser, base, note, out) {
       }
     });
   };
-  const posterReady = (card, style) =>
-    card.evaluate(async (el, expected) => {
-      const deadline = performance.now() + 10000;
-      while (
-        el.dataset.previewStyle !== expected ||
-        el.querySelector('.wb-style-panel').hasAttribute('aria-busy')
-      ) {
-        if (performance.now() > deadline) throw new Error(`Style did not load: ${expected}`);
-        await new Promise(requestAnimationFrame);
-      }
-      await el.querySelector('img').decode();
-    }, style);
   note(requests.length === 0, 'previews: initial page load requests no video bytes');
   for (const card of await page.locator('[data-preview]').all()) {
     const key = await card.getAttribute('data-preview');
     await card.scrollIntoViewIfNeeded();
     const height = (await card.boundingBox()).height;
-    await card.locator('.wb-preview-surface').hover({ position: { x: 260, y: 100 } });
+    await card.locator('.wb-image-open').hover({ position: { x: 260, y: 100 } });
     await waitPlaying(card);
+    const souvenir = page.locator(`[data-primary-project="${key}"] .souvenir`);
+    note(await souvenir.isHidden(), `${key}: hovering leaves the campsite unchanged`);
     note(
       await card
         .locator('video')
         .evaluate(
-          (v) => v.muted && v.playsInline && v.videoWidth === 1280 && v.videoHeight === 720,
+          (v) => v.muted && v.playsInline && v.videoWidth === 1920 && v.videoHeight === 1080,
         ),
-      `${key}: hover plays its real silent 720p clip inline`,
+      `${key}: hover plays the silent Full HD clip inline`,
     );
     await page.mouse.move(5, 5);
     note(
@@ -59,6 +47,7 @@ export async function verifyMotion(browser, base, note, out) {
     await card.locator('[data-preview-play]').focus();
     await page.keyboard.press('Enter');
     await waitPlaying(card);
+    note(await souvenir.isVisible(), `${key}: explicit playback earns a souvenir`);
     await page.keyboard.press('Enter');
     const pausedTime = await card.locator('video').evaluate((v) => v.currentTime);
     await page.waitForTimeout(100);
@@ -74,53 +63,10 @@ export async function verifyMotion(browser, base, note, out) {
       `${key}: playback keeps the frame size and case link`,
     );
   }
-  const salt = page.locator('[data-preview="saltline"]');
-  await salt.scrollIntoViewIfNeeded();
-  await page.mouse.move(5, 5);
-  await salt.locator('[data-style-toggle]').click();
-  const beforeStyles = requests.length;
-  for (const style of saltlineStyles) {
-    await salt.locator(`[data-style="${style.key}"]`).click();
-    await posterReady(salt, style.key);
-    note(
-      await salt.evaluate(
-        (el, key) =>
-          el.querySelector('img').src.includes(`saltline-${key}.`) &&
-          el.dataset.previewSrc.endsWith(`saltline-${key}.mp4`) &&
-          el.querySelectorAll('[data-style][aria-pressed="true"]').length === 1,
-        style.key,
-      ),
-      `Saltline ${style.label}: a single selected still matches its clip`,
-    );
-  }
-  note(
-    requests.length === beforeStyles,
-    'Saltline: browsing styles downloads stills, with no video requests',
-  );
-  await salt.locator('[data-style="painted"]').evaluate((el) => el.click());
-  await salt.locator('[data-style="blueprint"]').evaluate((el) => el.click());
-  await salt.locator('[data-style="woodblock"]').evaluate((el) => el.click());
-  await posterReady(salt, 'woodblock');
-  note(
-    (await salt.locator('[data-style-name]').textContent()) === 'Woodblock',
-    'Saltline: the final style wins after rapid selections',
-  );
-  await salt.locator('[data-style="woodblock"]').focus();
-  await page.keyboard.press('End');
-  await posterReady(salt, 'parchment');
-  await page.keyboard.press('Home');
-  await posterReady(salt, 'classic');
-  await page.keyboard.press('Escape');
-  note(
-    await salt
-      .locator('[data-style-toggle]')
-      .evaluate(
-        (el) => document.activeElement === el && el.getAttribute('aria-expanded') === 'false',
-      ),
-    'Saltline: keyboard selection and Escape keep focus predictable',
-  );
-  await salt.locator('[data-preview-play]').click();
-  await waitPlaying(salt);
+  const firstCard = page.locator('[data-preview="vaelen"]');
+  await firstCard.scrollIntoViewIfNeeded();
+  await firstCard.locator('[data-preview-play]').click();
+  await waitPlaying(firstCard);
   const murm = page.locator('[data-preview="murmuration"]');
   await murm.locator('[data-preview-play]').evaluate((el) => el.click());
   await waitPlaying(murm);
@@ -144,9 +90,9 @@ export async function verifyMotion(browser, base, note, out) {
     viewport: { width: 1440, height: 1000 },
   });
   await reduced.goto(base, { waitUntil: 'networkidle' });
-  const quiet = reduced.locator('[data-preview="saltline"]');
+  const quiet = reduced.locator('[data-preview="vaelen"]');
   await quiet.scrollIntoViewIfNeeded();
-  await quiet.locator('.wb-preview-surface').hover();
+  await quiet.locator('.wb-image-open').hover();
   await reduced.waitForTimeout(300);
   note(
     await quiet.locator('video').evaluate((v) => !v.hasAttribute('src')),
@@ -166,7 +112,7 @@ export async function verifyMotion(browser, base, note, out) {
     hasTouch: true,
   });
   await touch.goto(base, { waitUntil: 'networkidle' });
-  const phone = touch.locator('[data-preview="saltline"]');
+  const phone = touch.locator('[data-preview="vaelen"]');
   await phone.scrollIntoViewIfNeeded();
   note(
     await phone.locator('video').evaluate((v) => !v.hasAttribute('src')),
@@ -179,9 +125,6 @@ export async function verifyMotion(browser, base, note, out) {
     await phone.locator('video').evaluate((v) => v.paused),
     'phone: tapping Play and Pause keeps playback inline',
   );
-  await phone.locator('[data-style-toggle]').tap();
-  await phone.locator('[data-style="ink"]').tap();
-  await posterReady(phone, 'ink');
   note(
     await phone.locator('button:visible').evaluateAll((buttons) =>
       buttons.every((button) => {
@@ -189,21 +132,15 @@ export async function verifyMotion(browser, base, note, out) {
         return r.width >= 44 && r.height >= 44;
       }),
     ),
-    'phone: every preview and style control has a 44px target',
+    'phone: every preview control has a 44px target',
   );
-  note(
-    await touch.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-    'phone: the open style picker stays within the screen',
-  );
-  await touch.screenshot({ path: `${out}/motion-styles-phone.png` });
-  await phone.locator('[data-style-close]').tap();
   await touch.screenshot({ path: `${out}/motion-preview-phone.png` });
   await touch.close();
 
   const failure = await browser.newPage();
-  await failure.route('**/media/previews/saltline-classic.mp4', (route) => route.abort());
+  await failure.route('**/media/previews/vaelen.mp4', (route) => route.abort());
   await failure.goto(base, { waitUntil: 'networkidle' });
-  const broken = failure.locator('[data-preview="saltline"]');
+  const broken = failure.locator('[data-preview="vaelen"]');
   await broken.locator('[data-preview-play]').click();
   await broken.locator('[data-preview-feedback]').waitFor({ state: 'visible' });
   note(
@@ -211,7 +148,7 @@ export async function verifyMotion(browser, base, note, out) {
       (await broken.locator('[data-preview-label]').textContent()) === 'Retry',
     'previews: a failed clip leaves the still and a visible retry',
   );
-  await failure.unroute('**/media/previews/saltline-classic.mp4');
+  await failure.unroute('**/media/previews/vaelen.mp4');
   await broken.locator('[data-preview-play]').click();
   await waitPlaying(broken);
   note(
@@ -223,10 +160,10 @@ export async function verifyMotion(browser, base, note, out) {
   const noJS = await browser.newPage({ javaScriptEnabled: false });
   await noJS.goto(base, { waitUntil: 'networkidle' });
   note(
-    (await noJS.locator('[data-preview-poster]').count()) === 10 &&
+    (await noJS.locator('[data-preview-poster]').count()) === 8 &&
       (await noJS.locator('[data-preview-tools]:visible').count()) === 0 &&
-      (await noJS.locator('.wb-image-open[href]').count()) === 10,
-    'no JavaScript: all ten stills and case links remain available',
+      (await noJS.locator('.wb-image-open[href]').count()) === 8,
+    'no JavaScript: all eight stills and case links remain available',
   );
   await noJS.close();
   note(errors.length === 0, 'previews: no browser errors', errors);

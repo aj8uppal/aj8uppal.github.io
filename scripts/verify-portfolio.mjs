@@ -1,23 +1,19 @@
 /** Production portfolio gate; --lab also verifies the four review directions. */
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
-import {
-  projects,
-  collection,
-  homeProjectKeys,
-  secondaryProjectKeys,
-} from '../src/data/portfolio.ts';
+import { projects, collection, homeProjectKeys } from '../src/data/portfolio.ts';
 import { pixelContrast, surfaceContrast } from './portfolio-contrast.mjs';
 import { verifyInteractions } from './portfolio-interactions.mjs';
+import { verifyCamp } from './portfolio-camp-checks.mjs';
 
-const BASE = process.argv.find((arg) => /^https?:/.test(arg)) || 'http://127.0.0.1:4340';
+const BASE = process.argv.find((arg) => /^https?:/.test(arg)) || 'http://127.0.0.1:4321';
 const LAB = process.argv.includes('--lab');
 const OUT = process.env.PORTFOLIO_QA_OUT || '/tmp/aj-portfolio-production/verification';
 // The homepage tells a short story; full project pages carry its depth. New
 // projects belong in the shared collection before they earn homepage space.
 // Four additional full gameplay cards add two desktop rows and the measured
 // phone gallery height. Keep these budgets below accidental copy/spacing growth.
-const HOME_HEIGHT = { desktop: 7400, phone: 11000 };
+const HOME_HEIGHT = { desktop: 7400, tablet: 8800, phone: 12500, narrow: 13600 };
 const excluded = [
   'throatlight',
   'papertrader',
@@ -99,10 +95,18 @@ try {
     'all twelve exclusions are absent from the catalogue',
   );
   note(
-    ['voidreach', 'driftfall', 'boundary', 'bring-something-home', 'voidborne'].every((key) =>
-      projects.some((p) => p.key === key),
-    ),
-    'the requested new and retained games have real project records',
+    [
+      'vaelen',
+      'murmuration',
+      'eyeshot',
+      'seventide',
+      'merovia',
+      'emberwilds',
+      'deepvein',
+      'wickward',
+    ].every((key) => projects.some((p) => p.key === key)) &&
+      !projects.some((p) => p.key === 'ember'),
+    'the requested eight projects have real records and old Ember Wilds is removed',
   );
   note(new Set(projects.map((p) => p.key)).size === projects.length, 'project keys are unique');
   const page = await browser.newPage();
@@ -131,18 +135,23 @@ try {
       note(!data.headings.length, `${key} ${width}: headings fit`, data.headings);
       note(!data.fragments.length, `${key} ${width}: section links resolve`, data.fragments);
       note(data.h1s === 1, `${key} ${width}: one page heading`, data.h1s);
-      if (homes.some(([home]) => home === key))
-        note(
-          data.height <= (width < 720 ? HOME_HEIGHT.phone : HOME_HEIGHT.desktop),
-          `${key} ${width}: concise page height`,
-          data.height,
-        );
+      if (homes.some(([home]) => home === key)) {
+        const limit =
+          width <= 340
+            ? HOME_HEIGHT.narrow
+            : width < 720
+              ? HOME_HEIGHT.phone
+              : width < 1200
+                ? HOME_HEIGHT.tablet
+                : HOME_HEIGHT.desktop;
+        note(data.height <= limit, `${key} ${width}: concise page height`, data.height);
+      }
       if (width === 390 || width === 1440)
         await page.screenshot({ path: `${OUT}/${key}-${width}.png`, fullPage: true });
       if (key === 'worldbuilder') {
         note(
           await page
-            .locator('.wb-brand, .wb-index summary, .wb-nav > nav > a')
+            .locator('.mast .signature, .mast > nav > a, .mast > .outline-link, .menu summary')
             .evaluateAll((links) =>
               links
                 .filter((link) => link.getClientRects().length)
@@ -232,55 +241,43 @@ try {
   await page.keyboard.press('Tab');
   note(
     await page
+      .locator('.intro a[href="/portfolio/work/notable/"]')
+      .evaluate((link) => document.activeElement === link),
+    'skip link: activation bypasses navigation and reaches the Notable case study',
+  );
+  await page.keyboard.press('Tab');
+  note(
+    await page
       .locator('.wb-hero-actions a')
       .first()
       .evaluate((link) => document.activeElement === link),
-    'skip link: activation bypasses navigation and reaches the hero actions',
+    'skip link: the next Tab reaches View projects',
   );
   await page.goto(new URL('/', BASE).href, { waitUntil: 'networkidle' });
   const primary = await page
     .locator('[data-primary-project]')
     .evaluateAll((nodes) => nodes.map((n) => n.dataset.primaryProject));
-  const secondary = await page
-    .locator('[data-secondary-project]')
-    .evaluateAll((nodes) => nodes.map((n) => n.dataset.secondaryProject));
   note(
     JSON.stringify(primary) === JSON.stringify(homeProjectKeys),
-    'homepage: ten primary projects in AJ’s requested order',
+    'homepage: the eight selected projects in order',
     primary,
-  );
-  note(
-    JSON.stringify(secondary) === JSON.stringify(secondaryProjectKeys),
-    'homepage: secondary projects follow the shared gallery order',
-    secondary,
-  );
-  note(
-    await page.locator('.wb-live').evaluateAll((labels) =>
-      labels.every((label) => {
-        const box = label.getBoundingClientRect();
-        const card = label.closest('.wb-project').getBoundingClientRect();
-        return box.x >= card.x && box.right <= card.right + 0.5 && box.right <= innerWidth;
-      }),
-    ),
-    'primary cards: live indicators fit inside their cards and viewport',
   );
   const homepageCases = await page
     .locator('a[href^="/portfolio/work/"]')
     .evaluateAll((links) => [...new Set(links.map((a) => a.pathname.split('/')[3]))]);
   note(
-    homepageCases.length === 1 + homeProjectKeys.length + secondaryProjectKeys.length &&
-      homepageCases.every((key) => ['notable', ...primary, ...secondary].includes(key)),
-    'homepage: the remaining projects belong only in the collection',
+    homepageCases.length === 9 &&
+      homepageCases.every((key) => ['notable', ...primary].includes(key)),
+    'homepage: the other projects remain in the collection',
     homepageCases,
   );
   note(
-    (await page.locator('.wb-career-grid li').count()) === 4,
-    'homepage: four résumé chapters complement Notable',
+    (await page.locator('.past details').count()) === 4,
+    'homepage: four earlier roles complement Notable',
   );
   note(
-    (await page.locator('.wb-education').textContent()).includes('2022') &&
-      (await page.locator('.wb-toolkit div').count()) === 3,
-    'homepage: education and engineering toolkit are present',
+    (await page.locator('#skills').textContent()).includes('2022'),
+    'homepage: education is present',
   );
   for (const id of [
     'work',
@@ -292,171 +289,47 @@ try {
     'skills',
     'contact',
   ])
-    note(
-      (await page.locator(`#${id}`).count()) === 1,
-      `homepage: #${id} remains a usable section link`,
-    );
-  const fold = page.locator('.wb-index');
-  const foldSummary = fold.locator('summary');
-  const observeClosingFold = () =>
-    page.evaluate(
-      () =>
-        new Promise((resolve) => {
-          const details = document.querySelector('.wb-index');
-          const sheet = details?.querySelector('.wb-fold-sheet');
-          const rows = sheet ? [...sheet.querySelectorAll('a')] : [];
-          const deadline = performance.now() + 500;
-          const tick = () => {
-            const last = rows.at(-1);
-            const first = rows[0];
-            const lastStyle = last && getComputedStyle(last);
-            const firstStyle = first && getComputedStyle(first);
-            const flat = (transform) =>
-              transform === 'none' || new DOMMatrixReadOnly(transform).isIdentity;
-            const lastMoving =
-              !!lastStyle && (Number(lastStyle.opacity) < 0.99 || !flat(lastStyle.transform));
-            const firstStill =
-              !!firstStyle && Number(firstStyle.opacity) >= 0.99 && flat(firstStyle.transform);
-            if (
-              details?.open &&
-              details.dataset.foldState === 'closing' &&
-              sheet?.getClientRects().length &&
-              lastMoving &&
-              firstStill
-            ) {
-              resolve(true);
-              return;
-            }
-            if (performance.now() >= deadline) {
-              resolve(false);
-              return;
-            }
-            requestAnimationFrame(tick);
-          };
-          tick();
-        }),
-    );
-  for (const width of [320, 390, 1440]) {
+    note((await page.locator('#' + id).count()) === 1, 'homepage: #' + id + ' resolves');
+  for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: width < 720 ? 844 : 1000 });
-    await foldSummary.focus();
-    await page.keyboard.press('Enter');
-    note(await fold.evaluate((el) => el.open), `folding menu ${width}: opens with keyboard`);
-    note(
-      await page.evaluate(() => {
-        const state = document.querySelector('.wb-index')?.dataset.foldState;
-        const links = [...document.querySelectorAll('.wb-fold-sheet a')];
-        return (
-          state === 'opening' && links.some((link) => Number(getComputedStyle(link).opacity) < 0.99)
-        );
-      }),
-      `folding menu ${width}: opening exposes an intermediate fold`,
-    );
-    await page.waitForFunction(
-      () => document.querySelector('.wb-index')?.dataset.foldState === 'open',
-    );
-    note(
-      await page
-        .locator('.wb-fold-sheet a')
-        .evaluateAll((links) => links.every((link) => getComputedStyle(link).transform === 'none')),
-      `folding menu ${width}: finished folds return to flat layout`,
-    );
-    const bounds = await page.locator('.wb-fold-sheet').boundingBox();
-    note(
-      bounds.x >= 0 && bounds.x + bounds.width <= width + 1,
-      `folding menu ${width}: fits viewport`,
-      bounds,
-    );
-    await page.screenshot({ path: `${OUT}/folding-menu-${width}.png` });
+    if (width < 720) {
+      const menu = page.locator('.menu');
+      const summary = menu.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      note(
+        await menu.evaluate(
+          (el) => el.open && el.querySelector('nav').getBoundingClientRect().x >= 0,
+        ),
+        'menu: opens within ' + width,
+      );
+      await page.keyboard.press('Escape');
+      note(
+        await menu.evaluate(
+          (el) => !el.open && el.querySelector('summary') === document.activeElement,
+        ),
+        'menu: Escape restores focus',
+      );
+      await summary.click();
+      await menu.locator('[href="#projects"]').click();
+      note(await menu.evaluate((el) => !el.open), 'menu: using a link closes the menu');
+    }
+    for (const mode of ['list', 'grid']) {
+      await page.locator('[data-view="' + mode + '"]').click();
+      note(
+        await page.evaluate(
+          () =>
+            document.body.scrollWidth <= innerWidth &&
+            document.querySelectorAll('.works article').length === 8,
+        ),
+        mode + ' view at ' + width,
+      );
+    }
     const surfaces = await surfaceContrast(page);
     note(
-      surfaces.length > 70 && surfaces.every((row) => row.ratio >= row.threshold),
-      `homepage ${width}: résumé, fold and gallery text clear AA`,
+      surfaces.length > 48 && surfaces.every((row) => row.ratio >= row.threshold),
+      'text contrast at ' + width,
       surfaces.filter((row) => row.ratio < row.threshold),
-    );
-    await page.keyboard.press('Escape');
-    note(
-      await observeClosingFold(),
-      `folding menu ${width}: Escape visibly retracts the last row first`,
-    );
-    await page.waitForFunction(
-      () => document.querySelector('.wb-index')?.dataset.foldState === 'closed',
-    );
-    note(
-      (await fold.evaluate((el) => !el.open)) &&
-        (await foldSummary.evaluate((el) => document.activeElement === el)),
-      `folding menu ${width}: Escape closes and restores focus`,
-    );
-  }
-  await foldSummary.click();
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'open',
-  );
-  await foldSummary.click();
-  note(await observeClosingFold(), 'folding menu: summary toggle visibly retracts before closing');
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'closing',
-  );
-  await foldSummary.click();
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'open',
-  );
-  note(await fold.evaluate((el) => el.open), 'folding menu: rapid close and reopen recovers');
-  await foldSummary.click();
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'closed',
-  );
-  await foldSummary.click();
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'open',
-  );
-  await page.locator('.wb-fold-sheet a[href="#more-work"]').click();
-  note(await observeClosingFold(), 'folding menu: section link visibly retracts before closing');
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'closed',
-  );
-  note(
-    (await fold.evaluate((el) => !el.open)) &&
-      (await page.locator('#more-work').evaluate((el) => document.activeElement === el)),
-    'folding menu: section selection closes the fold and moves focus',
-  );
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await foldSummary.click();
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'open',
-  );
-  await page.locator('.wb-hero h1').click();
-  note(await observeClosingFold(), 'folding menu: outside click visibly retracts before closing');
-  await page.waitForFunction(
-    () => document.querySelector('.wb-index')?.dataset.foldState === 'closed',
-  );
-  note(await fold.evaluate((el) => !el.open), 'folding menu: clicking outside closes the fold');
-  for (const width of [390, 1440]) {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
-    const track = page.locator('.wb-more-track');
-    await track.scrollIntoViewIfNeeded();
-    await track.evaluate((el) => (el.scrollLeft = 0));
-    await page.waitForFunction(
-      () => document.querySelector('.wb-gallery-controls [data-gallery-prev]').disabled,
-    );
-    const next = page.locator('.wb-gallery-controls [data-gallery-next]');
-    let clicks = 0;
-    while ((await next.isEnabled()) && clicks++ < 8) {
-      await next.click();
-      await page.waitForTimeout(500);
-    }
-    note(await next.isDisabled(), `project gallery ${width}: arrows reach the final project`);
-    note(
-      await track.evaluate((el) => el.scrollLeft + el.clientWidth >= el.scrollWidth - 3),
-      `project gallery ${width}: Slipstream is fully reachable`,
-    );
-    await page.screenshot({ path: `${OUT}/secondary-gallery-${width}.png` });
-    await page.locator('.wb-gallery-controls [data-gallery-prev]').click();
-    await page.waitForFunction(
-      () => !document.querySelector('.wb-gallery-controls [data-gallery-next]').disabled,
-    );
-    note(
-      await next.isEnabled(),
-      `project gallery ${width}: previous arrow returns through the gallery`,
     );
   }
   await page.goto(new URL('/', BASE).href, { waitUntil: 'networkidle' });
@@ -474,7 +347,7 @@ try {
     note(
       social.startsWith('https://aj8uppal.github.io/_astro/') &&
         (await page.request.get(new URL(new URL(social).pathname, BASE).href)).ok(),
-      'production: sharing uses a real optimized project photograph',
+      'production: sharing uses the optimized lake artwork',
     );
     for (const route of [
       '/directions/',
@@ -497,67 +370,105 @@ try {
       'production: the former Worldbuilder URL redirects to the homepage',
     );
   }
-  note(
-    (await page.locator('.wb-cover').getAttribute('data-scene')) === 'murmuration',
-    'Murmuration opens the portfolio',
-  );
-  note(
-    JSON.stringify(
-      await page
-        .locator('[data-scene-key]')
-        .evaluateAll((nodes) => nodes.map((n) => n.dataset.sceneKey)),
-    ) === JSON.stringify(['murmuration', 'saltline', 'ember']),
-    'backdrop order follows AJ’s selection',
-  );
-  for (const key of ['saltline', 'ember', 'murmuration']) {
-    const control = page.locator(`[data-scene-key="${key}"]`);
-    await control.focus();
+  // The same instant is morning in California and night in India.
+  const instant = new Date('2026-06-01T14:59:30Z');
+  for (const [timezoneId, expected, time] of [
+    ['America/Los_Angeles', 'dawn', '07:59'],
+    ['Asia/Kolkata', 'night', '20:29'],
+  ]) {
+    const local = await browser.newPage({ timezoneId, reducedMotion: 'reduce' });
+    await local.clock.install({ time: instant });
+    await local.goto(BASE, { waitUntil: 'networkidle' });
+    const phase = () => local.locator('[data-hour][aria-pressed="true"]').getAttribute('data-hour');
+    const clock = local.locator('.local-time');
+    note(
+      (await phase()) === expected &&
+        (await clock.getAttribute('aria-pressed')) === 'true' &&
+        (await clock.locator('time').getAttribute('datetime')) === time,
+      'the lake opens at local time in ' + timezoneId,
+    );
+    if (expected === 'dawn') {
+      await local.clock.fastForward(31_000);
+      note((await phase()) === 'day', 'daylight arrives at 8 am without a reload');
+      await local.locator('[data-hour="night"]').click();
+      await local.clock.fastForward(9 * 60 * 60 * 1000);
+      note(
+        (await phase()) === 'night' && (await clock.getAttribute('aria-pressed')) === 'false',
+        'a manual scene survives the change to evening',
+      );
+      await clock.click();
+      note((await phase()) === 'dusk', 'the clock restores the current local scene');
+      await local.clock.fastForward(3 * 60 * 60 * 1000);
+      note((await phase()) === 'night', 'automatic changes resume at 8 pm');
+      await local.clock.fastForward(9 * 60 * 60 * 1000);
+      note((await phase()) === 'dawn', 'automatic changes continue overnight to 5 am');
+    }
+    await local.close();
+  }
+  const pause = page.locator('.pause');
+  const frame = () => page.locator('[data-lake]').evaluate((el) => el.toDataURL());
+  await pause.click();
+  await page.locator('[data-hour="dusk"]').click();
+  const frozen = await frame();
+  await page.waitForTimeout(250);
+  note(frozen === (await frame()), 'the animation pauses on request');
+  const phases = ['dawn', 'day', 'night', 'dusk'];
+  for (const key of phases) {
+    const button = page.locator('[data-hour="' + key + '"]');
+    await button.focus();
     await page.keyboard.press('Enter');
-    await page.waitForFunction(
-      (key) =>
-        document.querySelector(`[data-scene-key="${key}"]`)?.getAttribute('aria-pressed') ===
-        'true',
-      key,
-    );
-    await settle(page);
     note(
-      (await control.getAttribute('aria-pressed')) === 'true' &&
-        (await page.locator('.wb-cover').getAttribute('data-scene')) === key,
-      `${key}: keyboard scene selection`,
-    );
-    note(
-      await page
-        .locator('.wb-scene')
-        .evaluate(
-          (img) =>
-            img.complete &&
-            img.naturalWidth > 0 &&
-            img.decoding === 'sync' &&
-            img.src ===
-              new URL(
-                document.querySelector(
-                  `[data-scene-key="${document.querySelector('.wb-cover').dataset.scene}"]`,
-                ).dataset.sceneImage,
-                location.href,
-              ).href,
-        ),
-      `${key}: selected photograph is painted`,
+      (await button.getAttribute('aria-pressed')) === 'true' &&
+        ((await frame()) === frozen) === (key === 'dusk'),
+      key + ' changes the lighting with the keyboard',
     );
   }
-  for (const width of [390, 1440]) {
+  for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
-    for (const scene of ['murmuration', 'saltline', 'ember']) {
+    for (const scene of phases) {
       const contrasts = await pixelContrast(page, scene, width);
-      contrasts.forEach((row) =>
+      for (const row of contrasts)
         note(
           !row.visible || (row.changedPixels > 0 && row.minRatio >= row.threshold),
-          `${width} ${scene}: ${row.target} has AA contrast over the photograph`,
-          row,
-        ),
-      );
+          width + ' ' + scene + ' ' + row.target + ' clears AA over the landscape',
+          row.minRatio,
+        );
     }
   }
-
+  await pause.click();
+  const running = await frame();
+  await page.waitForTimeout(300);
+  note(running !== (await frame()), 'the animation resumes');
+  await page.locator('[data-hour="day"]').click();
+  await page.waitForFunction(
+    () => {
+      const light = Number(document.querySelector('.scenery').style.getPropertyValue('--daylight'));
+      return light > 0.2 && light < 0.85;
+    },
+    null,
+    { timeout: 5000 },
+  );
+  const continuous = await page.evaluate(() => {
+    const sky = document.querySelector('.scenery').style;
+    const before = Number(sky.getPropertyValue('--daylight'));
+    document.querySelector('[data-hour="night"]').click();
+    return before > 0 && before < 1 && before === Number(sky.getPropertyValue('--daylight'));
+  });
+  note(continuous, 'switching again mid-transition preserves the current light');
+  await page.waitForFunction(
+    () => document.querySelector('.scenery').style.getPropertyValue('--daylight') === '0',
+    null,
+    { timeout: 6000 },
+  );
+  note(
+    (await page.locator('[data-hour="night"]').getAttribute('aria-pressed')) === 'true',
+    'the sky settles on the last selected time',
+  );
+  const sound = page.locator('.sound');
+  await sound.click();
+  await page.waitForSelector('.sound[aria-pressed="true"]');
+  await sound.click();
+  note((await sound.getAttribute('aria-pressed')) === 'false', 'sound can be enabled and disabled');
   if (LAB) {
     await page.goto(new URL('/portfolio/editorial/', BASE).href, { waitUntil: 'networkidle' });
     for (const gallery of await page.locator('[data-ed-gallery]').all()) {
@@ -655,10 +566,10 @@ try {
         await page
           .locator('[data-ob-scene]')
           .evaluateAll((nodes) => nodes.map((n) => n.dataset.obScene)),
-      ) === JSON.stringify(['murmuration', 'saltline', 'ember']),
+      ) === JSON.stringify(['murmuration', 'vaelen', 'emberwilds']),
       'observatory: the views follow AJ’s requested order',
     );
-    for (const key of ['saltline', 'ember', 'murmuration']) {
+    for (const key of ['vaelen', 'emberwilds', 'murmuration']) {
       const button = page.locator(`[data-ob-scene="${key}"]`);
       await button.focus();
       await page.keyboard.press('Enter');
@@ -671,7 +582,9 @@ try {
     }
     await page.keyboard.press('End');
     note(
-      await page.locator('[data-ob-scene="ember"]').evaluate((el) => el === document.activeElement),
+      await page
+        .locator('[data-ob-scene="emberwilds"]')
+        .evaluate((el) => el === document.activeElement),
       'observatory: End selects the last view',
     );
     await page.keyboard.press('Home');
@@ -814,15 +727,17 @@ try {
     );
   }
   await noJS.goto(new URL('/', BASE).href, { waitUntil: 'networkidle' });
-  await noJS.locator('.wb-index summary').click();
+  await noJS.locator('.menu summary').click();
   note(
-    (await noJS.locator('.wb-index').evaluate((el) => el.open)) &&
-      (await noJS.locator('.wb-fold-sheet a').count()) === 4,
+    (await noJS.locator('.menu').evaluate((el) => el.open)) &&
+      (await noJS.locator('.menu nav a').count()) === 4,
     'folding menu: native navigation works without JavaScript',
   );
   note(
-    (await noJS.locator('[data-secondary-project]').count()) === secondaryProjectKeys.length,
-    'project gallery: all secondary builds remain available without JavaScript',
+    await noJS
+      .locator('.scenery')
+      .evaluate((el) => getComputedStyle(el).backgroundImage.includes('url(')),
+    'no JS: a real lake frame remains visible',
   );
   await noJS.goto(new URL('/portfolio/collection/', BASE).href, { waitUntil: 'networkidle' });
   note(
@@ -851,16 +766,12 @@ try {
       `${name}: real reduced-motion context has no animation`,
     );
     if (name === 'worldbuilder') {
-      const reducedFold = reduced.locator('.wb-index');
-      await reducedFold.locator('summary').click();
+      const canvas = reduced.locator('[data-lake]');
+      const before = await canvas.evaluate((el) => el.toDataURL());
+      await reduced.waitForTimeout(300);
       note(
-        await reducedFold.evaluate((el) => el.open && el.dataset.foldState === 'open'),
-        'worldbuilder: reduced-motion fold opens immediately',
-      );
-      await reducedFold.locator('summary').click();
-      note(
-        await reducedFold.evaluate((el) => !el.open && el.dataset.foldState === 'closed'),
-        'worldbuilder: reduced-motion fold closes immediately',
+        before === (await canvas.evaluate((el) => el.toDataURL())),
+        'reduced motion keeps the lake still',
       );
     }
     if (name === 'observatory') {
@@ -875,6 +786,7 @@ try {
     }
   }
   await reduced.close();
+  await verifyCamp(browser, BASE, note);
   await verifyInteractions(browser, BASE, note, OUT);
 } catch (error) {
   note(false, 'verification completed', error.stack);

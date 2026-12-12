@@ -17,7 +17,6 @@ await mkdir(output, { recursive: true });
 const keys = [
   ...saltlineStyles.map((s) => `saltline-${s.key}`),
   'murmuration',
-  'ember',
   'blockhold',
   'cubit',
   'eyeshot',
@@ -30,7 +29,9 @@ const only = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const manifestPath = path.join(root, 'src/data/portfolio-motion-captures.json');
 let manifest = [];
 try {
-  manifest = JSON.parse(await readFile(manifestPath, 'utf8')).captures;
+  manifest = JSON.parse(await readFile(manifestPath, 'utf8')).captures.filter(
+    (capture) => capture.key !== 'ember',
+  );
 } catch {
   /* first batch */
 }

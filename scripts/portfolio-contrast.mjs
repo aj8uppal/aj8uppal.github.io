@@ -1,22 +1,16 @@
-/** Contrast is measured against the actual photograph and scrim beneath each
+/** Contrast is measured against the actual landscape and scrim beneath each
  * text pixel. An ancestor's flat background cannot verify a cinematic hero. */
 import sharp from 'sharp';
 const waitPaint = (page) =>
   page.evaluate(async () => {
-    while (document.querySelector('.wb-scene-selector')?.getAttribute('aria-busy') === 'true') {
-      await new Promise(requestAnimationFrame);
-    }
+    await document.fonts.ready;
+    // Let link colors finish interpolating before sampling the pixels behind them.
     await Promise.all(
       document
-        .querySelector('.wb-scene-wrap')
-        ?.getAnimations({ subtree: true })
-        .map((animation) => animation.finished.catch(() => {})) || [],
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished.catch(() => {})),
     );
-    await document.fonts.ready;
-    await document
-      .querySelector('.wb-scene')
-      ?.decode()
-      .catch(() => {});
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
 const contrastRatio = (a, b) => {
@@ -29,24 +23,20 @@ const contrastRatio = (a, b) => {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 };
 async function pixelContrast(page, key, width) {
-  await page.locator(`[data-scene-key="${key}"]`).click();
+  await page.locator(`[data-hour="${key}"]`).click();
   await waitPaint(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   const targets = await page.evaluate(() =>
     [
-      ['.wb-hero-line', 3],
-      ['.wb-hero h1', 3],
-      ['.wb-hero h1 em', 3],
-      ['.wb-occupation', 4.5],
-      ['.wb-occupation span', 4.5],
-      ['.wb-brand', 3],
-      ['.wb-brand span', 4.5],
-      ['.wb-index summary', 4.5],
-      ['.wb-nav > nav > a:nth-child(2)', 4.5],
-      ['.wb-nav > nav > a:nth-child(3)', 4.5],
-      ['.wb-nav > nav > a:nth-child(4)', 4.5],
-      ['.wb-caption-plate', 4.5],
-      ['.wb-scene-caption small', 4.5],
+      ['.intro h1', 3],
+      ['.intro p', 4.5],
+      ['.intro .resume', 4.5],
+      ['.signature', 4.5],
+      ['.mast > nav a:nth-child(1)', 4.5],
+      ['.mast > nav a:nth-child(2)', 4.5],
+      ['.mast > nav a:nth-child(3)', 4.5],
+      ['.mast .outline-link', 4.5],
+      ['.sound', 4.5],
     ].map(([selector, threshold]) => {
       const el = document.querySelector(selector);
       const r = el.getBoundingClientRect();
@@ -71,7 +61,7 @@ async function pixelContrast(page, key, width) {
   await page.evaluate(() =>
     document
       .querySelectorAll(
-        '.wb-hero-line, .wb-hero h1, .wb-hero h1 em, .wb-occupation, .wb-occupation span, .wb-brand, .wb-brand span, .wb-nav > nav > a, .wb-index summary, .wb-fold-mark, .wb-scene-caption, .wb-scene-caption *',
+        '.intro h1, .intro p, .intro .resume, .signature, .mast > nav a, .mast .outline-link, .sound',
       )
       .forEach((el) => {
         el.dataset.qaColor = el.style.color;
@@ -85,7 +75,7 @@ async function pixelContrast(page, key, width) {
   await page.evaluate(() =>
     document
       .querySelectorAll(
-        '.wb-hero-line, .wb-hero h1, .wb-hero h1 em, .wb-occupation, .wb-occupation span, .wb-brand, .wb-brand span, .wb-nav > nav > a, .wb-index summary, .wb-fold-mark, .wb-scene-caption, .wb-scene-caption *',
+        '.intro h1, .intro p, .intro .resume, .signature, .mast > nav a, .mast .outline-link, .sound',
       )
       .forEach((el) => {
         el.style.color = el.dataset.qaColor || '';
@@ -154,9 +144,7 @@ export async function surfaceContrast(page) {
       return c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722;
     };
     const rows = [];
-    for (const section of document.querySelectorAll(
-      '.wb-career, .wb-fold-sheet, .wb-more, .wb-about, .wb-preview-tools, .wb-style-panel',
-    )) {
+    for (const section of document.querySelectorAll('.chapter, .menu nav, .footline, .mail')) {
       const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
       let text;
       while ((text = walker.nextNode())) {

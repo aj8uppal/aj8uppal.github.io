@@ -1,7 +1,6 @@
 /**
- * Playable receipts. Opens the two public games over HTTPS the way a visitor
- * would, waits for the state each one reaches when it is actually running,
- * and writes down what happened.
+ * Playable receipts. Opens the public game over HTTPS, waits for live play
+ * and records the result.
  *
  *   node scripts/receipts.mjs [outDir]
  *
@@ -16,14 +15,6 @@
  *   blocked  the runner could not reach a verdict. That is about the runner,
  *            and it must never be published as though the game were down.
  *
- * Ember Wilds is the reason `blocked` exists. Its own preflight refuses to
- * boot on a software renderer - it tests UNMASKED_RENDERER_WEBGL against
- * /swiftshader|llvmpipe|softpipe|lavapipe|software rasterizer|microsoft basic
- * render driver/i - which is the right call for players and fatal for a
- * GitHub-hosted Linux runner, where Chromium has no GPU and falls back to
- * SwiftShader. Hence macos-latest in the workflow, where headless Chromium
- * gets ANGLE on Metal. Faking the renderer string to get past the guard would
- * measure a slideshow and call it playable, so it is not done.
  */
 import { chromium } from 'playwright';
 import { createHash } from 'node:crypto';
@@ -40,9 +31,7 @@ const READY_MS = 60_000;
 /** Two attempts, because one bad minute on a network is not an outage. */
 const ATTEMPTS = 2;
 
-/* What Ember's preflight rejects, checked here as well so the script can say
-   "blocked, no hardware renderer" instead of waiting sixty seconds for a boot
-   screen that was never going to clear. */
+/* GPU-dependent projects can report blocked on software renderers. */
 const SOFTWARE =
   /swiftshader|llvmpipe|softpipe|lavapipe|software rasterizer|microsoft basic render driver/i;
 
@@ -62,19 +51,6 @@ const TARGETS = [
     reached: 'sea up, splash cleared, HUD live, frames advancing',
     needsGpu: false,
   },
-  {
-    key: 'ember',
-    name: 'Ember Wilds',
-    url: 'https://emberwilds-web.fly.dev',
-    /* .ew-boot carries both the loading card and every refusal card, so its
-       absence is the single thing that separates "running" from "explained
-       why it is not". The canvas is the realm behind the title. */
-    ready: () =>
-      !document.querySelector('.ew-boot') &&
-      [...document.querySelectorAll('canvas')].some((c) => c.width > 0 && c.height > 0),
-    reached: 'boot cleared, title screen up over the drawn realm, frames advancing',
-    needsGpu: true,
-  },
 ];
 
 const now = () => new Date().toISOString();
@@ -82,7 +58,7 @@ const sha8 = (s) => createHash('sha256').update(s).digest('hex').slice(0, 8);
 
 /**
  * A fingerprint of the build that was proved, so a receipt cannot be read as
- * covering a deploy that happened after it. Both games ship content-hashed
+ * covering a deploy that happened after it. The game ships content-hashed
  * module filenames, which is exactly the thing that changes when the build
  * does, so the sorted list of them is the fingerprint.
  */
@@ -176,9 +152,7 @@ async function probe(browser, t) {
 }
 
 const browser = await chromium.launch({
-  /* Ask for the real renderer. On a machine with a GPU this is what lets Ember
-     past its own guard; on one without, it changes nothing and the run is
-     recorded as blocked rather than quietly downgraded. */
+  channel: process.env.CAPTURE_CHANNEL || undefined,
   args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
 });
 

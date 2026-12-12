@@ -33,14 +33,13 @@ const chapters = [
     image: 'portfolio-saltline-sunrise',
   },
   {
-    key: 'ember',
-    title: 'Leave a world for someone else.',
-    body: 'I built Ember Wilds from the browser client through the realm service. The landscape is an invitation; agreeing on what happens is the engineering.',
-    decision:
-      'An authoritative server owns combat, quests and loot. Colyseus distributes that state to every browser in the realm.',
-    fact: 'Seven regions · up to 64 players per realm',
-    note: 'Fallowmere at dusk, from the deployed game.',
-    image: 'ember-spread-fallowmere-dusk',
+    key: 'emberwilds',
+    title: 'One message, a whole spiral.',
+    body: project('emberwilds').summary,
+    decision: project('emberwilds').decision,
+    fact: project('emberwilds').evidence,
+    note: 'The Warden in Emberwilds.',
+    image: 'portfolio-emberwilds-combat',
   },
 ];
 
@@ -49,7 +48,7 @@ export default function render() {
     <header class="fn-nav"><a class="fn-monogram" href="#top" aria-label="AJ Uppal, top of page">AJ<span aria-hidden="true">/</span></a><span class="fn-nav-note">Notes from a curious engineer</span><nav aria-label="Main navigation"><a href="#work">Work</a><a href="/portfolio/collection/">Collection</a><a href="#about">About</a>${email('Hello')}</nav></header>
     <main id="main">
       <section class="fn-cover" aria-labelledby="fn-title"><div class="fn-cover-seam" aria-hidden="true"></div><div class="fn-cover-copy"><p class="fn-label">Software engineer · Bay Area, California</p><h1 id="fn-title">AJ<br><em>Uppal.</em></h1><p class="fn-cover-line">Serious about the systems.<br>Curious about everything else.</p><p class="fn-cover-intro">I build healthcare software at Notable Health. After hours, I make instruments, simulations and worlds you can step into.</p><div class="fn-cover-links"><a href="#work">Read the field notes <span aria-hidden="true">↓</span></a>${out(contact.resume, 'Résumé')}</div></div><figure class="fn-cover-photo">${img('murmuration-lead-ribbon', project('murmuration').alt, 'fetchpriority="high"')}<figcaption><span>01 / murmuration</span><span>A field of light, listening.</span></figcaption></figure><div class="fn-cover-foot"><span>Systems / Simulation / Play</span><span>Built in a browser. Open to explore.</span></div></section>
-      <section class="fn-practice" aria-labelledby="fn-practice-title"><div><p class="fn-label">The professional practice</p><h2 id="fn-practice-title">Dependable, even at<br><em>the seams.</em></h2></div><div class="fn-practice-body"><p>I set technical direction for patient identity, routing, observability and reliability at Notable Health. My work connects systems that weren’t built together.</p><dl><div><dt>~250k</dt><dd>patient calls a month on our team’s platform</dd></div><div><dt>$1M+</dt><dd>ARR driven by the telephony integration specification</dd></div></dl>${caseLink('notable', 'Inside the professional work', 'fn-link')}</div></section>
+      <section class="fn-practice" aria-labelledby="fn-practice-title"><div><p class="fn-label">The professional practice</p><h2 id="fn-practice-title">Dependable, even at<br><em>the seams.</em></h2></div><div class="fn-practice-body"><p>I set technical direction for patient identity, routing, observability and reliability at Notable Health. My work connects systems that weren’t built together.</p><dl><div><dt>~250k</dt><dd>patient calls a month on our team’s platform</dd></div><div><dt>5+</dt><dd>health systems using caller verification</dd></div></dl>${caseLink('notable', 'Inside the professional work', 'fn-link')}</div></section>
       <section class="fn-work" id="work" aria-labelledby="fn-work-title"><div class="fn-work-heading"><div><p class="fn-label">From the notebook</p><h2 id="fn-work-title">A few things<br><em>I learned by making.</em></h2></div><details class="fn-index"><summary>Unfold the index <span aria-hidden="true">+</span></summary><div>${chapters.map((c, i) => `<a href="#fn-${c.key}"><span>0${i + 1}</span>${esc(project(c.key).name)}<span aria-hidden="true">↗</span></a>`).join('')}<a href="/portfolio/collection/"><span>↳</span>All ${projects.filter((p) => p.key !== 'notable').length} projects<span aria-hidden="true">↗</span></a></div></details></div>
         <div class="fn-notebook"><nav class="fn-margin" aria-label="Field note chapters">${chapters.map((c, i) => `<a href="#fn-${c.key}" data-fn-marker="${c.key}"><span>0${i + 1}</span><span>${esc(project(c.key).name)}</span></a>`).join('')}<span class="fn-margin-line" aria-hidden="true"></span><span class="fn-margin-label">A question → a working thing</span></nav><div class="fn-leaves">${chapters
           .map((c, i) => {

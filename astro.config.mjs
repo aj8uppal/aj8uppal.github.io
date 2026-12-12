@@ -1,6 +1,27 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import { existsSync } from 'node:fs';
+
+// Match the public game folder URLs that Pages and Astro preview serve.
+// Vite otherwise treats /game/ as an Astro route and returns a 404.
+const demoIndex = {
+  name: 'local-demo-index',
+  /** @param {import('vite').ViteDevServer} server */
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const path = req.url?.split('?')[0];
+      if (
+        path &&
+        /^\/[a-z0-9-]+\/$/i.test(path) &&
+        existsSync(new URL('./public' + path + 'index.html', import.meta.url))
+      ) {
+        req.url = req.url?.replace(path, path + 'index.html');
+      }
+      next();
+    });
+  },
+};
 
 /**
  * Astro 5's setup hook exposes the command, but not the Vite mode. Read the
@@ -81,5 +102,5 @@ export default defineConfig({
     service: { entrypoint: 'astro/assets/services/sharp' },
   },
   devToolbar: { enabled: false },
-  vite: { plugins: [labOnlyInLabBuilds()] },
+  vite: { plugins: [demoIndex, labOnlyInLabBuilds()] },
 });

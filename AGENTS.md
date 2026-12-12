@@ -48,9 +48,10 @@ screenshots does not move the controls. Schedule those size writes in an animati
 frame after `ResizeObserver` delivers; writing inside the observer causes Safari
 to report a layout loop.
 
-Homepage preview clips have a separate capture/encode workflow documented in
-`docs/portfolio-motion.md`. Their stills come from the first decoded frame of the
-final MP4; regenerate the pair together. Keep raw footage outside Git and video
+The eight homepage clips use the 1080p60 workflow in `docs/portfolio-motion.md`.
+The older September encoder can overwrite shared clips at 720p. Run
+`npm run verify:footage` to check decoded frames and matching first-frame
+posters. Keep raw footage outside Git and video
 sources detached until interaction. Use current element geometry for the first
 Play click: IntersectionObserver can still report the frame before scrolling.
 
@@ -83,8 +84,9 @@ every play link on them. The Orbit gate needs a real GPU, so it drives
 installed Chrome (`CAPTURE_CHANNEL` overrides). Run the matching build and keep
 Astro preview bound to `--host 127.0.0.1`; the suites dial that literal address.
 
-`npm run verify:legacy` is a separate gate for the archived `/previous/` page
-and runs `scripts/verify-legacy.mjs`. Do not use its measurements as the
+`npm run verify:legacy` is a separate gate for the archived `/previous/` page.
+Run it against dev or `build:lab` because it exercises the four canopy
+variants that production excludes. Do not use its measurements as the
 production page's budget or route check.
 
 Both portfolio verifiers use a real `prefers-reduced-motion: reduce` browser
@@ -123,8 +125,8 @@ When a change pushes it over, the fix is almost always copy or vertical rhythm, 
 ## Contrast checking sees layers, not ancestors
 
 The production/lab gate uses `scripts/portfolio-contrast.mjs` through
-`scripts/verify-portfolio.mjs` to sweep the Worldbuilder type over all three
-hero photographs. The archived `/previous/` WCAG sweep lives in
+`scripts/verify-portfolio.mjs` to sweep the homepage type against the canvas
+at dawn, day, dusk and night. The archived `/previous/` WCAG sweep lives in
 `scripts/verify-legacy.mjs`; it resolves an element's background by first
 looking for an absolutely positioned sibling painted underneath it, and only
 then walking ancestors.
@@ -137,9 +139,9 @@ entirely by its stroke.
 
 ## `src/data/receipts.json` is a transcript, not content
 
-Nothing hand-edits it. `npm run receipts` opens the two public games over HTTPS, waits for the state each one only reaches when it is running, and writes the verdict; `.github/workflows/playable.yml` runs that weekly and commits the result.
+Nothing hand-edits it. `npm run receipts` opens saltline over HTTPS, waits for live play and writes the verdict. `.github/workflows/playable.yml` runs that weekly and commits the result.
 A missing run renders as "not yet proved this build", which is the correct output and not a bug to route around.
-That workflow runs on `macos-latest` because Ember Wilds refuses to boot on a software renderer by design, and a GitHub-hosted Linux runner has no GPU - a run that cannot reach a verdict is recorded as `blocked` and the page then says nothing at all.
+Historical receipts for the retired Ember Wilds do not apply to Emberwilds, the separate 3D project in `~/rotmg-3d`.
 
 ## Grid items have a min-content floor
 
@@ -199,13 +201,12 @@ never autoplays; without WebGL 2 or JavaScript the page shows
 hero. Scene textures come from raw art in the ignored `data/orbit-art/` through
 `scripts/prepare-orbit-textures.mjs`; provenance (generation prompts, NASA
 sources) is in `src/orbit/textures/manifest.json`. Planet surfaces are
-illustrations and the footer says so; every clip and still is real footage,
-silent 1280×720 H.264 in `public/media/previews/<slug>.mp4` with its first
-decoded frame as `src/assets/preview-<slug>.webp`. The newer clips end on a 0.5 s
-crossfade into their own opening, so the loop does not jump; re-extract the
-poster after any re-encode. Phones get the 960px encodes in
-`public/media/previews/960/` (x264 CRF 25 capped at 1.3 Mbps, from the 1280
-masters; the older 640px set stays for its URLs), and the homepage attaches a clip only while it is
+illustrations and the footer says so. Desktop previews are silent H.264 in
+`public/media/previews/<slug>.mp4` at 720p or 1080p for clips shared with the
+homepage. Keep `src/assets/preview-<slug>.webp` in sync with the first decoded
+frame. Orbit phones get the 960px encodes in
+`public/media/previews/960/` (x264 CRF 25 capped at 1.3 Mbps from the desktop
+masters, with the older 640px set kept for its URLs), and the homepage attaches a clip only while it is
 on screen and detaches one scrolled past before it finished downloading. Planet
 maps start on their `-512.webp` stand-ins and the full map is fetched as the
 camera closes in, then swapped in one per frame while the camera is settled
@@ -283,6 +284,14 @@ repository, which gets a separate 1 GB.
 ## Portfolio directions share their depth
 
 The Worldbuilder portfolio is the site root `/`; `/portfolio/` redirects there.
+The lake at `src/pages/index.astro` is drawn by `src/alpine/landscape.ts`.
+After changing the art, run `node scripts/capture-alpine.mjs http://127.0.0.1:4340/`
+against dev to refresh the stills for no-JS, social cards and the footer.
+The lake follows the viewer’s clock and remembers explored project keys in
+`aj.camp.v1` via `src/alpine/keepsakes.ts`. For reproducible captures, start in
+a fresh browser context with reduced motion and pin a scene with `[data-hour]`.
+The production gate exercises the scene in `scripts/portfolio-camp-checks.mjs`.
+The selection and related links follow `homeProjectKeys` in `src/data/portfolio.ts`.
 The four alternatives, `/directions/`, and `/alternate/` are injected only in
 dev mode or `build:lab`/`palettes` output.
 `/previous/` preserves the archived
@@ -300,7 +309,7 @@ availability, and frozen game snapshots.
 
 ## Project-page trailers
 
-`src/data/portfolio-trailers.json` maps ten reviewed films to web derivatives,
+`src/data/portfolio-trailers.json` maps reviewed films to web derivatives,
 first-frame posters, caption tracks and music credits. The capture masters stay
 outside Git; `npm run portfolio:trailers:prepare` reproduces the public files
 without remixing their audio. See `docs/portfolio-trailers.md` for the archive,
@@ -308,12 +317,12 @@ encoding settings and size limits. `npm run verify` exercises these players,
 including no eager media requests, retry, no-JS and touch playback. Project-page
 screenshots now sit in a native disclosure; open it before driving the gallery.
 
-## Paydirt is a buildless copy
+## Deepvein is a buildless copy
 
-Paydirt's source lives in `~/upgrade-game`; `public/paydirt/` is a buildless copy
-of its `index.html`, `src/`, icon, manifest, README and balance tool. Edit the source
-and copy it here. Keep `corebreaker.save.v1`: it preserves saves from the original name.
-`npm run built:shots paydirt` captures a real first dig through pointer input.
+Deepvein in `public/deepvein/` comes from `~/upgrade-game`. Reapply its
+portfolio name when refreshing the copy. Keep the previous `/paydirt/` URL
+and the shared `corebreaker.save.v1` storage key for returning players.
+`npm run built:shots -- deepvein` captures a real first dig through pointer input.
 
 ## Maintaining this file
 

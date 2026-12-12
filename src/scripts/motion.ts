@@ -160,16 +160,19 @@ function installNav(): void {
   let holding = false;
   let settle = 0;
 
-  // A jump runs until it stops, and how long that is depends on the distance,
-  // so the hold is released by the page going quiet rather than by a timer
-  // guessed in advance. 160ms of no scroll event is the page having arrived.
+  // Long frames can leave a smooth jump quiet for 160ms mid-scroll.
+  // Prefer scrollend, with a timeout for jumps that never start.
+  const release = (): void => {
+    clearTimeout(settle);
+    holding = false;
+    lastY = window.scrollY;
+  };
+  const hasScrollEnd = 'onscrollend' in document;
+  if (hasScrollEnd) document.addEventListener('scrollend', release);
   const hold = (): void => {
     holding = true;
     clearTimeout(settle);
-    settle = window.setTimeout(() => {
-      holding = false;
-      lastY = window.scrollY;
-    }, 160);
+    settle = window.setTimeout(release, hasScrollEnd ? 1200 : 160);
   };
 
   const slide = (): void => {
