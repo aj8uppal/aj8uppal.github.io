@@ -1,7 +1,7 @@
 {
   "name": "Mathshot",
   "short_name": "Mathshot",
-  "description": "Head-to-head mental math",
+  "description": "Head-to-head math and vocabulary",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#faf9f5",

@@ -1,6 +1,6 @@
 // The same worker serves the standalone root build and the /mathshot/ Pages build.
 // Only the static game shell belongs in this cache. API requests always go to the server.
-const cacheName = "mathshot-f4250b574adad837"
+const cacheName = "mathshot-6e89d6f5edadcd05"
 const base = new URL(self.registration.scope)
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
