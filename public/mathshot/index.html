@@ -1,11 +1,32 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      if(navigator.onLine && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches){
+        const url=new URL("../witbump/",location.href)
+        url.search=location.search
+        url.hash=location.hash
+        if(!url.search && !url.hash)url.searchParams.set("subject","math")
+        location.replace(url.href)
+      }
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#faf9f5" />
-    <title>Mathshot · Math and vocabulary duels</title>
-    <meta name="description" content="Challenge a friend to a 60-second math or vocabulary duel, play ranked, or try today's daily challenge." />
+    <title>WitBump · 60-second duels</title>
+    <meta name="description" content="Race friends across seven subjects. Try a daily challenge, host a classroom or practice offline." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://aj8uppal.github.io/witbump/" />
+    <meta property="og:site_name" content="WitBump" />
+    <meta property="og:title" content="WitBump · Can you beat my score?" />
+    <meta property="og:description" content="Seven subjects, four choices and 60 seconds. Open the link and play without an account." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://aj8uppal.github.io/witbump/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two WitBump rivals bump fists. Seven subjects in 60 seconds." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-mobile-web-app-title" content="WitBump" />
     <meta name="mathshot-api" content="https://mathshot.fly.dev/api" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./touch.png" />

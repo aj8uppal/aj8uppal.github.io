@@ -1,7 +1,7 @@
 {
-  "name": "Mathshot",
-  "short_name": "Mathshot",
-  "description": "Head-to-head math and vocabulary",
+  "name": "WitBump",
+  "short_name": "WitBump",
+  "description": "Seven subjects. 60 seconds. Race friends live or challenge their scores.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#faf9f5",
@@ -11,6 +11,16 @@
       "src": "./icon.png",
       "sizes": "1024x1024",
       "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Shuffle",
+      "url": "./?daily=mix"
+    },
+    {
+      "name": "Classroom",
+      "url": "./?page=classroom"
     }
   ],
   "id": "./",

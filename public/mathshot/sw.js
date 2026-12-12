@@ -1,7 +1,8 @@
-// The same worker serves the standalone root build and the /mathshot/ Pages build.
+// The same worker serves the standalone root build and both Pages paths.
 // Only the static game shell belongs in this cache. API requests always go to the server.
-const cacheName = "mathshot-6e89d6f5edadcd05"
 const base = new URL(self.registration.scope)
+const family = base.pathname.endsWith("/mathshot/") ? "mathshot-" : "witbump-"
+const cacheName = family + "67569693897b6021"
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
   "shell/offline.html",
@@ -12,6 +13,8 @@ const files = [
   "touch.png",
   "icon.png",
   "manifest.webmanifest",
+  "wordnet.txt",
+  "atlas.txt",
 ].map((path) => new URL(path, base).href)
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -28,7 +31,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("mathshot-") && key !== cacheName)
+            .filter((key) => key.startsWith(family) && key !== cacheName)
             .map((key) => caches.delete(key)),
         ),
       )
