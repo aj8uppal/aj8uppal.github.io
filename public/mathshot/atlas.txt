@@ -1,4 +1,4 @@
-WitBump geography credits
+Quizique geography credits
 
 Country silhouettes were made with public domain Natural Earth data via World Atlas, simplified for small screens. They may omit outlying territory and do not express a position on borders. Flags are stylized icons.
 https://www.naturalearthdata.com/about/terms-of-use/

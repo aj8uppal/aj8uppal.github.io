@@ -1,8 +1,12 @@
 // The same worker serves the standalone root build and both Pages paths.
 // Only the static game shell belongs in this cache. API requests always go to the server.
 const base = new URL(self.registration.scope)
-const family = base.pathname.endsWith("/mathshot/") ? "mathshot-" : "witbump-"
-const cacheName = family + "8a9bcaca47e5641c"
+const family = base.pathname.endsWith("/mathshot/")
+  ? "mathshot-"
+  : base.pathname.endsWith("/witbump/")
+    ? "witbump-"
+    : "quizique-"
+const cacheName = family + "0d85979fdcf9555f"
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
   "shell/offline.html",
@@ -48,7 +52,7 @@ self.addEventListener("fetch", (event) => {
     return
   const path = url.pathname.slice(base.pathname.length)
   const warmup =
-    base.pathname === "/witbump/" &&
+    base.pathname === "/quizique/" &&
     path.match(/^(logic|math|geography|science|grammar|history|vocabulary)\/(?:index\.html)?$/)
   if (event.request.mode === "navigate" && (!path || path === "index.html" || warmup)) {
     event.respondWith(

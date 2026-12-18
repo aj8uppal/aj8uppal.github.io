@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-game-root="/quizique/">
+  <head>
+    <script>
+      if(navigator.onLine && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches){
+        const url=new URL("/quizique/geography/",location.href)
+        url.search=location.search
+        url.hash=location.hash
+        location.replace(url.href)
+      }
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>Quizique · Name the country from its outline.</title>
+    <meta name="description" content="Open this geography puzzle and try one question from each of seven subjects. No timer or sign-up." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://aj8uppal.github.io/quizique/geography/" />
+    <meta property="og:site_name" content="Quizique" />
+    <meta property="og:title" content="Quizique · Name the country from its outline." />
+    <meta property="og:description" content="Open this geography puzzle and try one question from each of seven subjects. No timer or sign-up." />
+    <meta property="og:url" content="https://aj8uppal.github.io/quizique/geography/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://aj8uppal.github.io/quizique/geography/puzzle.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Quizique Geography. Which country is this? A country in Africa with a narrow extension to the north and a coastline in the west. 1. Mozambique. 2. Cameroon. 3. Namibia. 4. Kenya." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://aj8uppal.github.io/quizique/geography/puzzle.png" />
+    <meta name="twitter:image:alt" content="Quizique Geography. Which country is this? A country in Africa with a narrow extension to the north and a coastline in the west. 1. Mozambique. 2. Cameroon. 3. Namibia. 4. Kenya." />
+    <meta name="apple-mobile-web-app-title" content="Quizique" />
+    <meta name="mathshot-api" content="https://mathshot.fly.dev/api" />
+    <link rel="manifest" href="/quizique/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/quizique/touch.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="/quizique/favicon.svg" />
+    <link rel="stylesheet" href="/quizique/shell/game.css?v=0d85979fdcf9555f" />
+    <script defer src="/quizique/shell/game.js?v=0d85979fdcf9555f"></script>
+  </head>
+  <body>
+    <noscript><img style="max-width:100%" src="https://aj8uppal.github.io/quizique/geography/puzzle.png" alt="Quizique Geography. Which country is this? A country in Africa with a narrow extension to the north and a coastline in the west. 1. Mozambique. 2. Cameroon. 3. Namibia. 4. Kenya." /><p>Enable JavaScript to play Quizique.</p></noscript>
+    <div id="root"></div>
+  </body>
+</html>

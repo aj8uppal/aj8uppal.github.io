@@ -1,6 +1,6 @@
 {
-  "name": "WitBump",
-  "short_name": "WitBump",
+  "name": "Quizique",
+  "short_name": "Quizique",
   "description": "Seven subjects. 60 seconds. Race friends live or challenge their scores.",
   "start_url": "./",
   "display": "standalone",
