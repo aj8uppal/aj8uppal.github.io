@@ -3,6 +3,8 @@
   <head>
     <script>
       if(navigator.onLine && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches){
+        // Mathshot was math-only: keep Math as the first subject for new visitors from its links.
+        try{if(location.pathname.includes("/mathshot/")&&!localStorage.getItem("ms.subject"))localStorage.setItem("ms.subject",'"math"')}catch{}
         const url=new URL("/quizique/science/",location.href)
         url.search=location.search
         url.hash=location.hash
@@ -34,8 +36,8 @@
     <link rel="apple-touch-icon" href="/quizique/touch.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" href="/quizique/favicon.svg" />
-    <link rel="stylesheet" href="/quizique/shell/game.css?v=0d85979fdcf9555f" />
-    <script defer src="/quizique/shell/game.js?v=0d85979fdcf9555f"></script>
+    <link rel="stylesheet" href="/quizique/shell/game.css?v=adfb0e11723fa65d" />
+    <script defer src="/quizique/shell/game.js?v=adfb0e11723fa65d"></script>
   </head>
   <body>
     <noscript><img style="max-width:100%" src="https://aj8uppal.github.io/quizique/science/puzzle.png" alt="Quizique Science. Which layer lies between Earth’s crust and core? 1. Crust. 2. Inner core. 3. Mantle. 4. Lava." /><p>Enable JavaScript to play Quizique.</p></noscript>
