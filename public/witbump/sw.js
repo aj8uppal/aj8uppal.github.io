@@ -6,7 +6,7 @@ const family = base.pathname.endsWith("/mathshot/")
   : base.pathname.endsWith("/witbump/")
     ? "witbump-"
     : "quizique-"
-const cacheName = family + "0d85979fdcf9555f"
+const cacheName = family + "adfb0e11723fa65d"
 const shellURL = new URL("shell/offline.html", base).href
 const files = [
   "shell/offline.html",
