@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>Vaelen</title>
+    <link rel="preload" href="/vaelen/assets/fonts/cinzel-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/vaelen/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230a1420%27/%3E%3Cpath d=%27M16 5v17M16 6l8 13H16M16 9l-6 10h6M7 23h18l-3 4H10z%27 fill=%27%23d9b56a%27 stroke=%27%23d9b56a%27 stroke-width=%271%27/%3E%3C/svg%3E" />
     <meta name="description" content="Vaelen — sail, trade, fight and rise from a lone skiff to master of the Shattered Sea." />
     <link rel="canonical" href="https://aj8uppal.github.io/vaelen/" />
@@ -12,11 +14,42 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aj8uppal.github.io/vaelen/" />
     <style>html,body{background:#05080c;height:100%;margin:0;overflow:hidden}#view{outline:none;width:100%;height:100%;display:block;position:fixed;inset:0}#ui{pointer-events:none;position:fixed;inset:0}</style>
-    <script type="module" crossorigin src="/vaelen/assets/index-DGiomzuH.js"></script>
-    <link rel="modulepreload" crossorigin href="/vaelen/assets/three.core-DkmCiM2z.js">
+    <script type="module" crossorigin src="/vaelen/assets/index-CXT8Kh2D.js"></script>
+    <link rel="stylesheet" crossorigin href="/vaelen/assets/index-DKnEuFa6.css">
   </head>
   <body>
     <canvas id="view" tabindex="0"></canvas>
     <div id="ui"></div>
+    <!-- This appears before the engine, assets or graphics context are ready. -->
+    <div id="loading">
+      <svg class="rose" viewBox="-66 -66 132 132" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs>
+          <g id="point">
+            <path d="M0-54L-6-6 0 0 6-6Z"/>
+            <path d="M0-54L-6-6 0 0Z" fill="currentColor"/>
+          </g>
+          <g id="star">
+            <use href="#point"/><use href="#point" transform="rotate(90)"/>
+            <use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+          </g>
+        </defs>
+        <g stroke-width=".8">
+          <circle r="57" opacity=".48"/>
+          <circle r="42" opacity=".8"/>
+          <circle r="48" stroke-width="4" pathLength="144" stroke-dasharray=".45 1.55" opacity=".73"/>
+          <path d="M-63 0h17M46 0h17M0-63v17M0 46v17"/>
+          <use href="#star" transform="rotate(45) scale(.66)" opacity=".86"/>
+          <use href="#star"/>
+          <circle r="7.7" fill="#0b2331"/>
+          <circle r="3.5" fill="currentColor"/>
+        </g>
+      </svg>
+      <div class="name">VAELEN</div>
+      <div class="subtitle">Legends of the Shattered Sea</div>
+      <div class="passage">
+        <div class="track" role="progressbar" aria-label="Loading Vaelen" aria-valuenow="0"><i></i></div>
+        <div class="status"><span class="msg" role="status">Opening the chart</span><span class="percent">0%</span></div>
+      </div>
+    </div>
   </body>
 </html>
